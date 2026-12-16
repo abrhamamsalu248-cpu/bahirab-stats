@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Command Reference (300+ Stata-Compatible Commands &amp; Aliases) — Bahirab Stats</title>
+  <meta name="description" content="Complete categorized command reference for Bahirab Stats on Android: 300+ verified Stata-compatible commands, postestimation tests, panel/time-series estimators, graphics, and functions." />
+  <style>
+    :root {
+      --navy: #0F172A;
+      --slate: #1E293B;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid #1E293B;
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #fff;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: #fff; }
+    .btn-dl {
+      background: var(--teal);
+      color: #fff !important;
+      padding: 7px 14px;
+      border-radius: 8px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #fff;
+      padding: 36px 20px;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: 1.85rem;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      color: #CBD5E1;
+      max-width: 780px;
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      max-width: 760px;
+    }
+    .search-bar input {
+      flex: 1;
+      min-width: 240px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0F172A;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+    .search-bar input::placeholder { color: #94A3B8; }
+    .stats-pill {
+      display: inline-block;
+      background: rgba(13, 148, 136, 0.2);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      color: #5EEAD4;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    main {
+      padding: 28px 20px 54px;
+    }
+    .cat-block {
+      margin-bottom: 34px;
+    }
+    .cat-block h2 {
+      font-size: 1.25rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .cat-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+    .cmd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 12px;
+    }
+    .cmd-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+    }
+    .cmd-name code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      background: #F0FDFA;
+      padding: 2px 6px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .cmd-desc {
+      font-size: 0.86rem;
+      color: #334155;
+    }
+    footer {
+      background: var(--navy);
+      color: #94A3B8;
+      text-align: center;
+      padding: 22px 16px;
+      font-size: 0.84rem;
+    }
+    footer a { color: #5EEAD4; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">Bahirab Stats</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#comparison">Stata Comparison</a>
+        <a href="index.html#specs">Specs &amp; Limits</a>
+        <a href="index.html#access">Access Plans</a>
+        <a href="https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases/latest/download/Bahirab.Stats.apk" class="btn-dl">Download APK</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="stats-pill">Verified Against Bahirab Stats v1.0.0 Engine</span>
+      <h1>Command Reference (300+ Commands &amp; Aliases)</h1>
+      <p>
+        Browse every verified Stata-compatible command, abbreviation, postestimation test, graphics routine, and mathematical/date function implemented in Bahirab Stats for Android. Independent academic software; not affiliated with StataCorp LLC.
+      </p>
+      <div class="search-bar">
+        <input id="cmdSearch" type="search" placeholder="Search commands, tests, or estimators (e.g., bgodfrey, xtreg, ivregress, ardl, esttab, twoway)..." oninput="filterCommands()" />
+      </div>
+      <div id="matchCount" style="margin-top:10px; font-size:0.84rem; color:#94A3B8;"></div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="cat-block" data-cat="1. Data Management, Inspection & File I/O"><h2>1. Data Management, Inspection & File I/O</h2><p class="cat-sub">Load, inspect, reshape, merge, clean, and export datasets in .dta, .xlsx, .csv, .sav, .rds, and .do formats.</p><div class="cmd-grid"><div class="cmd-item" data-search="1. data management, inspection & file i/o use / sysuse / clear load native stata .dta datasets, built-in example datasets (eth_macro, eth_wages, firm_panel, credit_default, addis_retail), or reset memory."><div class="cmd-name"><code>use / sysuse / clear</code></div><div class="cmd-desc">Load native Stata .dta datasets, built-in example datasets (eth_macro, eth_wages, firm_panel, credit_default, addis_retail), or reset memory.</div></div><div class="cmd-item" data-search="1. data management, inspection & file i/o import / export (delimited, excel, sasxport5, sasxport8, dbase) import and export csv, tsv, excel (.xlsx/.xls), sas xport, and dbase files."><div class="cmd-name"><code>import / export (delimited, excel, sasxport5, sasxport8, dbase)</code></div><div class="cmd-desc">Import and export CSV, TSV, Excel (.xlsx/.xls), SAS XPORT, and dBase files.</div></div><div class="cmd-item" data-search="1. data management, inspection & file i/o insheet / outsheet / save / saveold read/write delimited text files and save datasets in stata 13–18 .dta formats."><div class="cmd-name"><code>insheet / outsheet / save / saveold</code></div><div class="cmd-desc">Read/write delimited text files and save datasets in Stata 13–18 .dta formats.</div></div><div class="cmd-item" data-search="1. data management, inspection & file i/o describe (des) / codebook / inspect display dataset structure, storage types, variable labels, value labels, and missing-value summaries."><div class="cmd-name"><code>describe (des) / codebook / inspect</code></div><div class="cmd-desc">Display dataset structure, storage types, variable labels, value labels, and missing-value summaries.</div></div><div class="cmd-item" data-search="1. data management, inspection & file i/o list (li) / browse (br) / edit (ed) inspect observations in the console or open the interactive spreadsheet data editor."><div class="cmd-name"><code>list (li) / browse (br) / edit (ed)</code></div><div class="cmd-desc">Inspect observations in the console or open the interactive spreadsheet Data Editor.</div></div><div class="cmd-item" data-search="1. data management, inspection & file i/o generate (gen) / replace (rep) / egen / clonevar create and modify variables with full expression support and extended functions (rowmean, rowtotal, rowmax, rowmin, rowsd, rowmiss, rank, std, pc, pctile)."><div class="cmd-name"><code>generate (gen) / replace (rep) / egen / clonevar</code></div><div class="cmd-desc">Create and modify variables with full expression support and extended functions (rowmean, rowtotal, rowmax, rowmin, rowsd, rowmiss, rank, std, pc, pctile).</div></div><div class="cmd-item" data-search="1. data management, inspection & file i/o recode / destring / tostring / encode / decode / split convert between string and numeric variables, encode categorical strings, and split delimited text."><div class="cmd-name"><code>recode / destring / tostring / encode / decode / split</code></div><div class="cmd-desc">Convert between string and numeric variables, encode categorical strings, and split delimited text.</div></div><div class="cmd-item" data-search="1. data management, inspection & file i/o mvdecode / mvencode / ipolate / xtile / pctile / centile handle missing value codes, linearly interpolate missing series, and compute quantiles/deciles."><div class="cmd-name"><code>mvdecode / mvencode / ipolate / xtile / pctile / centile</code></div><div class="cmd-desc">Handle missing value codes, linearly interpolate missing series, and compute quantiles/deciles.</div></div><div class="cmd-item" data-search="1. data management, inspection & file i/o drop / keep / rename (ren) / order / sort / gsort filter variables or observations, reorder columns, and perform ascending/descending multi-key sorts."><div class="cmd-name"><code>drop / keep / rename (ren) / order / sort / gsort</code></div><div class="cmd-desc">Filter variables or observations, reorder columns, and perform ascending/descending multi-key sorts.</div></div><div class="cmd-item" data-search="1. data management, inspection & file i/o append / merge / reshape (long, wide) / collapse / contract combine datasets vertically/horizontally, reshape panel layouts, and aggregate group statistics."><div class="cmd-name"><code>append / merge / reshape (long, wide) / collapse / contract</code></div><div class="cmd-desc">Combine datasets vertically/horizontally, reshape panel layouts, and aggregate group statistics.</div></div><div class="cmd-item" data-search="1. data management, inspection & file i/o preserve / restore / sample / expand / count / isid / assert snapshot datasets in memory, draw random samples, verify unique ids, and enforce data assertions."><div class="cmd-name"><code>preserve / restore / sample / expand / count / isid / assert</code></div><div class="cmd-desc">Snapshot datasets in memory, draw random samples, verify unique IDs, and enforce data assertions.</div></div><div class="cmd-item" data-search="1. data management, inspection & file i/o duplicates / misstable / lookfor / compare / cf / label (la) / notes audit duplicate records, tabulate missing-data patterns, search labels, and attach metadata notes."><div class="cmd-name"><code>duplicates / misstable / lookfor / compare / cf / label (la) / notes</code></div><div class="cmd-desc">Audit duplicate records, tabulate missing-data patterns, search labels, and attach metadata notes.</div></div></div></section><section class="cat-block" data-cat="2. Summary Statistics, Tables & Hypothesis Tests"><h2>2. Summary Statistics, Tables & Hypothesis Tests</h2><p class="cat-sub">Descriptive statistics, cross-tabulations, correlation matrices, multivariate reduction, and parametric/non-parametric tests.</p><div class="cmd-grid"><div class="cmd-item" data-search="2. summary statistics, tables & hypothesis tests summarize (su, sum) / tabstat / table compute sample size, mean, standard deviation, min, max, percentiles (p1–p99), skewness, and kurtosis."><div class="cmd-name"><code>summarize (su, sum) / tabstat / table</code></div><div class="cmd-desc">Compute sample size, mean, standard deviation, min, max, percentiles (p1–p99), skewness, and kurtosis.</div></div><div class="cmd-item" data-search="2. summary statistics, tables & hypothesis tests tabulate (ta, tab, tab1, tab2) one-way and two-way frequency tables with row/column percentages and pearson chi-square tests."><div class="cmd-name"><code>tabulate (ta, tab, tab1, tab2)</code></div><div class="cmd-desc">One-way and two-way frequency tables with row/column percentages and Pearson chi-square tests.</div></div><div class="cmd-item" data-search="2. summary statistics, tables & hypothesis tests means / ameans / total / proportion (prop) / ci arithmetic, geometric, and harmonic means, population totals, proportions, and confidence intervals."><div class="cmd-name"><code>means / ameans / total / proportion (prop) / ci</code></div><div class="cmd-desc">Arithmetic, geometric, and harmonic means, population totals, proportions, and confidence intervals.</div></div><div class="cmd-item" data-search="2. summary statistics, tables & hypothesis tests correlate (cor, corr) / pwcorr / pcorr / spearman pearson, pairwise (with significance p-values), partial, and spearman rank correlations."><div class="cmd-name"><code>correlate (cor, corr) / pwcorr / pcorr / spearman</code></div><div class="cmd-desc">Pearson, pairwise (with significance p-values), partial, and Spearman rank correlations.</div></div><div class="cmd-item" data-search="2. summary statistics, tables & hypothesis tests ttest / sdtest / prtest / bitest one-sample, two-sample, and paired t-tests, variance-ratio f-tests, and proportion/binomial tests."><div class="cmd-name"><code>ttest / sdtest / prtest / bitest</code></div><div class="cmd-desc">One-sample, two-sample, and paired t-tests, variance-ratio F-tests, and proportion/binomial tests.</div></div><div class="cmd-item" data-search="2. summary statistics, tables & hypothesis tests oneway / anova / manova one-way and multi-factor analysis of variance and multivariate anova."><div class="cmd-name"><code>oneway / anova / manova</code></div><div class="cmd-desc">One-way and multi-factor analysis of variance and multivariate ANOVA.</div></div><div class="cmd-item" data-search="2. summary statistics, tables & hypothesis tests ranksum / signrank / kwallis mann-whitney u, wilcoxon matched-pairs signed-rank, and kruskal-wallis non-parametric tests."><div class="cmd-name"><code>ranksum / signrank / kwallis</code></div><div class="cmd-desc">Mann-Whitney U, Wilcoxon matched-pairs signed-rank, and Kruskal-Wallis non-parametric tests.</div></div><div class="cmd-item" data-search="2. summary statistics, tables & hypothesis tests swilk / sfrancia / sktest shapiro-wilk, shapiro-francia, and skewness-kurtosis normality tests."><div class="cmd-name"><code>swilk / sfrancia / sktest</code></div><div class="cmd-desc">Shapiro-Wilk, Shapiro-Francia, and skewness-kurtosis normality tests.</div></div><div class="cmd-item" data-search="2. summary statistics, tables & hypothesis tests pca / factor / rotate / alpha / discrim / mds principal component analysis, factor analysis with varimax/promax/oblimin rotation, cronbach's alpha, discriminant analysis, and mds."><div class="cmd-name"><code>pca / factor / rotate / alpha / discrim / mds</code></div><div class="cmd-desc">Principal component analysis, factor analysis with varimax/promax/oblimin rotation, Cronbach's alpha, discriminant analysis, and MDS.</div></div><div class="cmd-item" data-search="2. summary statistics, tables & hypothesis tests power (onemean, twomeans, oneproportion, twoproportions) sample size and statistical power calculations for experimental and survey designs."><div class="cmd-name"><code>power (onemean, twomeans, oneproportion, twoproportions)</code></div><div class="cmd-desc">Sample size and statistical power calculations for experimental and survey designs.</div></div></div></section><section class="cat-block" data-cat="3. Linear, IV/GMM, Systems & Limited Dependent Models"><h2>3. Linear, IV/GMM, Systems & Limited Dependent Models</h2><p class="cat-sub">Cross-sectional, instrumental variables, discrete choice, count, censored, quantile, and structural estimators.</p><div class="cmd-grid"><div class="cmd-item" data-search="3. linear, iv/gmm, systems & limited dependent models regress (reg) / areg / reghdfe ols linear regression with robust, hc2/hc3, and cluster-robust standard errors plus high-dimensional fixed effects."><div class="cmd-name"><code>regress (reg) / areg / reghdfe</code></div><div class="cmd-desc">OLS linear regression with robust, HC2/HC3, and cluster-robust standard errors plus high-dimensional fixed effects.</div></div><div class="cmd-item" data-search="3. linear, iv/gmm, systems & limited dependent models rreg / qreg / iqreg / sqreg / boxcox / nl huber/biweight robust regression, quantile/interquantile/simultaneous-quantile regression, box-cox transforms, and nonlinear least squares."><div class="cmd-name"><code>rreg / qreg / iqreg / sqreg / boxcox / nl</code></div><div class="cmd-desc">Huber/biweight robust regression, quantile/interquantile/simultaneous-quantile regression, Box-Cox transforms, and nonlinear least squares.</div></div><div class="cmd-item" data-search="3. linear, iv/gmm, systems & limited dependent models ivregress (2sls, liml, gmm) / ivreg / ivreghdfe two-stage least squares, limited-information maximum likelihood, and generalized method of moments with multi-way fixed effects."><div class="cmd-name"><code>ivregress (2sls, liml, gmm) / ivreg / ivreghdfe</code></div><div class="cmd-desc">Two-stage least squares, limited-information maximum likelihood, and generalized method of moments with multi-way fixed effects.</div></div><div class="cmd-item" data-search="3. linear, iv/gmm, systems & limited dependent models ivprobit / ivtobit / etregress probit and tobit models with endogenous regressors and endogenous treatment-effects regression."><div class="cmd-name"><code>ivprobit / ivtobit / etregress</code></div><div class="cmd-desc">Probit and Tobit models with endogenous regressors and endogenous treatment-effects regression.</div></div><div class="cmd-item" data-search="3. linear, iv/gmm, systems & limited dependent models logit / logistic / probit / clogit / cloglog / biprobit binary, conditional, complementary log-log, and bivariate probit discrete-choice models."><div class="cmd-name"><code>logit / logistic / probit / clogit / cloglog / biprobit</code></div><div class="cmd-desc">Binary, conditional, complementary log-log, and bivariate probit discrete-choice models.</div></div><div class="cmd-item" data-search="3. linear, iv/gmm, systems & limited dependent models ologit / oprobit / mlogit ordered logit, ordered probit, and multinomial logit categorical outcome models."><div class="cmd-name"><code>ologit / oprobit / mlogit</code></div><div class="cmd-desc">Ordered logit, ordered probit, and multinomial logit categorical outcome models.</div></div><div class="cmd-item" data-search="3. linear, iv/gmm, systems & limited dependent models poisson / nbreg / zip / zinb / fracreg / glm poisson, negative binomial, zero-inflated count models, fractional response, and generalized linear models."><div class="cmd-name"><code>poisson / nbreg / zip / zinb / fracreg / glm</code></div><div class="cmd-desc">Poisson, negative binomial, zero-inflated count models, fractional response, and generalized linear models.</div></div><div class="cmd-item" data-search="3. linear, iv/gmm, systems & limited dependent models tobit / heckman censored regression and heckman two-step/ml sample-selection correction models."><div class="cmd-name"><code>tobit / heckman</code></div><div class="cmd-desc">Censored regression and Heckman two-step/ML sample-selection correction models.</div></div><div class="cmd-item" data-search="3. linear, iv/gmm, systems & limited dependent models sureg / reg3 / suest / sem / gsem / mixed seemingly unrelated regressions, three-stage least squares, seemingly unrelated estimation, sem/gsem, and linear mixed-effects models."><div class="cmd-name"><code>sureg / reg3 / suest / sem / gsem / mixed</code></div><div class="cmd-desc">Seemingly unrelated regressions, three-stage least squares, seemingly unrelated estimation, SEM/GSEM, and linear mixed-effects models.</div></div></div></section><section class="cat-block" data-cat="4. Panel Data & Causal Inference Econometrics"><h2>4. Panel Data & Causal Inference Econometrics</h2><p class="cat-sub">Static and dynamic panel estimators, panel unit-root/cointegration tests, DiD, matching, RDD, and synthetic control.</p><div class="cmd-grid"><div class="cmd-item" data-search="4. panel data & causal inference econometrics xtset / xtdescribe (xtdes) / xtsum / xttab / xtline declare panel structure (id and time), inspect balance patterns, decompose within/between variation, and plot panel trajectories."><div class="cmd-name"><code>xtset / xtdescribe (xtdes) / xtsum / xttab / xtline</code></div><div class="cmd-desc">Declare panel structure (id and time), inspect balance patterns, decompose within/between variation, and plot panel trajectories.</div></div><div class="cmd-item" data-search="4. panel data & causal inference econometrics xtreg (fe, re, be, pa) / xtregar / xtivreg fixed-effects, random-effects, between-effects, population-averaged, ar(1) disturbance, and instrumental-variables panel models."><div class="cmd-name"><code>xtreg (fe, re, be, pa) / xtregar / xtivreg</code></div><div class="cmd-desc">Fixed-effects, random-effects, between-effects, population-averaged, AR(1) disturbance, and instrumental-variables panel models.</div></div><div class="cmd-item" data-search="4. panel data & causal inference econometrics xtgee / xtpcse / xtscc panel gee, beck-katz panel-corrected standard errors, and driscoll-kraay spatial/serial correlation robust standard errors."><div class="cmd-name"><code>xtgee / xtpcse / xtscc</code></div><div class="cmd-desc">Panel GEE, Beck-Katz panel-corrected standard errors, and Driscoll-Kraay spatial/serial correlation robust standard errors.</div></div><div class="cmd-item" data-search="4. panel data & causal inference econometrics xtlogit / xtprobit / xtpoisson / xtnbreg / xttobit / xtmixed panel binary, count, censored, and multi-level random-effects models."><div class="cmd-name"><code>xtlogit / xtprobit / xtpoisson / xtnbreg / xttobit / xtmixed</code></div><div class="cmd-desc">Panel binary, count, censored, and multi-level random-effects models.</div></div><div class="cmd-item" data-search="4. panel data & causal inference econometrics xtabond / xtabond2 / xtdpdsys arellano-bond difference gmm and blundell-bond system gmm dynamic panel estimators."><div class="cmd-name"><code>xtabond / xtabond2 / xtdpdsys</code></div><div class="cmd-desc">Arellano-Bond difference GMM and Blundell-Bond system GMM dynamic panel estimators.</div></div><div class="cmd-item" data-search="4. panel data & causal inference econometrics xtunitroot (llc, ips, fisher, hadri) / xtpedroni / xtwest panel unit-root tests (levin-lin-chu, im-pesaran-shin, fisher, hadri) and pedroni/westerlund panel cointegration tests."><div class="cmd-name"><code>xtunitroot (llc, ips, fisher, hadri) / xtpedroni / xtwest</code></div><div class="cmd-desc">Panel unit-root tests (Levin-Lin-Chu, Im-Pesaran-Shin, Fisher, Hadri) and Pedroni/Westerlund panel cointegration tests.</div></div><div class="cmd-item" data-search="4. panel data & causal inference econometrics xtcsd / xtserial / xttest0 / xttest3 pesaran cross-sectional dependence, wooldridge serial correlation, breusch-pagan lm random-effects, and modified wald heteroskedasticity tests."><div class="cmd-name"><code>xtcsd / xtserial / xttest0 / xttest3</code></div><div class="cmd-desc">Pesaran cross-sectional dependence, Wooldridge serial correlation, Breusch-Pagan LM random-effects, and modified Wald heteroskedasticity tests.</div></div><div class="cmd-item" data-search="4. panel data & causal inference econometrics didregress / xtdidregress / csdid / did_imputation / eventdd difference-in-differences, callaway-sant'anna staggered did, borusyak-jaravel-spiess imputation, and event-study designs."><div class="cmd-name"><code>didregress / xtdidregress / csdid / did_imputation / eventdd</code></div><div class="cmd-desc">Difference-in-differences, Callaway-Sant'Anna staggered DiD, Borusyak-Jaravel-Spiess imputation, and event-study designs.</div></div><div class="cmd-item" data-search="4. panel data & causal inference econometrics teffects (ra, ipw, ipwra, psmatch, nnmatch) / psmatch2 treatment effects via regression adjustment, inverse-probability weighting, doubly-robust ipwra, propensity-score, and nearest-neighbor matching."><div class="cmd-name"><code>teffects (ra, ipw, ipwra, psmatch, nnmatch) / psmatch2</code></div><div class="cmd-desc">Treatment effects via regression adjustment, inverse-probability weighting, doubly-robust IPWRA, propensity-score, and nearest-neighbor matching.</div></div><div class="cmd-item" data-search="4. panel data & causal inference econometrics rdrobust / rdbwselect / synth local-polynomial regression discontinuity estimation with mse-optimal bandwidth selection and synthetic control."><div class="cmd-name"><code>rdrobust / rdbwselect / synth</code></div><div class="cmd-desc">Local-polynomial regression discontinuity estimation with MSE-optimal bandwidth selection and synthetic control.</div></div></div></section><section class="cat-block" data-cat="5. Time-Series Econometrics & Cointegration"><h2>5. Time-Series Econometrics & Cointegration</h2><p class="cat-sub">Univariate filtering, stationarity tests, ARIMA/GARCH, ARDL bounds, VAR, SVAR, and Johansen VECM workflows.</p><div class="cmd-grid"><div class="cmd-item" data-search="5. time-series econometrics & cointegration tsset / tsreport / tsline / tsfilter (hp, bk, cf, bw) declare time-series variables, audit gaps, plot series, and extract hodrick-prescott, baxter-king, christiano-fitzgerald, or butterworth cycles."><div class="cmd-name"><code>tsset / tsreport / tsline / tsfilter (hp, bk, cf, bw)</code></div><div class="cmd-desc">Declare time-series variables, audit gaps, plot series, and extract Hodrick-Prescott, Baxter-King, Christiano-Fitzgerald, or Butterworth cycles.</div></div><div class="cmd-item" data-search="5. time-series econometrics & cointegration corrgram / ac / pac / wntestq autocorrelation and partial autocorrelation tables/correlograms plus ljung-box q white-noise tests."><div class="cmd-name"><code>corrgram / ac / pac / wntestq</code></div><div class="cmd-desc">Autocorrelation and partial autocorrelation tables/correlograms plus Ljung-Box Q white-noise tests.</div></div><div class="cmd-item" data-search="5. time-series econometrics & cointegration dfuller / pperron / dfgls / kpss augmented dickey-fuller, phillips-perron, elliott-rothenberg-stock df-gls, and kpss stationarity/unit-root tests."><div class="cmd-name"><code>dfuller / pperron / dfgls / kpss</code></div><div class="cmd-desc">Augmented Dickey-Fuller, Phillips-Perron, Elliott-Rothenberg-Stock DF-GLS, and KPSS stationarity/unit-root tests.</div></div><div class="cmd-item" data-search="5. time-series econometrics & cointegration arima / arch / mgarch / mswitch / prais / newey arima(p,d,q), arch/garch volatility, multivariate garch, markov-switching, prais-winsten, and newey-west hac models."><div class="cmd-name"><code>arima / arch / mgarch / mswitch / prais / newey</code></div><div class="cmd-desc">ARIMA(p,d,q), ARCH/GARCH volatility, multivariate GARCH, Markov-switching, Prais-Winsten, and Newey-West HAC models.</div></div><div class="cmd-item" data-search="5. time-series econometrics & cointegration ardl (ec, ecm, ectest, longrun) autoregressive distributed lag models with error-correction representation, pesaran-shin-smith bounds test, and long-run multipliers."><div class="cmd-name"><code>ardl (ec, ecm, ectest, longrun)</code></div><div class="cmd-desc">Autoregressive distributed lag models with error-correction representation, Pesaran-Shin-Smith bounds test, and long-run multipliers.</div></div><div class="cmd-item" data-search="5. time-series econometrics & cointegration var / varsoc / varlmar / varnorm / varstable / varwle / vargranger vector autoregression, lag-order selection (aic/hqic/sbic), lm residual autocorrelation, jarque-bera normality, stability, and granger causality."><div class="cmd-name"><code>var / varsoc / varlmar / varnorm / varstable / varwle / vargranger</code></div><div class="cmd-desc">Vector autoregression, lag-order selection (AIC/HQIC/SBIC), LM residual autocorrelation, Jarque-Bera normality, stability, and Granger causality.</div></div><div class="cmd-item" data-search="5. time-series econometrics & cointegration irf / fevd / sfevd orthogonalized and structural impulse-response functions and forecast-error variance decompositions."><div class="cmd-name"><code>irf / fevd / sfevd</code></div><div class="cmd-desc">Orthogonalized and structural impulse-response functions and forecast-error variance decompositions.</div></div><div class="cmd-item" data-search="5. time-series econometrics & cointegration vecrank / vec / veclmar / vecnorm / vecstable / fcast johansen cointegration rank tests (trace & max-eigenvalue), vector error-correction models, diagnostics, and dynamic forecasting."><div class="cmd-name"><code>vecrank / vec / veclmar / vecnorm / vecstable / fcast</code></div><div class="cmd-desc">Johansen cointegration rank tests (trace & max-eigenvalue), vector error-correction models, diagnostics, and dynamic forecasting.</div></div></div></section><section class="cat-block" data-cat="6. Postestimation, Diagnostics, Survey & Publication Tables"><h2>6. Postestimation, Diagnostics, Survey & Publication Tables</h2><p class="cat-sub">Residual tests, marginal effects, Wald/Hausman specification tests, complex survey estimation, and regression export tables.</p><div class="cmd-grid"><div class="cmd-item" data-search="6. postestimation, diagnostics, survey & publication tables predict (pred) / margins / marginsplot / coefplot in-sample/out-of-sample predictions, residuals, probabilities, average marginal effects (dydx/eyex), and coefficient plots."><div class="cmd-name"><code>predict (pred) / margins / marginsplot / coefplot</code></div><div class="cmd-desc">In-sample/out-of-sample predictions, residuals, probabilities, average marginal effects (dydx/eyex), and coefficient plots.</div></div><div class="cmd-item" data-search="6. postestimation, diagnostics, survey & publication tables estat bgodfrey / estat durbinalt / estat dwatson / estat archlm breusch-godfrey lm, durbin's alternative, durbin-watson d, and engle's arch lm tests supporting full stata numlists like lags(1/2) and lags(1(1)3)."><div class="cmd-name"><code>estat bgodfrey / estat durbinalt / estat dwatson / estat archlm</code></div><div class="cmd-desc">Breusch-Godfrey LM, Durbin's alternative, Durbin-Watson d, and Engle's ARCH LM tests supporting full Stata numlists like lags(1/2) and lags(1(1)3).</div></div><div class="cmd-item" data-search="6. postestimation, diagnostics, survey & publication tables estat hettest / estat imtest / estat white / whitetst / estat vif / estat ovtest breusch-pagan/cook-weisberg and white heteroskedasticity tests, cameron-trivedi decomposition, vif multicollinearity, and ramsey reset."><div class="cmd-name"><code>estat hettest / estat imtest / estat white / whitetst / estat vif / estat ovtest</code></div><div class="cmd-desc">Breusch-Pagan/Cook-Weisberg and White heteroskedasticity tests, Cameron-Trivedi decomposition, VIF multicollinearity, and Ramsey RESET.</div></div><div class="cmd-item" data-search="6. postestimation, diagnostics, survey & publication tables estat gof / estat classification (lstat) / lroc / roctab / roccomp hosmer-lemeshow goodness-of-fit, classification sensitivity/specificity tables, and roc curve analysis."><div class="cmd-name"><code>estat gof / estat classification (lstat) / lroc / roctab / roccomp</code></div><div class="cmd-desc">Hosmer-Lemeshow goodness-of-fit, classification sensitivity/specificity tables, and ROC curve analysis.</div></div><div class="cmd-item" data-search="6. postestimation, diagnostics, survey & publication tables estat firststage / estat endogenous / estat sargan weak-instrument first-stage f-statistics, durbin-wu-hausman endogeneity tests, and sargan-hansen overidentification tests."><div class="cmd-name"><code>estat firststage / estat endogenous / estat sargan</code></div><div class="cmd-desc">Weak-instrument first-stage F-statistics, Durbin-Wu-Hausman endogeneity tests, and Sargan-Hansen overidentification tests.</div></div><div class="cmd-item" data-search="6. postestimation, diagnostics, survey & publication tables test / testparm / testnl / lincom / nlcom / hausman / lrtest / linktest linear and nonlinear wald tests, linear/nonlinear combinations, hausman fixed-vs-random specification test, likelihood-ratio, and link tests."><div class="cmd-name"><code>test / testparm / testnl / lincom / nlcom / hausman / lrtest / linktest</code></div><div class="cmd-desc">Linear and nonlinear Wald tests, linear/nonlinear combinations, Hausman fixed-vs-random specification test, likelihood-ratio, and link tests.</div></div><div class="cmd-item" data-search="6. postestimation, diagnostics, survey & publication tables estimates (est) / eststo / esttab / estout / outreg2 / nestreg store multiple regression models and generate publication-ready comparison tables with standard errors, t-stats, and significance stars."><div class="cmd-name"><code>estimates (est) / eststo / esttab / estout / outreg2 / nestreg</code></div><div class="cmd-desc">Store multiple regression models and generate publication-ready comparison tables with standard errors, t-stats, and significance stars.</div></div><div class="cmd-item" data-search="6. postestimation, diagnostics, survey & publication tables svyset / svy: / bootstrap (bs) / jackknife (jknife) / permute / boottest complex survey design weights/strata/psus, non-parametric bootstrap, jackknife, permutation, and wild cluster bootstrap inference."><div class="cmd-name"><code>svyset / svy: / bootstrap (bs) / jackknife (jknife) / permute / boottest</code></div><div class="cmd-desc">Complex survey design weights/strata/PSUs, non-parametric bootstrap, jackknife, permutation, and wild cluster bootstrap inference.</div></div></div></section><section class="cat-block" data-cat="7. Survival Analysis & Graphics"><h2>7. Survival Analysis & Graphics</h2><p class="cat-sub">Time-to-event duration models and publication-grade statistical charts exportable to .PNG and .PDF.</p><div class="cmd-grid"><div class="cmd-item" data-search="7. survival analysis & graphics stset / sts / stcox / streg / stcrreg survival-time declaration, kaplan-meier survivor functions, cox proportional hazards, parametric survival, and competing-risks regression."><div class="cmd-name"><code>stset / sts / stcox / streg / stcrreg</code></div><div class="cmd-desc">Survival-time declaration, Kaplan-Meier survivor functions, Cox proportional hazards, parametric survival, and competing-risks regression.</div></div><div class="cmd-item" data-search="7. survival analysis & graphics twoway (tw) — scatter, line, connected, area, bar, spike, lfit, qfit layered two-way plots combining scatter points, linear/quadratic regression fits, connected lines, and custom legends."><div class="cmd-name"><code>twoway (tw) — scatter, line, connected, area, bar, spike, lfit, qfit</code></div><div class="cmd-desc">Layered two-way plots combining scatter points, linear/quadratic regression fits, connected lines, and custom legends.</div></div><div class="cmd-item" data-search="7. survival analysis & graphics histogram (hist) / kdensity / graph box / graph bar / graph pie frequency/density histograms with normal overlays, kernel density curves, box plots, bar charts, and pie charts."><div class="cmd-name"><code>histogram (hist) / kdensity / graph box / graph bar / graph pie</code></div><div class="cmd-desc">Frequency/density histograms with normal overlays, kernel density curves, box plots, bar charts, and pie charts.</div></div><div class="cmd-item" data-search="7. survival analysis & graphics rvfplot / avplot / cprplot / lvr2plot / qnorm / pnorm / dotplot / stem regression residual-vs-fitted, added-variable, component-plus-residual, leverage-vs-squared-residual, and normality quantile/probability plots."><div class="cmd-name"><code>rvfplot / avplot / cprplot / lvr2plot / qnorm / pnorm / dotplot / stem</code></div><div class="cmd-desc">Regression residual-vs-fitted, added-variable, component-plus-residual, leverage-vs-squared-residual, and normality quantile/probability plots.</div></div></div></section><section class="cat-block" data-cat="8. Do-File Scripting, Matrices, Scalars & Math/Date Functions"><h2>8. Do-File Scripting, Matrices, Scalars & Math/Date Functions</h2><p class="cat-sub">Reproducible .do batch execution, flow control, matrix algebra, and 80+ built-in mathematical, statistical, string, and date functions.</p><div class="cmd-grid"><div class="cmd-item" data-search="8. do-file scripting, matrices, scalars & math/date functions do / run / program (prog) / foreach / forvalues (forval) / while / if / else execute .do scripts with loops, conditional blocks, macros, and user-defined routines."><div class="cmd-name"><code>do / run / program (prog) / foreach / forvalues (forval) / while / if / else</code></div><div class="cmd-desc">Execute .do scripts with loops, conditional blocks, macros, and user-defined routines.</div></div><div class="cmd-item" data-search="8. do-file scripting, matrices, scalars & math/date functions by / bysort (bys) / capture (cap) / quietly (qui) / noisily (noi) prefix commands for subgroup execution, error suppression with _rc tracking, and output control."><div class="cmd-name"><code>by / bysort (bys) / capture (cap) / quietly (qui) / noisily (noi)</code></div><div class="cmd-desc">Prefix commands for subgroup execution, error suppression with _rc tracking, and output control.</div></div><div class="cmd-item" data-search="8. do-file scripting, matrices, scalars & math/date functions display (di) / scalar (sca) / matrix (mat) / return (ret) / ereturn (eret) interactive calculator, scalar storage, matrix algebra (mkmat, svmat, invsym, cholesky), and r()/e() postestimation results."><div class="cmd-name"><code>display (di) / scalar (sca) / matrix (mat) / return (ret) / ereturn (eret)</code></div><div class="cmd-desc">Interactive calculator, scalar storage, matrix algebra (mkmat, svmat, invsym, cholesky), and r()/e() postestimation results.</div></div><div class="cmd-item" data-search="8. do-file scripting, matrices, scalars & math/date functions help (chelp) / search / findit / log / cd / pwd / dir / cls / set / version / creturn built-in hyperlinked help viewer with one-tap run examples, command search, session logging, and system settings."><div class="cmd-name"><code>help (chelp) / search / findit / log / cd / pwd / dir / cls / set / version / creturn</code></div><div class="cmd-desc">Built-in hyperlinked Help Viewer with one-tap Run examples, command search, session logging, and system settings.</div></div><div class="cmd-item" data-search="8. do-file scripting, matrices, scalars & math/date functions math, probability, string & date functions ln, exp, sqrt, abs, round, floor, ceil, mod, trig functions, normal/invnormal, chi2tail, ftail, ttail, invt, rnormal, runiform, cond, inlist, inrange, regexm, substr, subinstr, mdy, dmy, ymd, ym, yq, year, month, day."><div class="cmd-name"><code>Math, Probability, String & Date Functions</code></div><div class="cmd-desc">ln, exp, sqrt, abs, round, floor, ceil, mod, trig functions, normal/invnormal, chi2tail, ftail, ttail, invt, rnormal, runiform, cond, inlist, inrange, regexm, substr, subinstr, mdy, dmy, ymd, ym, yq, year, month, day.</div></div></div></section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Bahirab Stats &bull; Developed by Abraham Amsalu Goshu (Bahirab) &bull; <a href="index.html">Back to Overview</a></p>
+  </footer>
+
+  <script>
+    function filterCommands() {
+      var q = document.getElementById('cmdSearch').value.trim().toLowerCase();
+      var totalShown = 0;
+      document.querySelectorAll('.cat-block').forEach(function(sec) {
+        var shownInSec = 0;
+        sec.querySelectorAll('.cmd-item').forEach(function(item) {
+          var hay = item.getAttribute('data-search') || '';
+          var ok = !q || hay.indexOf(q) !== -1;
+          item.style.display = ok ? '' : 'none';
+          if (ok) { shownInSec++; totalShown++; }
+        });
+        sec.style.display = shownInSec > 0 ? '' : 'none';
+      });
+      var mc = document.getElementById('matchCount');
+      mc.textContent = q ? ('Showing ' + totalShown + ' matching command groups for "' + q + '"') : 'Showing all 8 categorized command groups (300+ verified commands, aliases & functions)';
+    }
+    filterCommands();
+  </script>
+</body>
+</html>
