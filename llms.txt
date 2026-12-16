@@ -6,7 +6,7 @@
 Bahirab Stats enables university students, thesis writers, field researchers, and data analysts to open statistical datasets directly on an Android smartphone or tablet (Android 5.0 through Android 15) and execute over 785 econometric, statistical, mathematical, and data-management command, subcommand, and alias tokens locally without an internet connection or external Python/R/Termux setup.
 
 ## Key Capabilities
-- **Offline Native Kotlin Engine**: 17 modular statistical engines (~49,500 lines of Kotlin code) running regressions, matrix algebra, maximum likelihood, tests, data transformations, and plots locally on Android devices.
+- **Offline Native Kotlin Engine**: 17 modular statistical engines (50,400+ lines of Kotlin code) running regressions, matrix algebra, maximum likelihood, tests, data transformations, and plots locally on Android devices.
 - **Direct Multi-Format Data Engine**: Opens 36+ file formats (72 case patterns, 30 MIME types) directly from Telegram, WhatsApp, or Android File Manager via "Open with Bahirab Stats", including Stata (`.dta`), Excel (`.xlsx`, `.xls`, `.xlsm`, `.xlsb`), OpenDocument (`.ods`), CSV/TSV (`.csv`, `.tsv`, `.txt`, `.dat`), SPSS (`.sav`, `.zsav`), SAS (`.sas7bdat`, `.xpt`), R (`.rds`, `.rdata`), JSON/NDJSON/XML, and compressed archives (`.zip`, `.rar`, `.7z`, `.tar`, `.gz`, `.bz2`, `.xz`).
 - **Causal Inference, DiD, RDD & Synthetic Control**: `csdid` (Callaway & Sant'Anna), `did_imputation` (Borusyak et al.), `eventdd`, `rdrobust`, `rdbwselect`, `synth`, `teffects`, `psmatch2`, and `boottest` / `wildbootstrap`.
 - **High-Dimensional Panel & Dynamic GMM**: `reghdfe`, `ivreghdfe`, `xtset`, `xtreg` (FE/RE/BE/MLE/PA), `xtabond`, `xtabond2`, `xtdpdsys`, `xtscc` (Driscoll-Kraay), `xtpedroni`, and `xtwest`.
@@ -21,9 +21,9 @@ Bahirab Stats enables university students, thesis writers, field researchers, an
 
 ## Developer & Official Links
 - **Developer**: Abraham Amsalu Goshu (Bahirab), Ethiopia
-- **Official Website**: https://bahirab-stats.netlify.app/
-- **Command Reference**: https://bahirab-stats.netlify.app/commands.html
-- **Privacy Policy**: https://bahirab-stats.netlify.app/#privacy
+- **Official Website**: https://github.io/
+- **Command Reference**: https://github.io/commands.html
+- **Privacy Policy**: https://github.io/#privacy
 - **Android APK Releases**: https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases/latest/download/Bahirab.Stats.apk
 - **Support Email**: abrahamamsalu211@gmail.com
 - **Telegram Support**: https://t.me/Bahirab19

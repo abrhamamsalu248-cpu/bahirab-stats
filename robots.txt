@@ -16,4 +16,4 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-Sitemap: https://bahirab-stats.netlify.app/sitemap.xml
+Sitemap: https://github.io/sitemap.xml
