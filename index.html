@@ -25,19 +25,21 @@
         "alternateName": ["Bahirab Stats Android", "BahirabStata"],
         "applicationCategory": "EducationalApplication",
         "applicationSubCategory": "Statistical and Econometric Analysis Software",
-        "operatingSystem": "Android",
+        "operatingSystem": "Android 5.0+ (API 21-35)",
         "url": "https://bahirab-stats.netlify.app/",
         "downloadUrl": "https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases/latest/download/Bahirab.Stats.apk",
         "logo": "https://bahirab-stats.netlify.app/logo.svg",
         "softwareVersion": "1.0.0",
-        "description": "Bahirab Stats is an independent, offline Stata-compatible statistical and econometric workstation for Android developed by Abraham Amsalu Goshu (Bahirab). It opens .dta, Excel (.xlsx/.xls), CSV, SPSS (.sav), SAS, and R datasets directly on Android devices and executes over 300 econometric and data-management commands locally without an internet connection.",
+        "description": "Bahirab Stats is an independent, offline Stata-compatible statistical and econometric workstation for Android developed by Abraham Amsalu Goshu (Bahirab). It opens .dta, Excel (.xlsx/.xls), CSV, SPSS (.sav), SAS, and R datasets directly on Android devices and executes over 785 econometric, statistical, and data-management commands locally without an internet connection.",
         "featureList": [
           "Offline econometric and statistical computation engine for Android",
           "Native Stata .dta file reading and exporting",
-          "Direct 'Open With' support for 35+ file extensions (.dta, .xlsx, .xls, .csv, .sav, .sas7bdat, .rds, .do, .zip)",
+          "Direct 'Open With' support for 36+ file formats (72 case patterns) (.dta, .xlsx, .xls, .csv, .sav, .sas7bdat, .rds, .do, .zip)",
           "OLS, robust/clustered standard errors, IV/2SLS/GMM, Logit, Probit, Tobit, Poisson, Negative Binomial, and Heckman selection models",
           "Panel data econometrics (xtset, xtreg fixed/random effects, xtabond, xtdpdsys)",
-          "Time-series econometrics (tsset, ARDL, VAR, VECM, ARCH/GARCH, Dickey-Fuller unit root tests)",
+          "Causal inference & policy evaluation (csdid, did_imputation, eventdd, rdrobust, synth, psmatch2, boottest)",
+          "High-dimensional fixed effects & dynamic GMM (reghdfe, ivreghdfe, xtabond2, xtscc, xtpedroni, xtwest)",
+          "Time-series & macro-finance econometrics (tsset, ARDL, VAR, VECM, FEVD, MGARCH, Markov-switching, Monte Carlo simulate)",
           "Complex survey design (svyset, svy:) and publication-ready regression table generation (esttab, outreg2)",
           ".do script execution with loops and conditional blocks"
         ],
@@ -76,7 +78,7 @@
             "name": "What is Bahirab Stats?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Bahirab Stats is an independent, offline statistical and econometric workstation for Android developed by Abraham Amsalu Goshu (Bahirab). It enables students, thesis writers, researchers, and analysts to open .dta, Excel, CSV, and SPSS datasets and run over 300 Stata-compatible commands directly on an Android phone."
+              "text": "Bahirab Stats is an independent, offline statistical and econometric workstation for Android developed by Abraham Amsalu Goshu (Bahirab). It enables students, thesis writers, researchers, and analysts to open .dta, Excel, CSV, and SPSS datasets and run over 785 Stata-compatible commands directly on an Android phone."
             }
           },
           {
@@ -414,7 +416,7 @@
         <div class="stat-lbl">Local Computation Engine</div>
       </div>
       <div>
-        <div class="stat-num">300+</div>
+        <div class="stat-num"><a href="commands.html" style="color:inherit;text-decoration:none;">785+</a></div>
         <div class="stat-lbl">Commands & Statistical Aliases</div>
       </div>
       <div>
@@ -422,7 +424,7 @@
         <div class="stat-lbl">Native Read & Export Engine</div>
       </div>
       <div>
-        <div class="stat-num">35+</div>
+        <div class="stat-num">36+</div>
         <div class="stat-lbl">Direct 'Open With' Extensions</div>
       </div>
     </div>
@@ -449,38 +451,38 @@
 
       <div class="grid-3">
         <div class="card">
-          <h3>Cross-Section & Limited Dependent Models</h3>
+          <h3>Causal Inference, DiD, RDD &amp; Synthetic Control</h3>
           <p>
-            Matrix-engine estimation with robust and clustered standard errors, post-estimation tests, and marginal effects.
+            Modern policy-evaluation and treatment-effect estimators built natively into your mobile workstation.
           </p>
           <div class="tag-list">
-            <span class="tag">regress</span><span class="tag">ivregress 2sls/gmm</span><span class="tag">logit</span>
-            <span class="tag">probit</span><span class="tag">tobit</span><span class="tag">poisson</span>
-            <span class="tag">nbreg</span><span class="tag">heckman</span><span class="tag">margins</span>
+            <span class="tag">csdid</span><span class="tag">did_imputation</span><span class="tag">eventdd</span>
+            <span class="tag">rdrobust</span><span class="tag">rdbwselect</span><span class="tag">synth</span>
+            <span class="tag">teffects ipwra</span><span class="tag">psmatch2</span><span class="tag">boottest</span>
           </div>
         </div>
 
         <div class="card">
-          <h3>Panel Data & Time-Series Econometrics</h3>
+          <h3>High-Dimensional Panel, GMM &amp; Macro-Finance</h3>
           <p>
-            Declare panel or time structure and estimate static, dynamic GMM, cointegration, and volatility models.
+            Multi-way fixed effects, dynamic Arellano-Bond &amp; Blundell-Bond GMM, panel cointegration, and volatility models.
           </p>
           <div class="tag-list">
-            <span class="tag">xtset</span><span class="tag">xtreg fe/re</span><span class="tag">xtabond</span>
-            <span class="tag">xtdpdsys</span><span class="tag">tsset</span><span class="tag">ardl</span>
-            <span class="tag">var / vec</span><span class="tag">arch / garch</span><span class="tag">dfuller</span>
+            <span class="tag">reghdfe</span><span class="tag">ivreghdfe</span><span class="tag">xtabond2</span>
+            <span class="tag">xtpedroni</span><span class="tag">xtwest</span><span class="tag">xtscc</span>
+            <span class="tag">ardl</span><span class="tag">var / vec</span><span class="tag">mgarch</span><span class="tag">mswitch</span>
           </div>
         </div>
 
         <div class="card">
-          <h3>Survey Design, Tables & .do Scripting</h3>
+          <h3>Cross-Section, SEM, Survival &amp; Publication Tables</h3>
           <p>
-            Apply complex survey weights, run multi-line .do scripts with loops, and export publication-ready regression tables.
+            OLS, IV/2SLS/GMM, discrete choice, structural equation modeling, Monte Carlo simulation, and <code>esttab</code> exports.
           </p>
           <div class="tag-list">
-            <span class="tag">svyset / svy:</span><span class="tag">eststo / esttab</span><span class="tag">outreg2</span>
-            <span class="tag">bootstrap</span><span class="tag">stcox</span><span class="tag">foreach</span>
-            <span class="tag">twoway / graph</span><span class="tag">save, version(18)</span>
+            <span class="tag">regress</span><span class="tag">ivregress</span><span class="tag">logit / probit</span>
+            <span class="tag">sem / gsem</span><span class="tag">sureg / reg3</span><span class="tag">stcox / stcrreg</span>
+            <span class="tag">svy:</span><span class="tag">esttab</span><span class="tag">simulate</span>
           </div>
         </div>
       </div>
