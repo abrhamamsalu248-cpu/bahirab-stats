@@ -1,0 +1,30 @@
+# Bahirab Stats
+
+> Bahirab Stats is an independent, offline Stata-compatible statistical and econometric workstation for Android developed by Abraham Amsalu Goshu (Bahirab).
+
+## Overview
+Bahirab Stats enables university students, thesis writers, field researchers, and data analysts to open statistical datasets directly on an Android smartphone or tablet and execute over 300 econometric, statistical, and data-management commands locally without an internet connection.
+
+## Key Capabilities
+- **Offline Computation Engine**: Runs regressions, statistical tests, data transformations, and plots locally on Android devices.
+- **Direct Multi-Format Data Engine**: Opens 35+ file extensions directly from Telegram, WhatsApp, or Android File Manager via "Open with Bahirab Stats", including Stata (`.dta`), Excel (`.xlsx`, `.xls`), OpenDocument (`.ods`), CSV/TSV (`.csv`, `.tsv`, `.txt`, `.dat`), SPSS (`.sav`, `.zsav`), SAS (`.sas7bdat`, `.xpt`), R (`.rds`, `.rdata`), JSON/XML, and compressed archives (`.zip`, `.rar`, `.7z`, `.gz`).
+- **Stata File Export & Scripting**: Exports datasets back to `.dta` format and executes multi-line `.do` scripts including `foreach`, `forvalues`, and conditional blocks.
+- **Cross-Section & Limited Dependent Models**: `regress` (with robust and clustered standard errors), `ivregress` (2SLS/GMM), `logit`, `probit`, `tobit`, `poisson`, `nbreg`, `heckman`, and `margins`.
+- **Panel Data & Time-Series Econometrics**: `xtset`, `xtreg` (fixed and random effects), `xtabond`, `xtdpdsys`, `tsset`, `ardl`, `var`, `vec`, `arch`, `garch`, and `dfuller`.
+- **Survey Design & Publication Tables**: `svyset` / `svy:` weighted estimation, `bootstrap`, survival analysis (`stcox`), `twoway` / `graph` visualization, and publication-ready regression tables via `eststo`, `esttab`, and `outreg2`.
+
+## Access & Licensing
+- **3-Day Full Free Trial**: Available to test all commands on user datasets prior to activation.
+- **Personal Workstation License**: Permanent single-device license for students, researchers, and analysts.
+- **Institutional & Department Access**: Approved group licensing available by arrangement for selected university departments, colleges, and research institutions.
+
+## Developer & Official Links
+- **Developer**: Abraham Amsalu Goshu (Bahirab), Ethiopia
+- **Official Website**: https://bahirab-stats.netlify.app/
+- **Privacy Policy**: https://bahirab-stats.netlify.app/#privacy
+- **Android APK Releases**: https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases
+- **Support Email**: abrahamamsalu211@gmail.com
+- **Telegram Support**: https://t.me/Bahirab19
+
+## Independence Disclaimer
+Bahirab Stats is an independent educational and research software application and is not affiliated with, sponsored by, or endorsed by StataCorp LLC.

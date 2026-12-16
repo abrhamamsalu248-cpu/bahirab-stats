@@ -5,10 +5,110 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bahirab Stats — Statistical & Econometric Workstation for Android</title>
   <meta name="description" content="Bahirab Stats is an independent, offline Stata-compatible statistical and econometric workstation for Android developed by Abraham Amsalu Goshu (Bahirab)." />
+  <meta name="keywords" content="Bahirab Stats, Stata for Android, Econometrics Android App, Offline Statistics App, Abraham Amsalu Goshu, Bahirab, Regression on Phone, Panel Data Android" />
+  <meta name="author" content="Abraham Amsalu Goshu (Bahirab)" />
+  <link rel="canonical" href="https://bahirab-stats.netlify.app/" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
   <meta property="og:title" content="Bahirab Stats — Statistical & Econometric Workstation for Android" />
   <meta property="og:description" content="Run full econometric & statistical analysis on your Android phone offline. Open .dta, Excel, CSV, and SPSS files directly from Telegram or File Manager." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://bahirab-stats.netlify.app/" />
+  <meta property="og:image" content="https://bahirab-stats.netlify.app/logo.svg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Bahirab Stats",
+        "alternateName": ["Bahirab Stats Android", "BahirabStata"],
+        "applicationCategory": "EducationalApplication",
+        "applicationSubCategory": "Statistical and Econometric Analysis Software",
+        "operatingSystem": "Android",
+        "url": "https://bahirab-stats.netlify.app/",
+        "downloadUrl": "https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases",
+        "logo": "https://bahirab-stats.netlify.app/logo.svg",
+        "softwareVersion": "1.0.0",
+        "description": "Bahirab Stats is an independent, offline Stata-compatible statistical and econometric workstation for Android developed by Abraham Amsalu Goshu (Bahirab). It opens .dta, Excel (.xlsx/.xls), CSV, SPSS (.sav), SAS, and R datasets directly on Android devices and executes over 300 econometric and data-management commands locally without an internet connection.",
+        "featureList": [
+          "Offline econometric and statistical computation engine for Android",
+          "Native Stata .dta file reading and exporting",
+          "Direct 'Open With' support for 35+ file extensions (.dta, .xlsx, .xls, .csv, .sav, .sas7bdat, .rds, .do, .zip)",
+          "OLS, robust/clustered standard errors, IV/2SLS/GMM, Logit, Probit, Tobit, Poisson, Negative Binomial, and Heckman selection models",
+          "Panel data econometrics (xtset, xtreg fixed/random effects, xtabond, xtdpdsys)",
+          "Time-series econometrics (tsset, ARDL, VAR, VECM, ARCH/GARCH, Dickey-Fuller unit root tests)",
+          "Complex survey design (svyset, svy:) and publication-ready regression table generation (esttab, outreg2)",
+          ".do script execution with loops and conditional blocks"
+        ],
+        "author": {
+          "@type": "Person",
+          "name": "Abraham Amsalu Goshu",
+          "alternateName": "Bahirab",
+          "email": "abrahamamsalu211@gmail.com",
+          "url": "https://t.me/Bahirab19"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "3-Day Full Free Trial",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Full 3-day trial of all statistical and econometric commands on your own datasets."
+          },
+          {
+            "@type": "Offer",
+            "name": "Personal Workstation License",
+            "description": "Permanent single-device license for students, thesis writers, researchers, and analysts."
+          },
+          {
+            "@type": "Offer",
+            "name": "Institutional & Department Access",
+            "description": "Approved group licensing for selected university departments, colleges, and research institutions."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Bahirab Stats?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bahirab Stats is an independent, offline statistical and econometric workstation for Android developed by Abraham Amsalu Goshu (Bahirab). It enables students, thesis writers, researchers, and analysts to open .dta, Excel, CSV, and SPSS datasets and run over 300 Stata-compatible commands directly on an Android phone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Bahirab Stats work without an internet connection?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Once installed and activated (or during the 3-day trial), statistical calculations, regressions, file imports/exports, and graphs run locally offline on your phone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I copy regression tables into Word for my thesis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Long-press anywhere on the Results screen to copy the formatted output, or run esttab / outreg2 to generate clean publication tables ready to paste into Microsoft Word or Google Docs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Bahirab Stats affiliated with StataCorp LLC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Bahirab Stats is an independent academic and research software project developed by Abraham Amsalu Goshu (Bahirab) and is not affiliated with, sponsored by, or endorsed by StataCorp LLC."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
     :root {
       --navy: #0F294A;
@@ -49,14 +149,13 @@
       min-height: 62px; gap: 12px;
     }
     .brand {
-      display: flex; align-items: center; gap: 9px;
+      display: flex; align-items: center; gap: 10px;
       font-weight: 800; font-size: 1.08rem; white-space: nowrap; flex-shrink: 0;
     }
-    .brand-badge {
-      width: 32px; height: 32px; border-radius: 8px;
-      background: #fff; color: var(--navy);
-      display: grid; place-items: center; font-weight: 900; font-size: 1.05rem;
-      flex-shrink: 0;
+    .brand-logo {
+      width: 34px; height: 34px; border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0; display: block;
     }
     .nav-links {
       display: flex; align-items: center; gap: 18px; font-size: 0.9rem; white-space: nowrap;
@@ -76,11 +175,17 @@
     .hero-grid {
       display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 34px; align-items: center;
     }
+    .hero-brand-row {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+    }
+    .hero-logo {
+      width: 48px; height: 48px; border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); flex-shrink: 0;
+    }
     .pill {
       display: inline-block; background: rgba(13, 148, 136, 0.22);
       border: 1px solid rgba(94, 234, 212, 0.4); color: #99F6E4;
       padding: 5px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
-      margin-bottom: 14px;
     }
     .hero h1 { font-size: 2.38rem; line-height: 1.18; font-weight: 800; margin-bottom: 15px; }
     .hero p { color: #CBD5E1; font-size: 1.02rem; margin-bottom: 24px; max-width: 580px; }
@@ -135,9 +240,22 @@
 
     /* Sections */
     section { padding: 58px 0; }
-    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 38px; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 38px; }
     .sec-head h2 { font-size: 1.8rem; color: var(--navy); margin-bottom: 10px; }
     .sec-head p { color: var(--muted); font-size: 0.96rem; }
+
+    /* About Summary Box (AI & Human Clarity) */
+    .about-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 26px 28px; margin-bottom: 28px;
+      display: flex; align-items: flex-start; gap: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .about-card img {
+      width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0;
+    }
+    .about-card h3 { color: var(--navy); font-size: 1.15rem; margin-bottom: 6px; }
+    .about-card p { color: var(--muted); font-size: 0.94rem; }
 
     /* Feature & Step Cards */
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -207,6 +325,12 @@
     .footer-flex {
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; align-items: flex-start;
     }
+    .footer-brand {
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .footer-brand img {
+      width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0; margin-top: 2px;
+    }
     .footer-links a { color: #5EEAD4; }
     .footer-links a:hover { text-decoration: underline; }
 
@@ -218,6 +342,7 @@
       .brand { font-size: 1rem; }
       .nav-links { gap: 12px; font-size: 0.84rem; }
       .stat-num { font-size: 1.45rem; }
+      .about-card { flex-direction: column; }
     }
   </style>
 </head>
@@ -226,7 +351,7 @@
 <header>
   <div class="container nav">
     <a href="#" class="brand">
-      <span class="brand-badge">B</span>
+      <img src="/logo.svg" alt="Bahirab Stats Logo" class="brand-logo" />
       <span>Bahirab Stats</span>
     </a>
     <nav class="nav-links">
@@ -239,298 +364,320 @@
   </div>
 </header>
 
-<section class="hero">
-  <div class="container hero-grid">
-    <div>
-      <span class="pill">Android Statistical & Econometric Workstation</span>
-      <h1>Run Full Econometric & Statistical Analysis on Your Android Phone.</h1>
-      <p>
-        Developed by Abraham Amsalu Goshu (Bahirab). Open .dta, Excel, CSV, and SPSS datasets directly from Telegram or File Manager, run Stata-compatible commands offline, generate publication tables, and export .dta files.
-      </p>
-      <div class="cta-row">
-        <a href="https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases" target="_blank" class="btn btn-primary">Download Android APK</a>
-        <a href="https://t.me/Bahirab19" target="_blank" class="btn btn-secondary">Get Access Code (@Bahirab19)</a>
-      </div>
-      <div class="disclaimer-mini">
-        Independent academic & research software; not affiliated with or endorsed by StataCorp LLC.
-      </div>
-    </div>
-
-    <div class="terminal">
-      <div class="term-bar">
-        <div class="dots">
-          <span class="dot" style="background:#EF4444"></span>
-          <span class="dot" style="background:#F59E0B"></span>
-          <span class="dot" style="background:#10B981"></span>
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-brand-row">
+          <img src="/logo.svg" alt="Bahirab Stats App Icon" class="hero-logo" />
+          <span class="pill">Android Statistical & Econometric Workstation</span>
         </div>
-        <span class="term-title">Bahirab Stats — Live Console Preview</span>
-      </div>
-      <div class="term-tabs">
-        <button class="cmd-chip active" onclick="showDemo('ols', this)">regress</button>
-        <button class="cmd-chip" onclick="showDemo('panel', this)">xtreg, fe</button>
-        <button class="cmd-chip" onclick="showDemo('iv', this)">ivregress 2sls</button>
-        <button class="cmd-chip" onclick="showDemo('ts', this)">var / vec</button>
-        <button class="cmd-chip" onclick="showDemo('tab', this)">esttab</button>
-      </div>
-      <div class="term-body" id="termOutput"></div>
-    </div>
-  </div>
-</section>
-
-<div class="stats-strip">
-  <div class="container stats-grid">
-    <div>
-      <div class="stat-num">Offline</div>
-      <div class="stat-lbl">Local Computation Engine</div>
-    </div>
-    <div>
-      <div class="stat-num">300+</div>
-      <div class="stat-lbl">Commands & Statistical Aliases</div>
-    </div>
-    <div>
-      <div class="stat-num">.dta</div>
-      <div class="stat-lbl">Native Read & Export Engine</div>
-    </div>
-    <div>
-      <div class="stat-num">35+</div>
-      <div class="stat-lbl">Direct 'Open With' Extensions</div>
-    </div>
-  </div>
-</div>
-
-<section id="features">
-  <div class="container">
-    <div class="sec-head">
-      <h2>Built for Students, Field Researchers & Analysts</h2>
-      <p>
-        Everything you need for coursework, thesis analysis, and fieldwork quality checks right in your pocket.
-      </p>
-    </div>
-
-    <div class="grid-3">
-      <div class="card">
-        <h3>Cross-Section & Limited Dependent Models</h3>
+        <h1>Run Full Econometric & Statistical Analysis on Your Android Phone.</h1>
         <p>
-          Matrix-engine estimation with robust and clustered standard errors, post-estimation tests, and marginal effects.
+          Developed by Abraham Amsalu Goshu (Bahirab). Open .dta, Excel, CSV, and SPSS datasets directly from Telegram or File Manager, run Stata-compatible commands offline, generate publication tables, and export .dta files.
         </p>
-        <div class="tag-list">
-          <span class="tag">regress</span><span class="tag">ivregress 2sls/gmm</span><span class="tag">logit</span>
-          <span class="tag">probit</span><span class="tag">tobit</span><span class="tag">poisson</span>
-          <span class="tag">nbreg</span><span class="tag">heckman</span><span class="tag">margins</span>
+        <div class="cta-row">
+          <a href="https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases" target="_blank" class="btn btn-primary">Download Android APK</a>
+          <a href="https://t.me/Bahirab19" target="_blank" class="btn btn-secondary">Get Access Code (@Bahirab19)</a>
+        </div>
+        <div class="disclaimer-mini">
+          Independent academic & research software; not affiliated with or endorsed by StataCorp LLC.
         </div>
       </div>
 
-      <div class="card">
-        <h3>Panel Data & Time-Series Econometrics</h3>
-        <p>
-          Declare panel or time structure and estimate static, dynamic GMM, cointegration, and volatility models.
-        </p>
-        <div class="tag-list">
-          <span class="tag">xtset</span><span class="tag">xtreg fe/re</span><span class="tag">xtabond</span>
-          <span class="tag">xtdpdsys</span><span class="tag">tsset</span><span class="tag">ardl</span>
-          <span class="tag">var / vec</span><span class="tag">arch / garch</span><span class="tag">dfuller</span>
+      <div class="terminal">
+        <div class="term-bar">
+          <div class="dots">
+            <span class="dot" style="background:#EF4444"></span>
+            <span class="dot" style="background:#F59E0B"></span>
+            <span class="dot" style="background:#10B981"></span>
+          </div>
+          <span class="term-title">Bahirab Stats — Live Console Preview</span>
         </div>
+        <div class="term-tabs">
+          <button class="cmd-chip active" onclick="showDemo('ols', this)">regress</button>
+          <button class="cmd-chip" onclick="showDemo('panel', this)">xtreg, fe</button>
+          <button class="cmd-chip" onclick="showDemo('iv', this)">ivregress 2sls</button>
+          <button class="cmd-chip" onclick="showDemo('ts', this)">var / vec</button>
+          <button class="cmd-chip" onclick="showDemo('tab', this)">esttab</button>
+        </div>
+        <div class="term-body" id="termOutput"></div>
       </div>
+    </div>
+  </section>
 
-      <div class="card">
-        <h3>Survey Design, Tables & .do Scripting</h3>
-        <p>
-          Apply complex survey weights, run multi-line .do scripts with loops, and export publication-ready regression tables.
-        </p>
-        <div class="tag-list">
-          <span class="tag">svyset / svy:</span><span class="tag">eststo / esttab</span><span class="tag">outreg2</span>
-          <span class="tag">bootstrap</span><span class="tag">stcox</span><span class="tag">foreach</span>
-          <span class="tag">twoway / graph</span><span class="tag">save, version(18)</span>
-        </div>
+  <div class="stats-strip">
+    <div class="container stats-grid">
+      <div>
+        <div class="stat-num">Offline</div>
+        <div class="stat-lbl">Local Computation Engine</div>
+      </div>
+      <div>
+        <div class="stat-num">300+</div>
+        <div class="stat-lbl">Commands & Statistical Aliases</div>
+      </div>
+      <div>
+        <div class="stat-num">.dta</div>
+        <div class="stat-lbl">Native Read & Export Engine</div>
+      </div>
+      <div>
+        <div class="stat-num">35+</div>
+        <div class="stat-lbl">Direct 'Open With' Extensions</div>
       </div>
     </div>
   </div>
-</section>
 
-<section id="formats" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
-  <div class="container">
-    <div class="sec-head">
-      <h2>Seamless Multi-Format Data Engine</h2>
-      <p>
-        Tap any dataset in Telegram, WhatsApp, or your File Manager and choose "Open with Bahirab Stats".
-      </p>
-    </div>
-    <div class="grid-3">
-      <div class="card">
-        <h3>Stata & Scripts</h3>
-        <p>Binary and XML parser for classic and modern Stata datasets plus .do script execution.</p>
-        <div class="tag-list">
-          <span class="tag">.dta</span><span class="tag">.do</span><span class="tag">.ado</span>
-        </div>
-      </div>
-      <div class="card">
-        <h3>Spreadsheets & Text</h3>
-        <p>Automatic header detection, variable sanitization, and string/numeric type inference.</p>
-        <div class="tag-list">
-          <span class="tag">.xlsx</span><span class="tag">.xls</span><span class="tag">.ods</span>
-          <span class="tag">.csv</span><span class="tag">.tsv</span><span class="tag">.txt</span><span class="tag">.dat</span>
-        </div>
-      </div>
-      <div class="card">
-        <h3>SPSS, SAS, R & Archives</h3>
-        <p>Direct extraction and conversion from statistical packages and compressed archives.</p>
-        <div class="tag-list">
-          <span class="tag">.sav / .zsav</span><span class="tag">.sas7bdat / .xpt</span>
-          <span class="tag">.rds / .rdata</span><span class="tag">.json / .xml</span>
-          <span class="tag">.zip / .rar / .7z / .gz</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="install">
-  <div class="container">
-    <div class="sec-head">
-      <h2>How to Install & Get Started (3 Easy Steps)</h2>
-      <p>
-        Install the official Android APK in under a minute and test it on your own datasets.
-      </p>
-    </div>
-    <div class="grid-3">
-      <div class="card">
-        <div class="step-num">1</div>
-        <h3>Download the Official APK</h3>
-        <p>
-          Tap "Download Android APK" above to get the latest signed release package from our official GitHub Releases page.
-        </p>
-      </div>
-      <div class="card">
-        <div class="step-num">2</div>
-        <h3>Allow App Installation</h3>
-        <p>
-          Open the downloaded .apk file. If Android asks for permission, tap Settings → Allow from this source, then tap Install.
-        </p>
-      </div>
-      <div class="card">
-        <div class="step-num">3</div>
-        <h3>Start Trial or Enter Code</h3>
-        <p>
-          Tap "Start 3-Day Free Trial" to explore immediately, or enter your personal or institutional activation code obtained via @Bahirab19.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="access" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
-  <div class="container">
-    <div class="sec-head">
-      <h2>Access Plans</h2>
-      <p>
-        Start with a 3-day free trial, activate a personal license, or inquire about approved university and institutional access.
-      </p>
-    </div>
-
-    <div class="pricing-grid">
-      <div class="price-card">
+  <section id="features">
+    <div class="container">
+      <article class="about-card">
+        <img src="/logo.svg" alt="Bahirab Stats Icon" />
         <div>
-          <span class="badge-top">FREE TRIAL</span>
-          <div class="price-title">3-Day Full Trial</div>
-          <div class="price-sub">Test all commands on your own datasets before purchasing a license.</div>
-          <ul class="price-list">
-            <li>Access to all econometric estimators</li>
-            <li>Open .dta, Excel, CSV, and SPSS files</li>
-            <li>Offline local execution</li>
-          </ul>
+          <h3>About Bahirab Stats</h3>
+          <p>
+            <strong>Bahirab Stats</strong> is a mobile statistical and econometric workstation for Android created by <strong>Abraham Amsalu Goshu (Bahirab)</strong>. Designed for economics and statistics students, thesis writers, and field researchers, it brings interactive command-line and <code>.do</code> script execution to smartphones—allowing users to inspect data, run cross-sectional, panel, time-series, and survey regressions offline, and export Stata-compatible <code>.dta</code> datasets and publication-ready tables without requiring a laptop.
+          </p>
         </div>
-        <a href="https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases" target="_blank" class="btn btn-primary">Download & Start Trial</a>
+      </article>
+
+      <div class="sec-head">
+        <h2>Built for Students, Field Researchers & Analysts</h2>
+        <p>
+          Everything you need for coursework, thesis analysis, and fieldwork quality checks right in your pocket.
+        </p>
       </div>
 
-      <div class="price-card featured">
-        <div>
-          <span class="badge-top">INDIVIDUAL LICENSE</span>
-          <div class="price-title">Personal Workstation License</div>
-          <div class="price-sub">Permanent single-device activation for students, thesis writers, researchers, and analysts.</div>
-          <ul class="price-list">
-            <li>Complete thesis & research econometrics toolkit</li>
-            <li>Panel, Time-Series, IV/GMM & Survey engines</li>
-            <li>Direct in-app Admin support & code delivery</li>
-          </ul>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Cross-Section & Limited Dependent Models</h3>
+          <p>
+            Matrix-engine estimation with robust and clustered standard errors, post-estimation tests, and marginal effects.
+          </p>
+          <div class="tag-list">
+            <span class="tag">regress</span><span class="tag">ivregress 2sls/gmm</span><span class="tag">logit</span>
+            <span class="tag">probit</span><span class="tag">tobit</span><span class="tag">poisson</span>
+            <span class="tag">nbreg</span><span class="tag">heckman</span><span class="tag">margins</span>
+          </div>
         </div>
-        <a href="https://t.me/Bahirab19" target="_blank" class="btn btn-primary">Get License (@Bahirab19)</a>
+
+        <div class="card">
+          <h3>Panel Data & Time-Series Econometrics</h3>
+          <p>
+            Declare panel or time structure and estimate static, dynamic GMM, cointegration, and volatility models.
+          </p>
+          <div class="tag-list">
+            <span class="tag">xtset</span><span class="tag">xtreg fe/re</span><span class="tag">xtabond</span>
+            <span class="tag">xtdpdsys</span><span class="tag">tsset</span><span class="tag">ardl</span>
+            <span class="tag">var / vec</span><span class="tag">arch / garch</span><span class="tag">dfuller</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Survey Design, Tables & .do Scripting</h3>
+          <p>
+            Apply complex survey weights, run multi-line .do scripts with loops, and export publication-ready regression tables.
+          </p>
+          <div class="tag-list">
+            <span class="tag">svyset / svy:</span><span class="tag">eststo / esttab</span><span class="tag">outreg2</span>
+            <span class="tag">bootstrap</span><span class="tag">stcox</span><span class="tag">foreach</span>
+            <span class="tag">twoway / graph</span><span class="tag">save, version(18)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="formats" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Seamless Multi-Format Data Engine</h2>
+        <p>
+          Tap any dataset in Telegram, WhatsApp, or your File Manager and choose "Open with Bahirab Stats".
+        </p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Stata & Scripts</h3>
+          <p>Binary and XML parser for classic and modern Stata datasets plus .do script execution.</p>
+          <div class="tag-list">
+            <span class="tag">.dta</span><span class="tag">.do</span><span class="tag">.ado</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Spreadsheets & Text</h3>
+          <p>Automatic header detection, variable sanitization, and string/numeric type inference.</p>
+          <div class="tag-list">
+            <span class="tag">.xlsx</span><span class="tag">.xls</span><span class="tag">.ods</span>
+            <span class="tag">.csv</span><span class="tag">.tsv</span><span class="tag">.txt</span><span class="tag">.dat</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>SPSS, SAS, R & Archives</h3>
+          <p>Direct extraction and conversion from statistical packages and compressed archives.</p>
+          <div class="tag-list">
+            <span class="tag">.sav / .zsav</span><span class="tag">.sas7bdat / .xpt</span>
+            <span class="tag">.rds / .rdata</span><span class="tag">.json / .xml</span>
+            <span class="tag">.zip / .rar / .7z / .gz</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="container">
+      <div class="sec-head">
+        <h2>How to Install & Get Started (3 Easy Steps)</h2>
+        <p>
+          Install the official Android APK in under a minute and test it on your own datasets.
+        </p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Download the Official APK</h3>
+          <p>
+            Tap "Download Android APK" above to get the latest signed release package from our official GitHub Releases page.
+          </p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Allow App Installation</h3>
+          <p>
+            Open the downloaded .apk file. If Android asks for permission, tap Settings → Allow from this source, then tap Install.
+          </p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Start Trial or Enter Code</h3>
+          <p>
+            Tap "Start 3-Day Free Trial" to explore immediately, or enter your personal or institutional activation code obtained via @Bahirab19.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="access" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Access Plans</h2>
+        <p>
+          Start with a 3-day free trial, activate a personal license, or inquire about approved university and institutional access.
+        </p>
       </div>
 
-      <div class="price-card">
-        <div>
-          <span class="badge-top">UNIVERSITIES & INSTITUTIONS</span>
-          <div class="price-title">Institutional & Department Access</div>
-          <div class="price-sub">Approved group licensing for selected university departments, colleges, and research institutions.</div>
-          <ul class="price-list">
-            <li>Department-wide or student cohort activation</li>
-            <li>Custom institutional arrangement & onboarding</li>
-            <li>Priority technical support from developer</li>
-          </ul>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <span class="badge-top">FREE TRIAL</span>
+            <div class="price-title">3-Day Full Trial</div>
+            <div class="price-sub">Test all commands on your own datasets before purchasing a license.</div>
+            <ul class="price-list">
+              <li>Access to all econometric estimators</li>
+              <li>Open .dta, Excel, CSV, and SPSS files</li>
+              <li>Offline local execution</li>
+            </ul>
+          </div>
+          <a href="https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases" target="_blank" class="btn btn-primary">Download & Start Trial</a>
         </div>
-        <a href="https://t.me/Bahirab19" target="_blank" class="btn btn-primary">Contact for Partnership</a>
+
+        <div class="price-card featured">
+          <div>
+            <span class="badge-top">INDIVIDUAL LICENSE</span>
+            <div class="price-title">Personal Workstation License</div>
+            <div class="price-sub">Permanent single-device activation for students, thesis writers, researchers, and analysts.</div>
+            <ul class="price-list">
+              <li>Complete thesis & research econometrics toolkit</li>
+              <li>Panel, Time-Series, IV/GMM & Survey engines</li>
+              <li>Direct in-app Admin support & code delivery</li>
+            </ul>
+          </div>
+          <a href="https://t.me/Bahirab19" target="_blank" class="btn btn-primary">Get License (@Bahirab19)</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <span class="badge-top">UNIVERSITIES & INSTITUTIONS</span>
+            <div class="price-title">Institutional & Department Access</div>
+            <div class="price-sub">Approved group licensing for selected university departments, colleges, and research institutions.</div>
+            <ul class="price-list">
+              <li>Department-wide or student cohort activation</li>
+              <li>Custom institutional arrangement & onboarding</li>
+              <li>Priority technical support from developer</li>
+            </ul>
+          </div>
+          <a href="https://t.me/Bahirab19" target="_blank" class="btn btn-primary">Contact for Partnership</a>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="faq">
-  <div class="container">
-    <div class="sec-head">
-      <h2>Frequently Asked Questions</h2>
+  <section id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>What is Bahirab Stats and who developed it?</summary>
+          <p>Bahirab Stats is an independent statistical and econometric workstation for Android created by Abraham Amsalu Goshu (Bahirab). It lets students, researchers, and analysts run Stata-compatible econometric models, data management commands, and .do scripts directly on Android phones.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does Bahirab Stats work without an internet connection?</summary>
+          <p>Yes. Once installed and activated (or during your 3-day trial), statistical calculations, regressions, file imports/exports, and graphs run locally offline on your phone.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I copy regression tables into Word for my thesis?</summary>
+          <p>Long-press anywhere on the Results screen to copy the formatted output, or run esttab / outreg2 to generate clean publication tables ready to paste into Microsoft Word or Google Docs.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is my dataset uploaded to any server?</summary>
+          <p>No. Your research files remain on your Android device and are processed locally in memory.</p>
+        </details>
+      </div>
     </div>
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary>Does Bahirab Stats work without an internet connection?</summary>
-        <p>Yes. Once installed and activated (or during your 3-day trial), statistical calculations, regressions, file imports/exports, and graphs run locally offline on your phone.</p>
-      </details>
-      <details class="faq-item">
-        <summary>How do I copy regression tables into Word for my thesis?</summary>
-        <p>Long-press anywhere on the Results screen to copy the formatted output, or run esttab / outreg2 to generate clean publication tables ready to paste into Microsoft Word or Google Docs.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Is my dataset uploaded to any server?</summary>
-        <p>No. Your research files remain on your Android device and are processed locally in memory.</p>
-      </details>
+  </section>
+
+  <section id="privacy" style="padding-top:10px;">
+    <div class="container">
+      <div class="legal-box">
+        <h2 style="color:var(--navy); margin-bottom:6px;">Privacy Policy & Academic Disclaimer</h2>
+        <p style="font-size:0.84rem; color:#64748B;">Effective Date: December 2026 • Developer: Abraham Amsalu Goshu (Bahirab)</p>
+
+        <h3>1. Local-First Data Processing (Your Research Data Stays on Your Device)</h3>
+        <p>Bahirab Stats processes all statistical datasets (.dta, .xlsx, .csv, .sav, etc.), .do scripts, regression outputs, and graphs locally on your Android device. We do not upload, collect, store, or transmit your research datasets to any external server.</p>
+
+        <h3>2. Information We Collect for Licensing & Support</h3>
+        <ul>
+          <li><strong>Activation & Device Identifier:</strong> When you activate a license code or start a trial, the app generates a local device fingerprint and verifies your access code to prevent unauthorized code sharing.</li>
+          <li><strong>In-App Admin Support Messages:</strong> If you voluntarily send a message via the in-app "Message Admin / Inbox" feature to request an activation code, institutional access, or technical assistance, your name, device code, and message text are transmitted solely to respond to your support request.</li>
+        </ul>
+
+        <h3>3. Permissions Used</h3>
+        <ul>
+          <li><strong>INTERNET:</strong> Used exclusively for license activation verification, checking admin replies in the support inbox, and opening external support links. Core statistical computations run offline.</li>
+          <li><strong>File Access (Storage Access Framework):</strong> Used only when you explicitly select or open a dataset or script file.</li>
+        </ul>
+
+        <h3>4. Trademark & Academic Independence Disclaimer</h3>
+        <p>Bahirab Stats is an independent software project developed by Abraham Amsalu Goshu (Bahirab) for educational and research purposes. "Stata" is a registered trademark of StataCorp LLC. Bahirab Stats is not affiliated with, sponsored by, or endorsed by StataCorp LLC.</p>
+
+        <h3>5. Contact & Data Deletion Requests</h3>
+        <p>For technical support, license inquiries, institutional partnerships, or deletion of support inbox messages, contact the developer directly via Email at <a href="mailto:abrahamamsalu211@gmail.com" style="color:var(--teal); font-weight:700;">abrahamamsalu211@gmail.com</a> or on Telegram at <a href="https://t.me/Bahirab19" style="color:var(--teal); font-weight:700;">@Bahirab19</a>.</p>
+      </div>
     </div>
-  </div>
-</section>
-
-<section id="privacy" style="padding-top:10px;">
-  <div class="container">
-    <div class="legal-box">
-      <h2 style="color:var(--navy); margin-bottom:6px;">Privacy Policy & Academic Disclaimer</h2>
-      <p style="font-size:0.84rem; color:#64748B;">Effective Date: December 2026 • Developer: Abraham Amsalu Goshu (Bahirab)</p>
-
-      <h3>1. Local-First Data Processing (Your Research Data Stays on Your Device)</h3>
-      <p>Bahirab Stats processes all statistical datasets (.dta, .xlsx, .csv, .sav, etc.), .do scripts, regression outputs, and graphs locally on your Android device. We do not upload, collect, store, or transmit your research datasets to any external server.</p>
-
-      <h3>2. Information We Collect for Licensing & Support</h3>
-      <ul>
-        <li><strong>Activation & Device Identifier:</strong> When you activate a license code or start a trial, the app generates a local device fingerprint and verifies your access code to prevent unauthorized code sharing.</li>
-        <li><strong>In-App Admin Support Messages:</strong> If you voluntarily send a message via the in-app "Message Admin / Inbox" feature to request an activation code, institutional access, or technical assistance, your name, device code, and message text are transmitted solely to respond to your support request.</li>
-      </ul>
-
-      <h3>3. Permissions Used</h3>
-      <ul>
-        <li><strong>INTERNET:</strong> Used exclusively for license activation verification, checking admin replies in the support inbox, and opening external support links. Core statistical computations run offline.</li>
-        <li><strong>File Access (Storage Access Framework):</strong> Used only when you explicitly select or open a dataset or script file.</li>
-      </ul>
-
-      <h3>4. Trademark & Academic Independence Disclaimer</h3>
-      <p>Bahirab Stats is an independent software project developed by Abraham Amsalu Goshu (Bahirab) for educational and research purposes. "Stata" is a registered trademark of StataCorp LLC. Bahirab Stats is not affiliated with, sponsored by, or endorsed by StataCorp LLC.</p>
-
-      <h3>5. Contact & Data Deletion Requests</h3>
-      <p>For technical support, license inquiries, institutional partnerships, or deletion of support inbox messages, contact the developer directly via Email at <a href="mailto:abrahamamsalu211@gmail.com" style="color:var(--teal); font-weight:700;">abrahamamsalu211@gmail.com</a> or on Telegram at <a href="https://t.me/Bahirab19" style="color:var(--teal); font-weight:700;">@Bahirab19</a>.</p>
-    </div>
-  </div>
-</section>
+  </section>
+</main>
 
 <footer>
   <div class="container footer-flex">
-    <div>
-      <strong style="color:#fff;">Bahirab Stats</strong> — Statistical & Econometric Workstation<br />
-      <span>Developed by Abraham Amsalu Goshu (Bahirab) • Ethiopia</span><br />
-      <span style="font-size:0.8rem; color:#94A3B8;">Independent software; not affiliated with StataCorp LLC.</span>
+    <div class="footer-brand">
+      <img src="/logo.svg" alt="Bahirab Stats Logo" />
+      <div>
+        <strong style="color:#fff;">Bahirab Stats</strong> — Statistical & Econometric Workstation<br />
+        <span>Developed by Abraham Amsalu Goshu (Bahirab) • Ethiopia</span><br />
+        <span style="font-size:0.8rem; color:#94A3B8;">Independent software; not affiliated with StataCorp LLC.</span>
+      </div>
     </div>
     <div class="footer-links">
       <div>Email: <a href="mailto:abrahamamsalu211@gmail.com">abrahamamsalu211@gmail.com</a></div>
