@@ -649,6 +649,16 @@
 
       <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-bottom:28px;">
         <div class="card">
+          <h3>3. Independent Benchmark: Longley (1967) NIST / Stata Precision Test</h3>
+          <p style="margin-bottom:10px;">External dataset: <code>longley_benchmark.csv</code> &bull; <code>regress TOTEMP GNPDEFL GNP UNEMP ARMED POP YEAR</code></p>
+          <div class="term-body" style="min-height:190px; border-radius:10px; font-size:0.78rem;">Official Stata &amp; Bahirab Stats (Exact Match to 7 Digits):
+R-squared = 0.9955 | Adj R-sq = 0.9925 | F(6, 9) = 330.29
+GNPDEFL =  15.06187   | GNP  = -.0358192
+UNEMP   = -2.020230   | ARMED= -1.033227
+POP     = -.0511041   | YEAR =  1829.151
+_cons   = -3482259    | Root MSE = 304.85</div>
+        </div>
+        <div class="card">
           <h3>1. Time-Series OLS &amp; Breusch-Godfrey LM Test</h3>
           <p style="margin-bottom:10px;">Dataset: <code>eth_macro</code> (48 obs) &bull; <code>regress inf ln_m2 exports</code> &amp; <code>estat bgodfrey, lags(1/2)</code></p>
           <div class="term-body" style="min-height:190px; border-radius:10px; font-size:0.78rem;">. estat bgodfrey, lags(1/2)
@@ -685,7 +695,7 @@ Breusch-Pagan / Cook-Weisberg test for heteroskedasticity
       </div>
 
       <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
-        <div class="card" style="padding:14px;">
+        <div class="card" style="padding:16px; grid-column: 1 / -1;">
           <img src="screenshots/landscape_stata.jpg" alt="Bahirab Stats Landscape 3-Pane Stata Layout" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
           <h3>Desktop-Style Landscape Layout</h3>
           <p>Full 3-pane workspace with Command History, Results console, and Variables/Properties inspector.</p>
@@ -721,7 +731,7 @@ Breusch-Pagan / Cook-Weisberg test for heteroskedasticity
           <p>Combined scatter plots and OLS trend lines (<code>twoway (scatter y x) (lfit y x)</code>) with legend &amp; export.</p>
         </div>
 
-        <div class="card" style="padding:14px;">
+        <div class="card" style="padding:16px; grid-column: 1 / -1;">
           <img src="screenshots/data_editor.jpg" alt="Bahirab Stats Data Editor Spreadsheet View" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
           <h3>Stata-Style Data Editor (Edit / Browse)</h3>
           <p>Inspect and edit dataset variables, rows, and cell values (<code>id[1] = 1</code>) in portrait or landscape.</p>
@@ -933,6 +943,21 @@ Standard errors in parentheses
     if (btn) btn.classList.add('active');
   }
   showDemo('ols');
+</script>
+
+<div id="imgLightbox" onclick="this.style.display='none'" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.92); z-index:9999; align-items:center; justify-content:center; padding:16px; cursor:zoom-out;">
+  <img id="imgLightboxTarget" src="" alt="Full Size Preview" style="max-width:96vw; max-height:92vh; border-radius:10px; box-shadow:0 20px 50px rgba(0,0,0,0.6); border:2px solid #334155;">
+</div>
+<script>
+document.querySelectorAll('#comparison img').forEach(function(im) {
+  im.style.cursor = 'zoom-in';
+  im.title = 'Tap to zoom full screen';
+  im.addEventListener('click', function() {
+    var lb = document.getElementById('imgLightbox');
+    document.getElementById('imgLightboxTarget').src = this.src;
+    lb.style.display = 'flex';
+  });
+});
 </script>
 </body>
 </html>
