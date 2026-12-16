@@ -356,7 +356,7 @@
     </a>
     <nav class="nav-links">
       <a href="#comparison" class="hide-sm">Stata Comparison</a>
-      <a href="commands.html" class="hide-sm">Commands (730+)</a>
+      <a href="commands.html" class="hide-sm">Commands (785+)</a>
       <a href="#specs" class="hide-sm">Specs &amp; Limits</a>
       <a href="#access" class="hide-sm">Access Plans</a>
       <a href="#legal">Terms &amp; Privacy</a>
@@ -375,7 +375,7 @@
         </div>
         <h1>Run Full Econometric & Statistical Analysis on Your Android Phone.</h1>
         <p>
-          Developed by Abraham Amsalu Goshu (Bahirab). Open .dta, Excel, CSV, and SPSS datasets directly from Telegram or File Manager, run Stata-compatible commands offline, generate publication tables, and export .dta files.
+          Developed by Abraham Amsalu Goshu (Bahirab). Open .dta, Excel, CSV, SPSS, JSON, and compressed archives (.zip, .rar, .7z) directly from Telegram or File Manager, run 785+ Stata-compatible commands offline, generate publication tables, and export .dta files.
         </p>
         <div class="cta-row">
           <a href="https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases/latest/download/Bahirab.Stats.apk" target="_blank" class="btn btn-primary">Download Android APK</a>
@@ -774,30 +774,31 @@
         </p>
       </div>
       <div class="grid-3">
-        <div class="card">
+                <div class="card">
           <h3>Requirements &amp; Compatibility</h3>
-          <ul style="padding-left:18px; display:grid; gap:6px;">
-            <li><strong>OS:</strong> Android smartphones &amp; tablets (modern Android builds)</li>
-            <li><strong>Memory &amp; Storage:</strong> Sufficient free RAM for in-memory matrix operations and storage for APK + datasets</li>
-            <li><strong>Execution Mode:</strong> Runs locally offline after activation or during the 3-day trial</li>
-            <li><strong>Testing:</strong> Verified on econometric datasets (<code>eth_macro</code>, <code>eth_wages</code>, panel, time-series)</li>
+          <ul style="margin:10px 0 0 18px; line-height:1.65;">
+            <li><strong>Android OS:</strong> Android 5.0 Lollipop (API 21) through Android 15 (API 35) on smartphones &amp; tablets.</li>
+            <li><strong>Self-Contained Engine:</strong> Native Kotlin statistical &amp; matrix workstation (17 modules, ~49,500 lines of code) &mdash; requires zero external Python, R, or Termux setup.</li>
+            <li><strong>Execution &amp; Privacy:</strong> 100% offline local computation; requests <code>INTERNET</code> permission solely for license verification &amp; support inbox, with Storage Access Framework file picking.</li>
+            <li><strong>Benchmarks &amp; Bundled Data:</strong> Verified to 7 significant digits on NIST Longley (1967) plus 5 built-in offline datasets (<code>eth_wages</code>, <code>credit_default</code>, <code>eth_macro</code>, <code>firm_panel</code>, <code>addis_retail</code>).</li>
           </ul>
         </div>
 
         <div class="card">
           <h3>Known Limitations (Honest Scope)</h3>
-          <ul style="padding-left:18px; display:grid; gap:6px;">
-            <li><strong>Mobile Hardware Scale:</strong> Very large datasets or heavy simulation loops are bounded by phone RAM and CPU speed compared to desktop workstations.</li>
-            <li><strong>Independent Implementation:</strong> Not every specialized third-party Stata community <code>.ado</code> package exists natively on mobile.</li>
-            <li><strong>Ongoing Numlist / Syntax Parity:</strong> Complex options are continuously expanded; report any edge case to <a href="https://t.me/Bahirab19" target="_blank" style="color:var(--teal); font-weight:700;">@Bahirab19</a>.</li>
+          <ul style="margin:10px 0 0 18px; line-height:1.65;">
+            <li><strong>Mobile Hardware Scale:</strong> Massive multi-million-row datasets or high-replication bootstrap/Monte Carlo loops are bounded by phone RAM and CPU speed compared to desktop workstations.</li>
+            <li><strong>Community Packages &amp; Mata:</strong> While flagship community estimators (<code>reghdfe</code>, <code>ivreghdfe</code>, <code>xtabond2</code>, <code>csdid</code>, <code>rdrobust</code>, <code>synth</code>, <code>esttab</code>, <code>outreg2</code>, <code>coefplot</code>) are built in natively, arbitrary external <code>.ado</code> files with compiled Mata binaries are not executed.</li>
+            <li><strong>Ongoing Parity Expansion:</strong> Specialized sub-options are continuously expanded; report any edge case directly via in-app support or <a href="https://t.me/Bahirab19" target="_blank" rel="noopener">@Bahirab19</a>.</li>
           </ul>
         </div>
 
         <div class="card">
           <h3>Version History / Changelog</h3>
-          <ul style="padding-left:18px; display:grid; gap:6px;">
-            <li><strong>v1.0.0 (Current Release):</strong> Added full numlist lag parsing (<code>lags(1/2)</code>, <code>lags(1 2)</code>, <code>lags(1(1)3)</code>) for <code>bgodfrey</code>, <code>durbinalt</code>, <code>archlm</code>, <code>vec</code>, and <code>vecrank</code>.</li>
-            <li><strong>Core Workstation:</strong> Offline OLS, IV/2SLS/GMM, panel (<code>xtreg</code>), time-series (<code>ardl</code>, <code>var</code>, <code>vec</code>), survey (<code>svy:</code>), tables (<code>esttab</code>), and multi-format import/export.</li>
+          <ul style="margin:10px 0 0 18px; line-height:1.65;">
+            <li><strong>v1.0.0 (Current Release):</strong> Full 785+ token command, subcommand, alias &amp; math-function engine with full numlist lag parsing (<code>lags(1/2)</code>, <code>lags(1(1)3)</code>).</li>
+            <li><strong>PhD Causal &amp; Panel Suite:</strong> Native <code>csdid</code>, <code>did_imputation</code>, <code>eventdd</code>, <code>rdrobust</code>, <code>synth</code>, <code>psmatch2</code>, <code>reghdfe</code>, <code>ivreghdfe</code>, <code>xtabond2</code>, <code>xtscc</code>, <code>xtpedroni</code>, <code>xtwest</code>, and <code>boottest</code>.</li>
+            <li><strong>Macro-Finance, SEM &amp; I/O:</strong> <code>mgarch</code>, <code>mswitch</code>, <code>ardl</code>, <code>var/vec</code>, <code>sem/gsem</code>, <code>simulate</code>, <code>esttab</code>, and archive-aware import (<code>.dta</code>, <code>.xlsx</code>, <code>.sav</code>, <code>.sas7bdat</code>, <code>.rds</code>, <code>.json</code>, <code>.zip</code>, <code>.rar</code>, <code>.7z</code>).</li>
           </ul>
         </div>
       </div>
