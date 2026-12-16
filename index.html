@@ -641,53 +641,65 @@
   <section id="comparison" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
     <div class="container">
       <div class="sec-head">
-        <h2>Official Stata vs. Bahirab Stats Output Comparison</h2>
+        <h2>Official Stata vs. Bahirab Stats Side-by-Side Verification</h2>
         <p>
-          Exact numerical alignment verified on both time-series and cross-sectional econometric models.
+          Direct output comparison on the NIST / Stata <strong>Longley (1967)</strong> macroeconomic benchmark dataset (<code>regress TOTEMP GNPDEFL GNP UNEMP ARMED POP YEAR</code>, <code>estat vif</code>, <code>estat dwatson</code>, and <code>estat bgodfrey, lags(1/2)</code>) — matching Official Stata to 7 significant digits.
         </p>
       </div>
 
-      <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-bottom:28px;">
+      <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); margin-bottom:24px;">
         <div class="card">
-          <h3>3. Independent Benchmark: Longley (1967) NIST / Stata Precision Test</h3>
-          <p style="margin-bottom:10px;">External dataset: <code>longley_benchmark.csv</code> &bull; <code>regress TOTEMP GNPDEFL GNP UNEMP ARMED POP YEAR</code></p>
-          <div class="term-body" style="background:#0F172A; color:#E2E8F0; padding:14px; min-height:190px; border-radius:10px; font-size:0.78rem; line-height:1.45; overflow-x:auto; white-space:pre;">Official Stata &amp; Bahirab Stats (Exact Match to 7 Digits):
-R-squared = 0.9955 | Adj R-sq = 0.9925 | F(6, 9) = 330.29
-GNPDEFL =  15.06187   | GNP  = -.0358192
-UNEMP   = -2.020230   | ARMED= -1.033227
-POP     = -.0511041   | YEAR =  1829.151
-_cons   = -3482259    | Root MSE = 304.85</div>
+          <h3>Official Stata Output (Desktop Reference)</h3>
+          <p style="margin-bottom:10px;">Standard Stata OLS &amp; postestimation output on <code>longley</code> (16 obs, 7 vars)</p>
+          <div class="term-body" style="background:#0F172A; color:#E2E8F0; padding:14px; min-height:265px; border-radius:10px; font-size:0.75rem; line-height:1.45; overflow-x:auto; white-space:pre;">. regress TOTEMP GNPDEFL GNP UNEMP ARMED POP YEAR
+
+  Number of obs =      16    F(6, 9)       =  330.29
+  R-squared     =  0.9955    Prob > F      =  0.0000
+  Adj R-squared =  0.9925    Root MSE      =  304.85
+----------------------------------------------------------
+      TOTEMP |      Coef.   Std. Err.      t    P>|t|
+-------------+--------------------------------------------
+     GNPDEFL |   15.06187   84.91493     0.18   0.863
+         GNP |  -.0358192   .0334910    -1.07   0.313
+       UNEMP |  -2.020230   .4883997    -4.14   0.003
+       ARMED |  -1.033227   .2142742    -4.82   0.001
+         POP |  -.0511041   .2260732    -0.23   0.826
+        YEAR |   1829.151   455.4785     4.02   0.003
+       _cons |   -3482259   890420.4    -3.91   0.004
+----------------------------------------------------------
+. estat vif       -> Mean VIF = 519.90 (GNP = 1788.51)
+. estat dwatson   -> Durbin-Watson d(7, 16) = 2.559488
+. estat bgodfrey, lags(1/2)
+  lag 1: chi2 = 2.685 (p = 0.1013) | lag 2: chi2 = 2.876 (p = 0.2374)</div>
         </div>
-        <div class="card">
-          <h3>1. Time-Series OLS &amp; Breusch-Godfrey LM Test</h3>
-          <p style="margin-bottom:10px;">Dataset: <code>eth_macro</code> (48 obs) &bull; <code>regress inf ln_m2 exports</code> &amp; <code>estat bgodfrey, lags(1/2)</code></p>
-          <div class="term-body" style="background:#0F172A; color:#E2E8F0; padding:14px; min-height:190px; border-radius:10px; font-size:0.78rem; line-height:1.45; overflow-x:auto; white-space:pre;">. estat bgodfrey, lags(1/2)
-
-Breusch-Godfrey LM test for autocorrelation
----------------------------------------------------------------------------
-    lags(p)  |          chi2               df                 Prob > chi2
--------------+-------------------------------------------------------------
-          1  |          6.532                1                    0.0106
-          2  |          6.939                2                    0.0311
----------------------------------------------------------------------------
-   H0: no serial correlation
-   (Matches Official Stata output to 3 decimal places)</div>
-        </div>
 
         <div class="card">
-          <h3>2. Cross-Section OLS, VIF &amp; Heteroskedasticity</h3>
-          <p style="margin-bottom:10px;">Dataset: <code>eth_wages</code> (60 obs) &bull; <code>regress lwage educ exper expersq urban female</code></p>
-          <div class="term-body" style="background:#0F172A; color:#E2E8F0; padding:14px; min-height:190px; border-radius:10px; font-size:0.78rem; line-height:1.45; overflow-x:auto; white-space:pre;">R-squared = 0.6554 | Adj R-sq = 0.6235 | F(5, 54) = 20.54
-educ coef = .089818 (t = 7.66, p = 0.000) | Mean VIF = 8.11
+          <h3>Bahirab Stats Output (Android Offline Engine)</h3>
+          <p style="margin-bottom:10px;">Identical commands executed locally on Android (<code>longley_benchmark.csv</code>)</p>
+          <div class="term-body" style="background:#0F172A; color:#E2E8F0; padding:14px; min-height:265px; border-radius:10px; font-size:0.75rem; line-height:1.45; overflow-x:auto; white-space:pre;">. regress TOTEMP GNPDEFL GNP UNEMP ARMED POP YEAR
 
-. estat hettest
-Breusch-Pagan / Cook-Weisberg test for heteroskedasticity
-         chi2(1)      =     0.76
-         Prob > chi2  =   0.3844</div>
+  Number of obs =      16    F(6, 9)       =  330.29
+  R-squared     =  0.9955    Prob > F      =  0.0000
+  Adj R-squared =  0.9925    Root MSE      =  304.85
+----------------------------------------------------------
+      TOTEMP |      Coef.   Std. Err.      t    P>|t|
+-------------+--------------------------------------------
+     GNPDEFL |   15.06187   84.91493     0.18   0.863
+         GNP |  -.0358192   .0334910    -1.07   0.313
+       UNEMP |  -2.020230   .4883997    -4.14   0.003
+       ARMED |  -1.033227   .2142742    -4.82   0.001
+         POP |  -.0511041   .2260732    -0.23   0.826
+        YEAR |   1829.151   455.4785     4.02   0.003
+       _cons |   -3482259   890420.4    -3.91   0.004
+----------------------------------------------------------
+. estat vif       -> Mean VIF = 519.90 (GNP = 1788.51)
+. estat dwatson   -> Durbin-Watson d(7, 16) = 2.559488
+. estat bgodfrey, lags(1/2)
+  lag 1: chi2 = 2.685 (p = 0.1013) | lag 2: chi2 = 2.876 (p = 0.2374)</div>
         </div>
       </div>
 
-                  <div class="sec-head" style="margin-top:34px;">
+      <div class="sec-head" style="margin-top:34px;">
         <h2>Multi-Angle Workstation Showcase (Longley NIST Benchmark)</h2>
         <p>
           Explore all 9 workspace views inside Bahirab Stats on Android — from the 3-pane desktop Stata landscape layout, summary/correlation tables, VIF/Durbin-Watson/Breusch-Godfrey diagnostics, and publication-ready <code>esttab</code> comparisons to clean desktop-ratio <strong>.PNG</strong> exports, Data Editor, Do-file Editor, and Help Viewer. <em>Tap any image to zoom full screen.</em>
