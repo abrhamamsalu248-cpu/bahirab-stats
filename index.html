@@ -6,7 +6,7 @@
   <title>Bahirab Stats — Statistical & Econometric Workstation for Android</title>
   <meta name="description" content="Bahirab Stats is an independent, offline Stata-compatible statistical and econometric workstation for Android developed by Abraham Amsalu Goshu (Bahirab)." />
   <meta property="og:title" content="Bahirab Stats — Statistical & Econometric Workstation for Android" />
-  <meta property="og:description" content="Run full econometric & statistical analysis on your Android phone offline. Open .dta, Excel, CSV, and SPSS files directly from Telegram." />
+  <meta property="og:description" content="Run full econometric & statistical analysis on your Android phone offline. Open .dta, Excel, CSV, and SPSS files directly from Telegram or File Manager." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://bahirab-stats.netlify.app/" />
   <style>
@@ -28,7 +28,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Ethiopic", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
@@ -46,7 +46,7 @@
     }
     .nav {
       display: flex; align-items: center; justify-content: space-between;
-      min-height: 62px; gap: 10px;
+      min-height: 62px; gap: 12px;
     }
     .brand {
       display: flex; align-items: center; gap: 9px;
@@ -59,20 +59,19 @@
       flex-shrink: 0;
     }
     .nav-links {
-      display: flex; align-items: center; gap: 14px; font-size: 0.88rem; white-space: nowrap;
+      display: flex; align-items: center; gap: 18px; font-size: 0.9rem; white-space: nowrap;
     }
     .nav-links a:hover { color: #5EEAD4; }
-    .lang-btn {
-      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
-      color: #fff; padding: 6px 11px; border-radius: 8px; cursor: pointer;
-      font-weight: 700; font-size: 0.82rem; white-space: nowrap; flex-shrink: 0;
+    .nav-cta {
+      background: var(--teal); color: #fff; padding: 7px 13px; border-radius: 8px;
+      font-weight: 700; font-size: 0.83rem; white-space: nowrap;
     }
-    .lang-btn:hover { background: rgba(255,255,255,0.24); }
+    .nav-cta:hover { background: var(--teal-dark); color: #fff !important; }
 
     /* Hero */
     .hero {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
-      color: #fff; padding: 54px 0 64px;
+      color: #fff; padding: 56px 0 66px;
     }
     .hero-grid {
       display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 34px; align-items: center;
@@ -83,7 +82,7 @@
       padding: 5px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
       margin-bottom: 14px;
     }
-    .hero h1 { font-size: 2.35rem; line-height: 1.18; font-weight: 800; margin-bottom: 15px; }
+    .hero h1 { font-size: 2.38rem; line-height: 1.18; font-weight: 800; margin-bottom: 15px; }
     .hero p { color: #CBD5E1; font-size: 1.02rem; margin-bottom: 24px; max-width: 580px; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
     .btn {
@@ -203,7 +202,7 @@
 
     /* Footer */
     footer {
-      background: var(--navy); color: #CBD5E1; padding: 38px 0 68px; font-size: 0.87rem;
+      background: var(--navy); color: #CBD5E1; padding: 38px 0 74px; font-size: 0.87rem;
     }
     .footer-flex {
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; align-items: flex-start;
@@ -217,7 +216,7 @@
       .hero h1 { font-size: 1.88rem; }
       .nav-links a.hide-sm { display: none; }
       .brand { font-size: 1rem; }
-      .nav-links { gap: 10px; font-size: 0.82rem; }
+      .nav-links { gap: 12px; font-size: 0.84rem; }
       .stat-num { font-size: 1.45rem; }
     }
   </style>
@@ -231,11 +230,11 @@
       <span>Bahirab Stats</span>
     </a>
     <nav class="nav-links">
-      <a href="#features" class="hide-sm" data-en="Features" data-am="አገልግሎቶች">Features</a>
-      <a href="#install" class="hide-sm" data-en="How to Install" data-am="አጫጫን">How to Install</a>
-      <a href="#access" class="hide-sm" data-en="Access Plans" data-am="አጠቃቀም">Access Plans</a>
-      <a href="#privacy" data-en="Privacy Policy" data-am="የግላዊነት ፖሊሲ">Privacy Policy</a>
-      <button class="lang-btn" id="langToggle" onclick="toggleLang()">አማርኛ / EN</button>
+      <a href="#features" class="hide-sm">Features</a>
+      <a href="#install" class="hide-sm">Install</a>
+      <a href="#access" class="hide-sm">Access Plans</a>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases" target="_blank" class="nav-cta">Download APK</a>
     </nav>
   </div>
 </header>
@@ -243,16 +242,16 @@
 <section class="hero">
   <div class="container hero-grid">
     <div>
-      <span class="pill" data-en="Android Statistical & Econometric Workstation" data-am="የስታቲስቲክስ እና ኢኮኖሜትሪክስ ሶፍትዌር ለስልክ">Android Statistical & Econometric Workstation</span>
-      <h1 data-en="Run Full Econometric & Statistical Analysis on Your Android Phone." data-am="ሙሉ የስታቲስቲክስ እና ኢኮኖሜትሪክስ ትንተና በስልክዎ ላይ ያስኪዱ።">Run Full Econometric & Statistical Analysis on Your Android Phone.</h1>
-      <p data-en="Developed by Abraham Amsalu Goshu (Bahirab). Open .dta, Excel, CSV, and SPSS datasets directly from Telegram or File Manager, run Stata-compatible commands offline, generate publication tables, and export .dta files." data-am="በአብርሃም አምሳሉ ጎሹ (ባህርአብ) የተገነባ። ከቴሌግራም ወይም ከፋይል ማናጀር .dta፣ Excel፣ CSV እና SPSS ፋይሎችን በቀጥታ ይክፈቱ፤ ያለ ኢንተርኔት (Offline) ሞዴሎችን ያስኪዱ፤ ሰንጠረዦችንና ግራፎችን ያውጡ።">
+      <span class="pill">Android Statistical & Econometric Workstation</span>
+      <h1>Run Full Econometric & Statistical Analysis on Your Android Phone.</h1>
+      <p>
         Developed by Abraham Amsalu Goshu (Bahirab). Open .dta, Excel, CSV, and SPSS datasets directly from Telegram or File Manager, run Stata-compatible commands offline, generate publication tables, and export .dta files.
       </p>
       <div class="cta-row">
-        <a href="https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases" target="_blank" class="btn btn-primary" data-en="Download Android APK" data-am="አፑን ያውርዱ (Download APK)">Download Android APK</a>
-        <a href="https://t.me/Bahirab19" target="_blank" class="btn btn-secondary" data-en="Get Access Code (@Bahirab19)" data-am="ኮድ ለማግኘት (@Bahirab19)">Get Access Code (@Bahirab19)</a>
+        <a href="https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases" target="_blank" class="btn btn-primary">Download Android APK</a>
+        <a href="https://t.me/Bahirab19" target="_blank" class="btn btn-secondary">Get Access Code (@Bahirab19)</a>
       </div>
-      <div class="disclaimer-mini" data-en="Independent academic & research software; not affiliated with or endorsed by StataCorp LLC." data-am="ራሱን የቻለ የትምህርትና የምርምር ሶፍትዌር ነው፤ ከ StataCorp LLC ጋር ምንም ግንኙነት የለውም።">
+      <div class="disclaimer-mini">
         Independent academic & research software; not affiliated with or endorsed by StataCorp LLC.
       </div>
     </div>
@@ -282,19 +281,19 @@
   <div class="container stats-grid">
     <div>
       <div class="stat-num">Offline</div>
-      <div class="stat-lbl" data-en="Local Computation Engine" data-am="ያለ ኢንተርኔት የሚሰራ ሞተር">Local Computation Engine</div>
+      <div class="stat-lbl">Local Computation Engine</div>
     </div>
     <div>
       <div class="stat-num">300+</div>
-      <div class="stat-lbl" data-en="Commands & Statistical Aliases" data-am="ትእዛዞች እና አማራጮች">Commands & Statistical Aliases</div>
+      <div class="stat-lbl">Commands & Statistical Aliases</div>
     </div>
     <div>
       <div class="stat-num">.dta</div>
-      <div class="stat-lbl" data-en="Native Read & Export Engine" data-am="የ Stata ፋይል ንባብ እና ማስቀመጫ">Native Read & Export Engine</div>
+      <div class="stat-lbl">Native Read & Export Engine</div>
     </div>
     <div>
       <div class="stat-num">35+</div>
-      <div class="stat-lbl" data-en="Direct 'Open With' Extensions" data-am="በቀጥታ የሚከፈቱ የፋይል ዓይነቶች">Direct 'Open With' Extensions</div>
+      <div class="stat-lbl">Direct 'Open With' Extensions</div>
     </div>
   </div>
 </div>
@@ -302,16 +301,16 @@
 <section id="features">
   <div class="container">
     <div class="sec-head">
-      <h2 data-en="Built for Students, Field Researchers & Analysts" data-am="ለተማሪዎች፣ ለተመራማሪዎች እና ለዳታ ተንታኞች የተዘጋጀ">Built for Students, Field Researchers & Analysts</h2>
-      <p data-en="Everything you need for coursework, thesis analysis, and fieldwork quality checks right in your pocket." data-am="ለመመረቂያ ጽሑፍ፣ ለክፍል ስራዎች እና ለመስክ ዳታ ፍተሻ የሚያስፈልግዎትን ሁሉ በስልክዎ ላይ ያገኛሉ።">
+      <h2>Built for Students, Field Researchers & Analysts</h2>
+      <p>
         Everything you need for coursework, thesis analysis, and fieldwork quality checks right in your pocket.
       </p>
     </div>
 
     <div class="grid-3">
       <div class="card">
-        <h3 data-en="Cross-Section & Limited Dependent Models" data-am="የ Cross-Section እና ሌሎች ሞዴሎች">Cross-Section & Limited Dependent Models</h3>
-        <p data-en="Matrix-engine estimation with robust and clustered standard errors, post-estimation tests, and marginal effects." data-am="ትክክለኛ የማትሪክስ ስሌት ከ Robust እና Clustered Standard Errors፣ ድህረ-ትንተና ፍተሻዎች እና Marginal Effects ጋር።">
+        <h3>Cross-Section & Limited Dependent Models</h3>
+        <p>
           Matrix-engine estimation with robust and clustered standard errors, post-estimation tests, and marginal effects.
         </p>
         <div class="tag-list">
@@ -322,8 +321,8 @@
       </div>
 
       <div class="card">
-        <h3 data-en="Panel Data & Time-Series Econometrics" data-am="የ Panel Data እና Time-Series ትንተና">Panel Data & Time-Series Econometrics</h3>
-        <p data-en="Declare panel or time structure and estimate static, dynamic GMM, cointegration, and volatility models." data-am="የ Panel ወይም የጊዜ ተከታታይ ዳታዎችን በማዋቀር Fixed/Random Effects፣ Dynamic GMM፣ VAR/VECM እና GARCH ይስሩ።">
+        <h3>Panel Data & Time-Series Econometrics</h3>
+        <p>
           Declare panel or time structure and estimate static, dynamic GMM, cointegration, and volatility models.
         </p>
         <div class="tag-list">
@@ -334,8 +333,8 @@
       </div>
 
       <div class="card">
-        <h3 data-en="Survey Design, Tables & .do Scripting" data-am="የሰርቬይ ዳታ፣ ሰንጠረዦች እና .do ስክሪፕት">Survey Design, Tables & .do Scripting</h3>
-        <p data-en="Apply complex survey weights, run multi-line .do scripts with loops, and export publication-ready regression tables." data-am="የሰርቬይ ክብደቶችን (pweight, strata, psu) ይጠቀሙ፤ ባለብዙ መስመር .do ፋይሎችን ያስኪዱ፤ የህትመት ሰንጠረዦችን ያውጡ።">
+        <h3>Survey Design, Tables & .do Scripting</h3>
+        <p>
           Apply complex survey weights, run multi-line .do scripts with loops, and export publication-ready regression tables.
         </p>
         <div class="tag-list">
@@ -351,9 +350,9 @@
 <section id="formats" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
   <div class="container">
     <div class="sec-head">
-      <h2 data-en="Seamless Multi-Format Data Engine" data-am="ማንኛውንም የዳታ ፋይል በቀጥታ ይከፍታል">Seamless Multi-Format Data Engine</h2>
-      <p data-en="Tap any dataset in Telegram, WhatsApp, or your File Manager and choose 'Open with Bahirab Stats'." data-am="ቴሌግራም ወይም ፋይል ማናጀር ውስጥ ያለ ማንኛውንም ፋይል ሲነኩ 'Open with Bahirab Stats' የሚለውን ይምረጡ።">
-        Tap any dataset in Telegram, WhatsApp, or your File Manager and choose 'Open with Bahirab Stats'.
+      <h2>Seamless Multi-Format Data Engine</h2>
+      <p>
+        Tap any dataset in Telegram, WhatsApp, or your File Manager and choose "Open with Bahirab Stats".
       </p>
     </div>
     <div class="grid-3">
@@ -388,31 +387,31 @@
 <section id="install">
   <div class="container">
     <div class="sec-head">
-      <h2 data-en="How to Install & Get Started (3 Easy Steps)" data-am="አፑን በ 3 ቀላል ደረጃዎች እንዴት መጫን ይቻላል?">How to Install & Get Started (3 Easy Steps)</h2>
-      <p data-en="Install the official Android APK in under a minute and test it on your own datasets." data-am="ኦፊሴላዊውን የ Android APK በ 1 ደቂቃ ውስጥ ጭነው በራስዎ ዳታ ላይ ይሞክሩት።">
+      <h2>How to Install & Get Started (3 Easy Steps)</h2>
+      <p>
         Install the official Android APK in under a minute and test it on your own datasets.
       </p>
     </div>
     <div class="grid-3">
       <div class="card">
         <div class="step-num">1</div>
-        <h3 data-en="Download the Official APK" data-am="ኦፊሴላዊውን APK ያውርዱ">Download the Official APK</h3>
-        <p data-en="Tap 'Download Android APK' above to get the latest signed release package from our official GitHub Releases page." data-am="ከላይ ያለውን 'Download Android APK' ቁልፍ በመጫን የመጨረሻውን የተረጋገጠ APK ያውርዱ።">
-          Tap 'Download Android APK' above to get the latest signed release package from our official GitHub Releases page.
+        <h3>Download the Official APK</h3>
+        <p>
+          Tap "Download Android APK" above to get the latest signed release package from our official GitHub Releases page.
         </p>
       </div>
       <div class="card">
         <div class="step-num">2</div>
-        <h3 data-en="Allow App Installation" data-am="መጫንን ይፍቀዱ (Allow Install)">Allow App Installation</h3>
-        <p data-en="Open the downloaded .apk file. If Android asks for permission, tap Settings → Allow from this source, then tap Install." data-am="የወረደውን .apk ፋይል ይንኩ፤ ስልክዎ ፈቃድ ከጠየቀ Settings → Allow from this source የሚለውን አብርተው Install ይበሉ።">
+        <h3>Allow App Installation</h3>
+        <p>
           Open the downloaded .apk file. If Android asks for permission, tap Settings → Allow from this source, then tap Install.
         </p>
       </div>
       <div class="card">
         <div class="step-num">3</div>
-        <h3 data-en="Start Trial or Enter Code" data-am="ነጻ ሙከራ ይጀምሩ ወይም ኮድ ያስገቡ">Start Trial or Enter Code</h3>
-        <p data-en="Tap 'Start 3-Day Free Trial' to explore immediately, or tap 'Free Access for Students' / message @Bahirab19." data-am="ወዲያውኑ ለመጀመር 'Start 3-Day Free Trial' ይንኩ፤ ወይም ለተማሪዎች ፈቃድ 'Free Access for Students' / @Bahirab19 ያናግሩ።">
-          Tap 'Start 3-Day Free Trial' to explore immediately, or tap 'Free Access for Students' / message @Bahirab19.
+        <h3>Start Trial or Enter Code</h3>
+        <p>
+          Tap "Start 3-Day Free Trial" to explore immediately, or enter your personal or institutional activation code obtained via @Bahirab19.
         </p>
       </div>
     </div>
@@ -422,9 +421,9 @@
 <section id="access" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
   <div class="container">
     <div class="sec-head">
-      <h2 data-en="Access Plans" data-am="የአጠቃቀም አማራጮች">Access Plans</h2>
-      <p data-en="Start with a 3-day free trial or request student access directly inside the app." data-am="በ 3 ቀን ነጻ ሙከራ ይጀምሩ ወይም ለተማሪዎች የተዘጋጀውን ልዩ ፈቃድ በአፑ ውስጥ ይጠይቁ።">
-        Start with a 3-day free trial or request student access directly inside the app.
+      <h2>Access Plans</h2>
+      <p>
+        Start with a 3-day free trial, activate a personal license, or inquire about approved university and institutional access.
       </p>
     </div>
 
@@ -432,8 +431,8 @@
       <div class="price-card">
         <div>
           <span class="badge-top">FREE TRIAL</span>
-          <div class="price-title" data-en="3-Day Full Trial" data-am="የ 3 ቀን ነጻ ሙከራ">3-Day Full Trial</div>
-          <div class="price-sub" data-en="Test all commands on your own datasets before activating." data-am="አፑን ከመግዛትዎ በፊት በራስዎ ዳታ ላይ ሁሉንም ትእዛዞች ይሞክሩ።">Test all commands on your own datasets before activating.</div>
+          <div class="price-title">3-Day Full Trial</div>
+          <div class="price-sub">Test all commands on your own datasets before purchasing a license.</div>
           <ul class="price-list">
             <li>Access to all econometric estimators</li>
             <li>Open .dta, Excel, CSV, and SPSS files</li>
@@ -445,30 +444,30 @@
 
       <div class="price-card featured">
         <div>
-          <span class="badge-top">FOR UNIVERSITY STUDENTS</span>
-          <div class="price-title" data-en="Student Academic Access" data-am="የዩኒቨርሲቲ ተማሪዎች ልዩ እድል">Student Academic Access</div>
-          <div class="price-sub" data-en="Dedicated support & discounted/free academic access for verified students." data-am="ለዩኒቨርሲቲ ተማሪዎች የተዘጋጀ ልዩ ድጋፍ እና ተመጣጣኝ/ነጻ ፈቃድ።">Dedicated support & discounted/free academic access for verified students.</div>
+          <span class="badge-top">INDIVIDUAL LICENSE</span>
+          <div class="price-title">Personal Workstation License</div>
+          <div class="price-sub">Permanent single-device activation for students, thesis writers, researchers, and analysts.</div>
           <ul class="price-list">
-            <li>Complete undergraduate & MSc thesis toolkit</li>
+            <li>Complete thesis & research econometrics toolkit</li>
+            <li>Panel, Time-Series, IV/GMM & Survey engines</li>
             <li>Direct in-app Admin support & code delivery</li>
-            <li>Export Stata-compatible .dta files</li>
           </ul>
         </div>
-        <a href="https://t.me/Bahirab19" target="_blank" class="btn btn-primary">Request via @Bahirab19</a>
+        <a href="https://t.me/Bahirab19" target="_blank" class="btn btn-primary">Get License (@Bahirab19)</a>
       </div>
 
       <div class="price-card">
         <div>
-          <span class="badge-top">RESEARCHER & PRO</span>
-          <div class="price-title" data-en="Workstation License" data-am="ሙሉ የተመራማሪ ፈቃድ">Workstation License</div>
-          <div class="price-sub" data-en="Permanent device activation for researchers, lecturers, and consultants." data-am="ለተመራማሪዎች፣ ለመምህራን እና ለአማካሪዎች የሚሆን ቋሚ ፈቃድ።">Permanent device activation for researchers, lecturers, and consultants.</div>
+          <span class="badge-top">UNIVERSITIES & INSTITUTIONS</span>
+          <div class="price-title">Institutional & Department Access</div>
+          <div class="price-sub">Approved group licensing for selected university departments, colleges, and research institutions.</div>
           <ul class="price-list">
-            <li>Unrestricted access to all commands & updates</li>
-            <li>Panel, Time-Series, IV/GMM & Survey engines</li>
+            <li>Department-wide or student cohort activation</li>
+            <li>Custom institutional arrangement & onboarding</li>
             <li>Priority technical support from developer</li>
           </ul>
         </div>
-        <a href="https://t.me/Bahirab19" target="_blank" class="btn btn-primary">Get Activation Code</a>
+        <a href="https://t.me/Bahirab19" target="_blank" class="btn btn-primary">Contact for Partnership</a>
       </div>
     </div>
   </div>
@@ -477,20 +476,20 @@
 <section id="faq">
   <div class="container">
     <div class="sec-head">
-      <h2 data-en="Frequently Asked Questions" data-am="ተደጋግመው የሚጠየቁ ጥያቄዎች">Frequently Asked Questions</h2>
+      <h2>Frequently Asked Questions</h2>
     </div>
     <div class="faq-list">
       <details class="faq-item">
-        <summary data-en="Does Bahirab Stats work completely without internet?" data-am="Bahirab Stats ያለ ኢንተርኔት ሙሉ በሙሉ ይሰራል?">Does Bahirab Stats work completely without internet?</summary>
-        <p data-en="Yes. Once installed and activated (or during your 3-day trial), statistical calculations, regressions, file imports/exports, and graphs run completely offline on your phone." data-am="አዎ። አፑን ከጫኑና ካስጀመሩ በኋላ የስታቲስቲክስ ስሌቶች፣ ሪግሬሽኖች፣ የፋይል መክፈቻና ማስቀመጫዎች እንዲሁም ግራፎች ያለ ኢንተርኔት ይሰራሉ።">Yes. Once installed and activated (or during your 3-day trial), statistical calculations, regressions, file imports/exports, and graphs run completely offline on your phone.</p>
+        <summary>Does Bahirab Stats work without an internet connection?</summary>
+        <p>Yes. Once installed and activated (or during your 3-day trial), statistical calculations, regressions, file imports/exports, and graphs run locally offline on your phone.</p>
       </details>
       <details class="faq-item">
-        <summary data-en="How do I copy regression tables into Word for my thesis?" data-am="የ Regression ሰንጠረዦችን ለመመረቂያ ጽሑፍ ወደ Word እንዴት እገለብጣለሁ?">How do I copy regression tables into Word for my thesis?</summary>
-        <p data-en="Long-press anywhere on the Results screen to copy the formatted output, or run esttab / outreg2 to generate clean publication tables ready to paste into Microsoft Word or Google Docs." data-am="የውጤት (Results) ስክሪኑ ላይ ረዘም አድርገው ሲጫኑ ሙሉ ውጤቱ ወደ Clipboard ይገለበጣል፤ ወይም esttab / outreg2 ትእዛዝ በመጠቀም ንጹህ ሰንጠረዥ አውጥተው ወደ Word መለጠፍ ይችላሉ።">Long-press anywhere on the Results screen to copy the formatted output, or run esttab / outreg2 to generate clean publication tables ready to paste into Microsoft Word or Google Docs.</p>
+        <summary>How do I copy regression tables into Word for my thesis?</summary>
+        <p>Long-press anywhere on the Results screen to copy the formatted output, or run esttab / outreg2 to generate clean publication tables ready to paste into Microsoft Word or Google Docs.</p>
       </details>
       <details class="faq-item">
-        <summary data-en="Is my dataset uploaded to any server?" data-am="የምጠቀምበት ዳታ ወደ ሌላ ሰርቨር ይላካል?">Is my dataset uploaded to any server?</summary>
-        <p data-en="No. Your research files remain on your Android device and are processed locally in memory." data-am="በፍጹም። የምርምር ዳታዎ ከስልክዎ አይወጣም፤ ሁሉም ስሌት የሚከናወነው በስልክዎ ውስጥ ብቻ ነው።">No. Your research files remain on your Android device and are processed locally in memory.</p>
+        <summary>Is my dataset uploaded to any server?</summary>
+        <p>No. Your research files remain on your Android device and are processed locally in memory.</p>
       </details>
     </div>
   </div>
@@ -508,7 +507,7 @@
       <h3>2. Information We Collect for Licensing & Support</h3>
       <ul>
         <li><strong>Activation & Device Identifier:</strong> When you activate a license code or start a trial, the app generates a local device fingerprint and verifies your access code to prevent unauthorized code sharing.</li>
-        <li><strong>In-App Admin Support Messages:</strong> If you voluntarily send a message via the in-app "Message Admin / Inbox" feature to request a student code or technical assistance, your name, device code, and message text are transmitted solely to respond to your support request.</li>
+        <li><strong>In-App Admin Support Messages:</strong> If you voluntarily send a message via the in-app "Message Admin / Inbox" feature to request an activation code, institutional access, or technical assistance, your name, device code, and message text are transmitted solely to respond to your support request.</li>
       </ul>
 
       <h3>3. Permissions Used</h3>
@@ -521,7 +520,7 @@
       <p>Bahirab Stats is an independent software project developed by Abraham Amsalu Goshu (Bahirab) for educational and research purposes. "Stata" is a registered trademark of StataCorp LLC. Bahirab Stats is not affiliated with, sponsored by, or endorsed by StataCorp LLC.</p>
 
       <h3>5. Contact & Data Deletion Requests</h3>
-      <p>For technical support, license inquiries, or deletion of support inbox messages, contact the developer directly via Email at <a href="mailto:abrahamamsalu211@gmail.com" style="color:var(--teal); font-weight:700;">abrahamamsalu211@gmail.com</a> or on Telegram at <a href="https://t.me/Bahirab19" style="color:var(--teal); font-weight:700;">@Bahirab19</a>.</p>
+      <p>For technical support, license inquiries, institutional partnerships, or deletion of support inbox messages, contact the developer directly via Email at <a href="mailto:abrahamamsalu211@gmail.com" style="color:var(--teal); font-weight:700;">abrahamamsalu211@gmail.com</a> or on Telegram at <a href="https://t.me/Bahirab19" style="color:var(--teal); font-weight:700;">@Bahirab19</a>.</p>
     </div>
   </div>
 </section>
@@ -628,14 +627,6 @@ Standard errors in parentheses
     if (btn) btn.classList.add('active');
   }
   showDemo('ols');
-
-  let isAmharic = false;
-  function toggleLang() {
-    isAmharic = !isAmharic;
-    document.querySelectorAll('[data-en]').forEach(el => {
-      el.textContent = isAmharic ? el.getAttribute('data-am') : el.getAttribute('data-en');
-    });
-  }
 </script>
 </body>
 </html>
