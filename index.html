@@ -687,59 +687,54 @@ Breusch-Pagan / Cook-Weisberg test for heteroskedasticity
         </div>
       </div>
 
-      <div class="sec-head" style="margin-top:34px;">
-        <h2>Real App Screenshots &amp; Desktop-Style Landscape UI</h2>
+            <div class="sec-head" style="margin-top:34px;">
+        <h2>Multi-Angle Workstation Showcase (Longley NIST Benchmark)</h2>
         <p>
-          Rotate your phone to <strong>Landscape Mode</strong> for the classic 3-pane Stata desktop layout (History on left, Results &amp; Command center, Variables &amp; Properties right). Even when mobile previews fit narrow screens, exporting graphs to <strong>.PNG</strong> or <strong>.PDF</strong> renders full desktop-Stata aspect ratios.
+          Explore every workspace view inside Bahirab Stats on Android — from the 3-pane desktop Stata landscape layout and publication-ready <code>esttab</code> tables to clean desktop-ratio <strong>.PNG</strong> exports, Data Editor, Do-file Editor, and built-in Help Viewer. <em>Tap any image to zoom full screen.</em>
         </p>
       </div>
 
-      <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+      <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));">
         <div class="card" style="padding:16px; grid-column: 1 / -1;">
-          <img src="screenshots/longley_landscape.jpg" alt="Bahirab Stats Longley (1967) NIST / Official Stata Precision Benchmark" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
-          <h3>Independent Benchmark Proof: Longley (1967) NIST / Official Stata Precision Test</h3>
-          <p>External CSV imported into Bahirab Stats (<code>regress TOTEMP GNPDEFL GNP UNEMP ARMED POP YEAR</code>) — matching Official Stata coefficients, standard errors, t-statistics, R&sup2; (0.9955), and F(6, 9) = 330.29 to 7 significant digits even under extreme multicollinearity.</p>
-        </div>
-        <div class="card" style="padding:16px; grid-column: 1 / -1;">
-          <img src="screenshots/landscape_stata.jpg" alt="Bahirab Stats Landscape 3-Pane Stata Layout" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
-          <h3>Desktop-Style Landscape Layout</h3>
-          <p>Full 3-pane workspace with Command History, Results console, and Variables/Properties inspector.</p>
+          <img src="screenshots/longley_landscape.jpg" alt="Bahirab Stats Landscape 3-Pane Stata Workstation on Longley Benchmark" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
+          <h3>1. Desktop-Style 3-Pane Landscape Workstation (Longley 1967 Benchmark)</h3>
+          <p>Full landscape layout with Command History (left), Results &amp; Command center, and Variables/Properties inspector (right) — matching Official Stata to 7 significant digits (<code>R&sup2; = 0.9955</code>, <code>F(6, 9) = 330.29</code>).</p>
         </div>
 
         <div class="card" style="padding:14px;">
-          <img src="screenshots/console_bgodfrey.jpg" alt="Breusch-Godfrey LM Test Output" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
-          <h3>Time-Series &amp; Postestimation</h3>
-          <p><code>regress</code> and <code>estat bgodfrey, lags(1/2)</code> with exact multi-lag test tables.</p>
+          <img src="screenshots/export_tsline.png" alt="Exported PNG Time Series Line Plot of TOTEMP" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
+          <h3>2. Clean Desktop-Ratio .PNG Export (<code>tsline</code>)</h3>
+          <p>Direct <code>.PNG</code> export from the Graph window produces clean, publication-ready Stata proportions without mobile UI clutter.</p>
         </div>
 
         <div class="card" style="padding:14px;">
-          <img src="screenshots/vif_hettest.jpg" alt="VIF and Breusch-Pagan Hettest Diagnostics" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
-          <h3>Regression Diagnostics (VIF &amp; Hettest)</h3>
-          <p>Instant multicollinearity (<code>estat vif</code>) and heteroskedasticity (<code>estat hettest</code>) checks.</p>
+          <img src="screenshots/export_scatter_lfit.png" alt="Exported PNG Twoway Scatter and Fitted OLS Line" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
+          <h3>3. Twoway Scatter &amp; OLS Fitted Line (.PNG Export)</h3>
+          <p>Generated with <code>twoway (scatter TOTEMP GNP) (lfit TOTEMP GNP)</code> and exported at full desktop resolution.</p>
         </div>
 
         <div class="card" style="padding:14px;">
-          <img src="screenshots/tsline_graph.jpg" alt="Time Series Line Plot with PNG and PDF Export" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
-          <h3>Graphics &amp; .PNG / .PDF Export</h3>
-          <p><code>tsline</code>, <code>histogram</code>, and <code>twoway</code> plots export at full Stata publication proportions.</p>
+          <img src="screenshots/esttab_table.jpg" alt="Publication-Ready Regression Comparison Table with esttab" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
+          <h3>4. Publication-Ready Tables (<code>eststo</code> / <code>esttab</code>)</h3>
+          <p>Side-by-side multi-model comparison with standard errors in parentheses, significance stars, <code>R&sup2;</code>, and <code>Adj. R&sup2;</code>.</p>
         </div>
 
         <div class="card" style="padding:14px;">
-          <img src="screenshots/histogram_normal.jpg" alt="Histogram with Normal Density Curve" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
-          <h3>Histogram &amp; Distribution Analysis</h3>
-          <p>Distribution plotting using <code>histogram var, normal</code> with customizable bins and export.</p>
+          <img src="screenshots/dofile_editor.jpg" alt="Built-in Stata Do-file Script Editor" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
+          <h3>5. Built-in Do-file Editor &amp; Batch Runner</h3>
+          <p>Write, save, and execute reproducible <code>.do</code> scripts with syntax highlighting and one-tap execution.</p>
         </div>
 
         <div class="card" style="padding:14px;">
-          <img src="screenshots/scatter_lfit.jpg" alt="Twoway Scatter and Fitted Regression Line" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
-          <h3>Twoway Scatter &amp; Regression Fit</h3>
-          <p>Combined scatter plots and OLS trend lines (<code>twoway (scatter y x) (lfit y x)</code>) with legend &amp; export.</p>
+          <img src="screenshots/help_viewer.jpg" alt="Built-in Stata-Style Help Viewer" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
+          <h3>6. Interactive Help Viewer (165+ Commands)</h3>
+          <p>Built-in syntax reference with clickable <code>Run:</code> examples, command search, and return code documentation.</p>
         </div>
 
         <div class="card" style="padding:16px; grid-column: 1 / -1;">
-          <img src="screenshots/data_editor.jpg" alt="Bahirab Stats Data Editor Spreadsheet View" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
-          <h3>Stata-Style Data Editor (Edit / Browse)</h3>
-          <p>Inspect and edit dataset variables, rows, and cell values (<code>id[1] = 1</code>) in portrait or landscape.</p>
+          <img src="screenshots/data_editor_longley.jpg" alt="Landscape Data Editor Spreadsheet View" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
+          <h3>7. Stata-Style Data Editor (Edit / Browse)</h3>
+          <p>Inspect and edit dataset variables, rows, and cell values (<code>TOTEMP[1] = 60323</code>) across all 7 columns in landscape view.</p>
         </div>
       </div>
     </div>
