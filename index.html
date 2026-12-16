@@ -651,7 +651,7 @@
         <div class="card">
           <h3>3. Independent Benchmark: Longley (1967) NIST / Stata Precision Test</h3>
           <p style="margin-bottom:10px;">External dataset: <code>longley_benchmark.csv</code> &bull; <code>regress TOTEMP GNPDEFL GNP UNEMP ARMED POP YEAR</code></p>
-          <div class="term-body" style="min-height:190px; border-radius:10px; font-size:0.78rem;">Official Stata &amp; Bahirab Stats (Exact Match to 7 Digits):
+          <div class="term-body" style="background:#0F172A; color:#E2E8F0; padding:14px; min-height:190px; border-radius:10px; font-size:0.78rem; line-height:1.45; overflow-x:auto; white-space:pre;">Official Stata &amp; Bahirab Stats (Exact Match to 7 Digits):
 R-squared = 0.9955 | Adj R-sq = 0.9925 | F(6, 9) = 330.29
 GNPDEFL =  15.06187   | GNP  = -.0358192
 UNEMP   = -2.020230   | ARMED= -1.033227
@@ -661,7 +661,7 @@ _cons   = -3482259    | Root MSE = 304.85</div>
         <div class="card">
           <h3>1. Time-Series OLS &amp; Breusch-Godfrey LM Test</h3>
           <p style="margin-bottom:10px;">Dataset: <code>eth_macro</code> (48 obs) &bull; <code>regress inf ln_m2 exports</code> &amp; <code>estat bgodfrey, lags(1/2)</code></p>
-          <div class="term-body" style="min-height:190px; border-radius:10px; font-size:0.78rem;">. estat bgodfrey, lags(1/2)
+          <div class="term-body" style="background:#0F172A; color:#E2E8F0; padding:14px; min-height:190px; border-radius:10px; font-size:0.78rem; line-height:1.45; overflow-x:auto; white-space:pre;">. estat bgodfrey, lags(1/2)
 
 Breusch-Godfrey LM test for autocorrelation
 ---------------------------------------------------------------------------
@@ -677,7 +677,7 @@ Breusch-Godfrey LM test for autocorrelation
         <div class="card">
           <h3>2. Cross-Section OLS, VIF &amp; Heteroskedasticity</h3>
           <p style="margin-bottom:10px;">Dataset: <code>eth_wages</code> (60 obs) &bull; <code>regress lwage educ exper expersq urban female</code></p>
-          <div class="term-body" style="min-height:190px; border-radius:10px; font-size:0.78rem;">R-squared = 0.6554 | Adj R-sq = 0.6235 | F(5, 54) = 20.54
+          <div class="term-body" style="background:#0F172A; color:#E2E8F0; padding:14px; min-height:190px; border-radius:10px; font-size:0.78rem; line-height:1.45; overflow-x:auto; white-space:pre;">R-squared = 0.6554 | Adj R-sq = 0.6235 | F(5, 54) = 20.54
 educ coef = .089818 (t = 7.66, p = 0.000) | Mean VIF = 8.11
 
 . estat hettest
