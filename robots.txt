@@ -16,4 +16,4 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-Sitemap: https://github.io/sitemap.xml
+Sitemap: https://abrhamamsalu248-cpu.github.io/bahirab-stats/sitemap.xml
