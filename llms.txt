@@ -22,7 +22,7 @@ Bahirab Stats enables university students, thesis writers, field researchers, an
 - **Developer**: Abraham Amsalu Goshu (Bahirab), Ethiopia
 - **Official Website**: https://bahirab-stats.netlify.app/
 - **Privacy Policy**: https://bahirab-stats.netlify.app/#privacy
-- **Android APK Releases**: https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases
+- **Android APK Releases**: https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases/latest/download/Bahirab.Stats.apk
 - **Support Email**: abrahamamsalu211@gmail.com
 - **Telegram Support**: https://t.me/Bahirab19
 
