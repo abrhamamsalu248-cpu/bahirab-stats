@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bahirab Stats — Statistical & Econometric Workstation for Android</title>
+  <meta name="description" content="Bahirab Stats is an independent, offline Stata-compatible statistical and econometric workstation for Android developed by Abraham Amsalu Goshu (Bahirab)." />
+  <style>
+    :root {
+      --navy: #0F294A;
+      --navy-mid: #163A66;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --gold: #D97706;
+      --gold-bg: #FEF3C7;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --code-bg: #0B1324;
+      --code-fg: #E2E8F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Ethiopic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Bar */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(15, 41, 74, 0.96);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: #fff; color: var(--navy);
+      display: grid; place-items: center; font-weight: 900; font-size: 1.1rem;
+    }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.92rem; }
+    .nav-links a:hover { color: #5EEAD4; }
+    .lang-btn {
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25);
+      color: #fff; padding: 6px 12px; border-radius: 8px; cursor: pointer;
+      font-weight: 600; font-size: 0.85rem;
+    }
+    .lang-btn:hover { background: rgba(255,255,255,0.24); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: #fff; padding: 64px 0 72px;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center;
+    }
+    .pill {
+      display: inline-block; background: rgba(13, 148, 136, 0.22);
+      border: 1px solid rgba(94, 234, 212, 0.4); color: #99F6E4;
+      padding: 5px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero h1 { font-size: 2.55rem; line-height: 1.18; font-weight: 800; margin-bottom: 16px; }
+    .hero p { color: #CBD5E1; font-size: 1.05rem; margin-bottom: 26px; max-width: 580px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 0.96rem;
+      transition: 0.2s ease; cursor: pointer; border: none;
+    }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover { background: var(--teal-dark); transform: translateY(-1px); }
+    .btn-secondary { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+    .disclaimer-mini { font-size: 0.8rem; color: #94A3B8; }
+
+    /* Interactive Terminal Card */
+    .terminal {
+      background: var(--code-bg); border: 1px solid #1E293B; border-radius: 14px;
+      overflow: hidden; box-shadow: 0 20px 45px rgba(2, 6, 23, 0.45);
+    }
+    .term-bar {
+      background: #162238; padding: 10px 14px; display: flex; align-items: center;
+      justify-content: space-between; border-bottom: 1px solid #1E293B;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .term-title { font-size: 0.78rem; color: #94A3B8; font-family: monospace; }
+    .term-tabs {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px;
+      background: #0F1A2E; border-bottom: 1px solid #1E293B;
+    }
+    .cmd-chip {
+      background: #1E293B; color: #CBD5E1; border: 1px solid #334155;
+      padding: 4px 10px; border-radius: 6px; font-family: monospace; font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .cmd-chip.active, .cmd-chip:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .term-body {
+      padding: 14px; font-family: "Courier New", Courier, monospace; font-size: 0.76rem;
+      color: var(--code-fg); white-space: pre; overflow-x: auto; min-height: 270px; line-height: 1.45;
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 42px; }
+    .sec-head h2 { font-size: 1.9rem; color: var(--navy); margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); }
+
+    /* Stats Strip */
+    .stats-strip {
+      background: #fff; border-bottom: 1px solid var(--border); padding: 26px 0;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; text-align: center;
+    }
+    .stat-num { font-size: 1.65rem; font-weight: 800; color: var(--navy); }
+    .stat-lbl { font-size: 0.86rem; color: var(--muted); }
+
+    /* Feature Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 24px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .card h3 { color: var(--navy); font-size: 1.12rem; margin-bottom: 10px; }
+    .card p, .card li { color: var(--muted); font-size: 0.93rem; }
+    .card ul { padding-left: 18px; margin-top: 8px; }
+    .card li { margin-bottom: 5px; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .tag {
+      background: #F1F5F9; color: #1E293B; font-family: monospace; font-size: 0.8rem;
+      padding: 3px 8px; border-radius: 6px; border: 1px solid #E2E8F0;
+    }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .price-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .price-card.featured {
+      border: 2px solid var(--teal); box-shadow: 0 12px 30px rgba(13, 148, 136, 0.12);
+    }
+    .badge-top {
+      display: inline-block; background: var(--gold-bg); color: var(--gold);
+      font-weight: 700; font-size: 0.78rem; padding: 3px 10px; border-radius: 999px;
+      margin-bottom: 10px; width: fit-content;
+    }
+    .price-title { font-size: 1.25rem; font-weight: 800; color: var(--navy); }
+    .price-sub { font-size: 0.9rem; color: var(--muted); margin: 6px 0 18px; }
+    .price-list { list-style: none; margin-bottom: 24px; }
+    .price-list li {
+      padding: 7px 0; border-bottom: 1px solid #F1F5F9; font-size: 0.92rem; color: #334155;
+    }
+    .price-list li::before { content: "✓ "; color: var(--teal); font-weight: 800; }
+
+    /* Privacy & Legal Box */
+    .legal-box {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 32px;
+    }
+    .legal-box h3 { color: var(--navy); margin: 20px 0 8px; font-size: 1.1rem; }
+    .legal-box p, .legal-box li { color: var(--muted); font-size: 0.94rem; }
+    .legal-box ul { padding-left: 20px; margin-top: 6px; }
+
+    /* Footer */
+    footer {
+      background: var(--navy); color: #CBD5E1; padding: 38px 0; font-size: 0.88rem;
+    }
+    .footer-flex {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .pricing-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero h1 { font-size: 2rem; }
+      .nav-links a.hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="brand">
+      <span class="brand-badge">B</span>
+      <span>Bahirab Stats</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features" class="hide-sm" data-en="Features" data-am="አገልግሎቶች">Features</a>
+      <a href="#formats" class="hide-sm" data-en="File Formats" data-am="ፋይሎች">File Formats</a>
+      <a href="#access" class="hide-sm" data-en="Access & Plans" data-am="አጠቃቀም">Access & Plans</a>
+      <a href="#privacy" data-en="Privacy Policy" data-am="የግላዊነት ፖሊሲ">Privacy Policy</a>
+      <button class="lang-btn" id="langToggle" onclick="toggleLang()">አማርኛ / EN</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="pill" data-en="Android Statistical & Econometric Workstation" data-am="የስታቲስቲክስ እና ኢኮኖሜትሪክስ ሶፍትዌር ለስልክ">Android Statistical & Econometric Workstation</span>
+      <h1 data-en="Run Full Econometric & Statistical Analysis on Your Android Phone." data-am="ሙሉ የስታቲስቲክስ እና ኢኮኖሜትሪክስ ትንተና በስልክዎ ላይ ያስኪዱ።">Run Full Econometric & Statistical Analysis on Your Android Phone.</h1>
+      <p data-en="Developed by Abraham Amsalu Goshu (Bahirab). Open .dta, Excel, CSV, and SPSS datasets directly from Telegram or File Manager, run Stata-compatible commands 100% offline, generate publication tables, and export Stata 18 .dta files." data-am="በአብርሃም አምሳሉ ጎሹ (ባህርአብ) የተገነባ። ከቴሌግራም ወይም ከፋይል ማናጀር .dta፣ Excel፣ CSV እና SPSS ፋይሎችን በቀጥታ ይክፈቱ፤ ያለ ኢንተርኔት (Offline) ሞዴሎችን ያስኪዱ፤ ሰንጠረዦችንና ግራፎችን ያውጡ።">
+        Developed by Abraham Amsalu Goshu (Bahirab). Open .dta, Excel, CSV, and SPSS datasets directly from Telegram or File Manager, run Stata-compatible commands 100% offline, generate publication tables, and export Stata 18 .dta files.
+      </p>
+      <div class="cta-row">
+        <a href="https://github.com/abrhamamsalu248-cpu/BahirabStata/releases" target="_blank" class="btn btn-primary" data-en="Download Android APK" data-am="አፑን ያውርዱ (Download APK)">Download Android APK</a>
+        <a href="https://t.me/Bahirab19" target="_blank" class="btn btn-secondary" data-en="Get Access Code (@Bahirab19)" data-am="ኮድ ለማግኘት (@Bahirab19)">Get Access Code (@Bahirab19)</a>
+      </div>
+      <div class="disclaimer-mini" data-en="Independent academic & research software; not affiliated with or endorsed by StataCorp LLC." data-am="ራሱን የቻለ የትምህርትና የምርምር ሶፍትዌር ነው፤ ከ StataCorp LLC ጋር ምንም ግንኙነት የለውም።">
+        Independent academic & research software; not affiliated with or endorsed by StataCorp LLC.
+      </div>
+    </div>
+
+    <div class="terminal">
+      <div class="term-bar">
+        <div class="dots">
+          <span class="dot" style="background:#EF4444"></span>
+          <span class="dot" style="background:#F59E0B"></span>
+          <span class="dot" style="background:#10B981"></span>
+        </div>
+        <span class="term-title">Bahirab Stats — Live Console Preview</span>
+      </div>
+      <div class="term-tabs">
+        <button class="cmd-chip active" onclick="showDemo('ols', this)">regress</button>
+        <button class="cmd-chip" onclick="showDemo('panel', this)">xtreg, fe</button>
+        <button class="cmd-chip" onclick="showDemo('iv', this)">ivregress 2sls</button>
+        <button class="cmd-chip" onclick="showDemo('ts', this)">var / vec</button>
+        <button class="cmd-chip" onclick="showDemo('tab', this)">esttab</button>
+      </div>
+      <div class="term-body" id="termOutput"></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="container stats-grid">
+    <div>
+      <div class="stat-num">100%</div>
+      <div class="stat-lbl" data-en="Offline Computation Engine" data-am="ያለ ኢንተርኔት የሚሰራ ሞተር">Offline Computation Engine</div>
+    </div>
+    <div>
+      <div class="stat-num">150+</div>
+      <div class="stat-lbl" data-en="Econometric & Data Commands" data-am="የኢኮኖሜትሪክስና ዳታ ትእዛዞች">Econometric & Data Commands</div>
+    </div>
+    <div>
+      <div class="stat-num">.dta 113–119</div>
+      <div class="stat-lbl" data-en="Native Read & Export Compatibility" data-am="የ Stata ፋይል ንባብ እና ማስቀመጫ">Native Read & Export Compatibility</div>
+    </div>
+    <div>
+      <div class="stat-num">30+</div>
+      <div class="stat-lbl" data-en="Direct 'Open With' File Formats" data-am="በቀጥታ የሚከፈቱ የፋይል ዓይነቶች">Direct 'Open With' File Formats</div>
+    </div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="container">
+    <div class="sec-head">
+      <h2 data-en="Built for Students, Field Researchers & Analysts" data-am="ለተማሪዎች፣ ለተመራማሪዎች እና ለዳታ ተንታኞች የተዘጋጀ">Built for Students, Field Researchers & Analysts</h2>
+      <p data-en="Everything you need for coursework, thesis analysis, and fieldwork quality checks right in your pocket." data-am="ለመመረቂያ ጽሑፍ፣ ለክፍል ስራዎች እና ለመስክ ዳታ ፍተሻ የሚያስፈልግዎትን ሁሉ በስልክዎ ላይ ያገኛሉ።">
+        Everything you need for coursework, thesis analysis, and fieldwork quality checks right in your pocket.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3 data-en="Cross-Section & Limited Dependent Models" data-am="የ Cross-Section እና ሌሎች ሞዴሎች">Cross-Section & Limited Dependent Models</h3>
+        <p data-en="Exact matrix-engine estimation with robust and clustered standard errors, post-estimation tests, and marginal effects." data-am="ትክክለኛ የማትሪክስ ስሌት ከ Robust እና Clustered Standard Errors፣ ድህረ-ትንተና ፍተሻዎች እና Marginal Effects ጋር።">
+          Exact matrix-engine estimation with robust and clustered standard errors, post-estimation tests, and marginal effects.
+        </p>
+        <div class="tag-list">
+          <span class="tag">regress</span><span class="tag">ivregress 2sls/gmm</span><span class="tag">logit</span>
+          <span class="tag">probit</span><span class="tag">tobit</span><span class="tag">poisson</span>
+          <span class="tag">nbreg</span><span class="tag">heckman</span><span class="tag">margins</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 data-en="Panel Data & Time-Series Econometrics" data-am="የ Panel Data እና Time-Series ትንተና">Panel Data & Time-Series Econometrics</h3>
+        <p data-en="Declare panel or time structure and estimate static, dynamic GMM, cointegration, and volatility models." data-am="የ Panel ወይም የጊዜ ተከታታይ ዳታዎችን በማዋቀር Fixed/Random Effects፣ Dynamic GMM፣ VAR/VECM እና GARCH ይስሩ።">
+          Declare panel or time structure and estimate static, dynamic GMM, cointegration, and volatility models.
+        </p>
+        <div class="tag-list">
+          <span class="tag">xtset</span><span class="tag">xtreg fe/re</span><span class="tag">xtabond</span>
+          <span class="tag">xtdpdsys</span><span class="tag">tsset</span><span class="tag">ardl</span>
+          <span class="tag">var / vec</span><span class="tag">arch / garch</span><span class="tag">dfuller</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 data-en="Survey Design, Tables & .do Scripting" data-am="የሰርቬይ ዳታ፣ ሰንጠረዦች እና .do ስክሪፕት">Survey Design, Tables & .do Scripting</h3>
+        <p data-en="Apply complex survey weights, run multi-line .do scripts with loops, and export publication-ready regression tables." data-am="የሰርቬይ ክብደቶችን (pweight, strata, psu) ይጠቀሙ፤ ባለብዙ መስመር .do ፋይሎችን ያስኪዱ፤ የህትመት ሰንጠረዦችን ያውጡ።">
+          Apply complex survey weights, run multi-line .do scripts with loops, and export publication-ready regression tables.
+        </p>
+        <div class="tag-list">
+          <span class="tag">svyset / svy:</span><span class="tag">eststo / esttab</span><span class="tag">outreg2</span>
+          <span class="tag">bootstrap</span><span class="tag">stcox</span><span class="tag">foreach</span>
+          <span class="tag">twoway / graph</span><span class="tag">save, version(18)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formats" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="sec-head">
+      <h2 data-en="Seamless Multi-Format Data Engine" data-am="ማንኛውንም የዳታ ፋይል በቀጥታ ይከፍታል">Seamless Multi-Format Data Engine</h2>
+      <p data-en="Tap any dataset in Telegram, WhatsApp, or your File Manager and choose 'Open with Bahirab Stats'." data-am="ቴሌግራም ወይም ፋይል ማናጀር ውስጥ ያለ ማንኛውንም ፋይል ሲነኩ 'Open with Bahirab Stats' የሚለውን ይምረጡ።">
+        Tap any dataset in Telegram, WhatsApp, or your File Manager and choose 'Open with Bahirab Stats'.
+      </p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Stata & Scripts</h3>
+        <p>Full binary and XML parser for classic and modern Stata datasets plus script execution.</p>
+        <div class="tag-list">
+          <span class="tag">.dta (113–119)</span><span class="tag">.do</span><span class="tag">.ado</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Spreadsheets & Text</h3>
+        <p>Automatic header detection, variable sanitization, and string/numeric type inference.</p>
+        <div class="tag-list">
+          <span class="tag">.xlsx</span><span class="tag">.xls</span><span class="tag">.ods</span>
+          <span class="tag">.csv</span><span class="tag">.tsv</span><span class="tag">.txt</span><span class="tag">.dat</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>SPSS, SAS, R & Archives</h3>
+        <p>Direct extraction and conversion from statistical packages and compressed folders.</p>
+        <div class="tag-list">
+          <span class="tag">.sav / .zsav</span><span class="tag">.sas7bdat / .xpt</span>
+          <span class="tag">.rds / .rdata</span><span class="tag">.json / .xml</span>
+          <span class="tag">.zip / .rar / .7z / .gz</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="access">
+  <div class="container">
+    <div class="sec-head">
+      <h2 data-en="Access Plans" data-am="የአጠቃቀም አማራጮች">Access Plans</h2>
+      <p data-en="Start with a 3-day free trial or request student access directly inside the app." data-am="በ 3 ቀን ነጻ ሙከራ ይጀምሩ ወይም ለተማሪዎች የተዘጋጀውን ልዩ ፈቃድ በአፑ ውስጥ ይጠይቁ።">
+        Start with a 3-day free trial or request student access directly inside the app.
+      </p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div>
+          <span class="badge-top">FREE TRIAL</span>
+          <div class="price-title" data-en="3-Day Full Trial" data-am="የ 3 ቀን ነጻ ሙከራ">3-Day Full Trial</div>
+          <div class="price-sub" data-en="Test all commands on your own datasets before activating." data-am="አፑን ከመግዛትዎ በፊት በራስዎ ዳታ ላይ ሁሉንም ትእዛዞች ይሞክሩ።">Test all commands on your own datasets before activating.</div>
+          <ul class="price-list">
+            <li>Full access to all econometric estimators</li>
+            <li>Open .dta, Excel, CSV, and SPSS files</li>
+            <li>100% offline execution</li>
+          </ul>
+        </div>
+        <a href="https://github.com/abrhamamsalu248-cpu/BahirabStata/releases" target="_blank" class="btn btn-primary">Download & Start Trial</a>
+      </div>
+
+      <div class="price-card featured">
+        <div>
+          <span class="badge-top">FOR UNIVERSITY STUDENTS</span>
+          <div class="price-title" data-en="Student Academic Access" data-am="የዩኒቨርሲቲ ተማሪዎች ልዩ እድል">Student Academic Access</div>
+          <div class="price-sub" data-en="Dedicated support & discounted/free academic access for verified students." data-am="ለዩኒቨርሲቲ ተማሪዎች የተዘጋጀ ልዩ ድጋፍ እና ተመጣጣኝ/ነጻ ፈቃድ።">Dedicated support & discounted/free academic access for verified students.</div>
+          <ul class="price-list">
+            <li>Complete undergraduate & MSc thesis toolkit</li>
+            <li>Direct in-app Admin support & code delivery</li>
+            <li>Export Stata 18 compatible .dta files</li>
+          </ul>
+        </div>
+        <a href="https://t.me/Bahirab19" target="_blank" class="btn btn-primary">Request via @Bahirab19</a>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <span class="badge-top">RESEARCHER & PRO</span>
+          <div class="price-title" data-en="Workstation License" data-am="ሙሉ የተመራማሪ ፈቃድ">Workstation License</div>
+          <div class="price-sub" data-en="Permanent device activation for researchers, lecturers, and consultants." data-am="ለተመራማሪዎች፣ ለመምህራን እና ለአማካሪዎች የሚሆን ቋሚ ፈቃድ።">Permanent device activation for researchers, lecturers, and consultants.</div>
+          <ul class="price-list">
+            <li>Unrestricted access to all commands & updates</li>
+            <li>Panel, Time-Series, IV/GMM & Survey engines</li>
+            <li>Priority technical support from developer</li>
+          </ul>
+        </div>
+        <a href="https://t.me/Bahirab19" target="_blank" class="btn btn-primary">Get Activation Code</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="privacy" style="padding-top:10px;">
+  <div class="container">
+    <div class="legal-box">
+      <h2 style="color:var(--navy); margin-bottom:8px;">Privacy Policy & Academic Disclaimer</h2>
+      <p style="font-size:0.85rem; color:#64748B;">Effective Date: December 2026 • Developer: Abraham Amsalu Goshu (Bahirab)</p>
+
+      <h3>1. Local-First Data Processing (Your Research Data Stays on Your Device)</h3>
+      <p>Bahirab Stats processes all statistical datasets (.dta, .xlsx, .csv, .sav, etc.), .do scripts, regression outputs, and graphs locally on your Android device. We do not upload, collect, store, or transmit your research datasets to any external server.</p>
+
+      <h3>2. Information We Collect for Licensing & Support</h3>
+      <ul>
+        <li><strong>Activation & Device Identifier:</strong> When you activate a license code or start a trial, the app generates a local device fingerprint and verifies your access code to prevent unauthorized code sharing.</li>
+        <li><strong>In-App Admin Support Messages:</strong> If you voluntarily send a message via the in-app "Message Admin / Inbox" feature to request a student code or technical assistance, your name, device code, and message text are transmitted solely to respond to your support request.</li>
+      </ul>
+
+      <h3>3. Permissions Used</h3>
+      <ul>
+        <li><strong>INTERNET:</strong> Used exclusively for license activation verification, checking admin replies in the support inbox, and opening external support links. Core statistical computations work 100% offline.</li>
+        <li><strong>File Access (Storage Access Framework):</strong> Used only when you explicitly select or open a dataset or script file.</li>
+      </ul>
+
+      <h3>4. Trademark & Academic Independence Disclaimer</h3>
+      <p>Bahirab Stats is an independent software project developed by Abraham Amsalu Goshu (Bahirab) for educational and research purposes. "Stata" is a registered trademark of StataCorp LLC. Bahirab Stats is not affiliated with, sponsored by, or endorsed by StataCorp LLC.</p>
+
+      <h3>5. Contact</h3>
+      <p>For support, license inquiries, or data deletion requests from the support inbox, contact the developer on Telegram at <a href="https://t.me/Bahirab19" style="color:var(--teal); font-weight:700;">@Bahirab19</a>.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-flex">
+    <div>
+      <strong style="color:#fff;">Bahirab Stats</strong> — Statistical & Econometric Workstation<br />
+      <span>Developed by Abraham Amsalu Goshu (Bahirab) • Bahir Dar, Ethiopia</span>
+    </div>
+    <div>
+      <span>Independent software; not affiliated with StataCorp LLC.</span><br />
+      <a href="https://t.me/Bahirab19" style="color:#5EEAD4;">Telegram Support: @Bahirab19</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const demos = {
+    ols: `. regress wage educ exper, robust
+
+Linear regression                               Number of obs     =        150
+                                                F(2, 147)         =     248.91
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.7720
+                                                Root MSE          =     1.9842
+------------------------------------------------------------------------------
+             |               Robust
+        wage |      Coef.   Std. Err.      t    P>|t|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+        educ |   1.812405   .0841120    21.55   0.000     1.646181    1.978629
+       exper |   .5983120   .0312045    19.17   0.000     .5366445    .6599795
+       _cons |  14.892104   1.042311    14.29   0.000    12.832251   16.951957
+------------------------------------------------------------------------------`,
+    panel: `. xtreg y k l, fe
+
+Fixed-effects (within) regression               Number of obs     =        200
+Group variable: id                              Number of groups  =         20
+R-sq:  within  = 0.9862                         F(2, 178)         =    6342.65
+       between = 0.9999                         Prob > F          =     0.0000
+------------------------------------------------------------------------------
+           y |      Coef.   Std. Err.      t    P>|t|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+           k |   .4472713   .0096697    46.26   0.000     .4281894    .4663532
+           l |   .3589859   .0172952    20.76   0.000     .3248559    .3931158
+       _cons |   4.013924   .1074131    37.37   0.000     3.801957    4.225891
+------------------------------------------------------------------------------
+sigma_u | .5838844   sigma_e | .1873644   rho | .9066411`,
+    iv: `. ivregress 2sls lwage exper (educ = fatheduc motheduc), first
+
+Instrumental variables (2SLS) regression        Number of obs     =        428
+                                                Wald chi2(2)      =      94.18
+                                                Prob > chi2       =     0.0000
+                                                R-squared         =     0.1482
+------------------------------------------------------------------------------
+       lwage |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+        educ |   .0613966   .0314367     1.95   0.051    -.0002182    .1230114
+       exper |   .0441704   .0134325     3.29   0.001     .0178432    .0704976
+       _cons |   .0481003   .4003281     0.12   0.904    -.7365284    .8327290
+------------------------------------------------------------------------------
+Instrumented:  educ
+Instruments:   exper fatheduc motheduc`,
+    ts: `. var cpi m2 fx, lags(1/2)
+
+Vector autoregression
+Sample: 3 thru 80                               Number of obs     =         78
+Log likelihood =  218.4412                      AIC               =    -5.0626
+------------------------------------------------------------------------------
+Equation           Parms      RMSE     R-sq          chi2        P>chi2
+------------------------------------------------------------------------------
+cpi                    7     .06258   1.0000      2399002.7      0.0000
+m2                     7     .04348   1.0000      1713023.4      0.0000
+fx                     7     .05394   0.9999      1094627.8      0.0000
+------------------------------------------------------------------------------`,
+    tab: `. esttab m1 m2, se r2 ar2
+
+--------------------------------------------
+                      (1)             (2)   
+                        y               y   
+--------------------------------------------
+x1                  1.079***        1.479***
+                  (0.027)         (0.093)   
+
+x2                                 -0.806***
+                                  (0.181)   
+
+_cons              -3.675***        2.407   
+                  (0.437)         (1.501)   
+--------------------------------------------
+N                     100             100   
+R-sq                0.942           0.952   
+Adj. R-sq           0.941           0.951   
+--------------------------------------------
+Standard errors in parentheses
+* p<0.10, ** p<0.05, *** p<0.01`
+  };
+
+  function showDemo(key, btn) {
+    document.getElementById('termOutput').textContent = demos[key];
+    document.querySelectorAll('.cmd-chip').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  }
+  showDemo('ols');
+
+  let isAmharic = false;
+  function toggleLang() {
+    isAmharic = !isAmharic;
+    document.querySelectorAll('[data-en]').forEach(el => {
+      el.textContent = isAmharic ? el.getAttribute('data-am') : el.getAttribute('data-en');
+    });
+  }
+</script>
+</body>
+</html>
