@@ -3,7 +3,7 @@
 > Bahirab Stats is an independent, offline Stata-compatible statistical and econometric workstation for Android (API 21–35) developed by Abraham Amsalu Goshu (Bahirab).
 
 ## Overview
-Bahirab Stats enables university students, thesis writers, field researchers, and data analysts to open statistical datasets directly on an Android smartphone or tablet (Android 5.0 through Android 15) and execute over 785 econometric, statistical, mathematical, and data-management command, subcommand, and alias tokens locally without an internet connection or external Python/R/Termux setup.
+Bahirab Stats enables university students, thesis writers, field researchers, and data analysts to open statistical datasets directly on an Android smartphone or tablet (Android 5.0 through Android 15) and execute 700+ econometric, statistical, mathematical, and data-management command, subcommand, and alias tokens locally without an internet connection or external Python/R/Termux setup.
 
 ## Key Capabilities
 - **Offline Native Kotlin Engine**: 17 modular statistical engines (50,400+ lines of Kotlin code) running regressions, matrix algebra, maximum likelihood, tests, data transformations, and plots locally on Android devices.

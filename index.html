@@ -30,7 +30,7 @@
         "downloadUrl": "https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases/latest/download/Bahirab.Stats.apk",
         "logo": "https://bahirab-stats.netlify.app/logo.svg",
         "softwareVersion": "1.0.0",
-        "description": "Bahirab Stats is an independent, offline Stata-compatible statistical and econometric workstation for Android developed by Abraham Amsalu Goshu (Bahirab). It opens .dta, Excel (.xlsx/.xls), CSV, SPSS (.sav), SAS, and R datasets directly on Android devices and executes over 785 econometric, statistical, and data-management commands locally without an internet connection.",
+        "description": "Bahirab Stats is an independent, offline Stata-compatible statistical and econometric workstation for Android developed by Abraham Amsalu Goshu (Bahirab). It opens .dta, Excel (.xlsx/.xls), CSV, SPSS (.sav), SAS, and R datasets directly on Android devices and executes 700+ econometric, statistical, and data-management command, subcommand, alias, and function tokens locally without an internet connection.",
         "featureList": [
           "Offline econometric and statistical computation engine for Android",
           "Native Stata .dta file reading and exporting",
@@ -78,7 +78,7 @@
             "name": "What is Bahirab Stats?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Bahirab Stats is an independent, offline statistical and econometric workstation for Android developed by Abraham Amsalu Goshu (Bahirab). It enables students, thesis writers, researchers, and analysts to open .dta, Excel, CSV, and SPSS datasets and run over 785 Stata-compatible commands directly on an Android phone."
+              "text": "Bahirab Stats is an independent, offline statistical and econometric workstation for Android developed by Abraham Amsalu Goshu (Bahirab). It enables students, thesis writers, researchers, and analysts to open .dta, Excel, CSV, and SPSS datasets and run 700+ Stata-compatible command, subcommand, alias, and function tokens directly on an Android phone."
             }
           },
           {
@@ -277,6 +277,15 @@
       padding: 3px 8px; border-radius: 6px; border: 1px solid #E2E8F0;
     }
 
+    .hero-tagline { font-size: 1.08rem; font-weight: 700; color: var(--teal); margin: 8px 0 12px; letter-spacing: -0.01em; }
+    .term-note { font-size: 0.72rem; color: #94A3B8; padding: 6px 14px; border-top: 1px solid #1E293B; background: #0B1220; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .gallery-filters { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 18px 0 22px; }
+    .gal-btn { background: #fff; color: var(--navy); border: 1px solid var(--border); padding: 7px 14px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .gal-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .gal-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .ref-link-row { margin-top: 12px; font-size: 0.88rem; }
+    .ref-link-row a { color: var(--teal); font-weight: 700; text-decoration: none; }
+    .ref-link-row a:hover { text-decoration: underline; }
     /* Pricing */
     .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .price-card {
@@ -358,7 +367,7 @@
     </a>
     <nav class="nav-links">
       <a href="#comparison" class="hide-sm">Stata Comparison</a>
-      <a href="commands.html" class="hide-sm">Commands (785+)</a>
+      <a href="commands.html" class="hide-sm">Commands (700+)</a>
       <a href="#specs" class="hide-sm">Specs &amp; Limits</a>
       <a href="#access" class="hide-sm">Access Plans</a>
       <a href="#legal">Terms &amp; Privacy</a>
@@ -376,12 +385,16 @@
           <span class="pill">Android Statistical & Econometric Workstation</span>
         </div>
         <h1>Run Full Econometric & Statistical Analysis on Your Android Phone.</h1>
+        <p class="hero-tagline">Your Research. Your Data. Your Econometrics Lab — Anywhere on Android.</p>
         <p>
-          Developed by Abraham Amsalu Goshu (Bahirab). Open .dta, Excel, CSV, SPSS, JSON, and compressed archives (.zip, .rar, .7z) directly from Telegram or File Manager, run 735+ Stata-compatible commands, abbreviations, subcommands & math functions offline, generate publication tables, and export .dta, .pdf, .xlsx, .tex & .png files.
+          Developed by Abraham Amsalu Goshu (Bahirab). Open .dta, Excel, CSV, SPSS, JSON, and compressed archives (.zip, .rar, .7z) directly from Telegram or File Manager, run 700+ Stata-compatible commands, abbreviations, subcommands & math functions offline, generate publication tables, and export .dta, .pdf, .xlsx, .tex & .png files.
         </p>
         <div class="cta-row">
           <a href="https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases/latest/download/Bahirab.Stats.apk" target="_blank" class="btn btn-primary">Download Android APK</a>
           <a href="https://t.me/Bahirab19" target="_blank" class="btn btn-secondary">Get Access Code (@Bahirab19)</a>
+        </div>
+        <div class="ref-link-row">
+          <a href="commands.html">Browse Online Command Reference (700+ Tokens) &rarr;</a> &nbsp;&middot;&nbsp; <a href="#specs">Specs &amp; Limitations</a>
         </div>
         <div class="disclaimer-mini">
           Independent academic & research software; not affiliated with or endorsed by StataCorp LLC.
@@ -397,14 +410,15 @@
           </div>
           <span class="term-title">Bahirab Stats — Live Console Preview</span>
         </div>
-        <div class="term-tabs">
-          <button class="cmd-chip active" onclick="showDemo('ols', this)">regress</button>
-          <button class="cmd-chip" onclick="showDemo('panel', this)">xtreg, fe</button>
-          <button class="cmd-chip" onclick="showDemo('iv', this)">ivregress 2sls</button>
-          <button class="cmd-chip" onclick="showDemo('ts', this)">var / vec</button>
-          <button class="cmd-chip" onclick="showDemo('tab', this)">esttab</button>
+        <div class="term-tabs" role="tablist" aria-label="Sample command outputs">
+          <button type="button" class="cmd-chip active" aria-pressed="true" onclick="showDemo('ols', this)">regress</button>
+          <button type="button" class="cmd-chip" aria-pressed="false" onclick="showDemo('panel', this)">xtreg, fe</button>
+          <button type="button" class="cmd-chip" aria-pressed="false" onclick="showDemo('iv', this)">ivregress 2sls</button>
+          <button type="button" class="cmd-chip" aria-pressed="false" onclick="showDemo('ts', this)">var / vec</button>
+          <button type="button" class="cmd-chip" aria-pressed="false" onclick="showDemo('tab', this)">esttab</button>
         </div>
         <div class="term-body" id="termOutput"></div>
+        <div class="term-note">Tap any tab above to switch between sample outputs (static preview; full execution runs offline on Android).</div>
       </div>
     </div>
   </section>
@@ -416,7 +430,7 @@
         <div class="stat-lbl">Local Computation Engine</div>
       </div>
       <div>
-        <div class="stat-num"><a href="commands.html" style="color:inherit;text-decoration:none;">735+</a></div>
+        <div class="stat-num"><a href="commands.html" style="color:inherit;text-decoration:none;">700+</a></div>
         <div class="stat-lbl">Commands, Aliases & Functions</div>
       </div>
       <div>
@@ -709,56 +723,63 @@
         </p>
       </div>
 
-      <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));">
-        <div class="card" style="padding:16px; grid-column: 1 / -1;">
+      <div class="gallery-filters" role="group" aria-label="Filter workstation screenshots">
+        <button type="button" class="gal-btn active" onclick="filterGallery('all', this)">All (9)</button>
+        <button type="button" class="gal-btn" onclick="filterGallery('estimation', this)">Estimation &amp; Tables (4)</button>
+        <button type="button" class="gal-btn" onclick="filterGallery('graphs', this)">Graphs &amp; Exports (2)</button>
+        <button type="button" class="gal-btn" onclick="filterGallery('editors', this)">Editors &amp; Help (3)</button>
+      </div>
+
+      <div id="showcaseGallery" class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));">
+        <div class="card" data-cat="estimation" style="padding:16px; grid-column: 1 / -1;">
           <img src="screenshots/longley_landscape.jpg" alt="Bahirab Stats Landscape 3-Pane Stata Workstation on Longley Benchmark" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
           <h3>1. Desktop-Style 3-Pane Landscape Workstation (Longley 1967 Benchmark)</h3>
           <p>Full landscape layout with Command History (left), Results &amp; Command center, and Variables/Properties inspector (right) — matching Official Stata to 7 significant digits (<code>R&sup2; = 0.9955</code>, <code>F(6, 9) = 330.29</code>).</p>
         </div>
 
-        <div class="card" style="padding:14px;">
+        <div class="card" data-cat="estimation" style="padding:14px;">
           <img src="screenshots/longley_summary_pwcorr.jpg" alt="Descriptive Statistics and Pairwise Correlation with Significance" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
           <h3>2. Summary Stats &amp; Pairwise Correlations</h3>
           <p><code>summarize</code> and <code>pwcorr TOTEMP GNP UNEMP POP, sig</code> displaying exact means, standard deviations, and p-values.</p>
         </div>
 
-        <div class="card" style="padding:14px;">
+        <div class="card" data-cat="estimation" style="padding:14px;">
           <img src="screenshots/longley_vif_dw_bgodfrey.jpg" alt="VIF, Durbin-Watson, and Breusch-Godfrey Diagnostics" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
           <h3>3. VIF, Durbin-Watson &amp; Breusch-Godfrey LM</h3>
           <p><code>estat vif</code> (Mean VIF = 519.90), <code>estat dwatson</code> (2.559488), and <code>estat bgodfrey, lags(1/2)</code> matching Official Stata.</p>
         </div>
 
-        <div class="card" style="padding:14px;">
+        <div class="card" data-cat="estimation" style="padding:14px;">
           <img src="screenshots/esttab_table.jpg" alt="Publication-Ready Regression Comparison Table with esttab" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
           <h3>4. Publication-Ready Tables (<code>eststo</code> / <code>esttab</code>)</h3>
           <p>Side-by-side multi-model comparison with standard errors in parentheses, significance stars, <code>R&sup2;</code>, and <code>Adj. R&sup2;</code>.</p>
         </div>
 
-        <div class="card" style="padding:14px;">
+        <div class="card" data-cat="graphs" style="padding:14px;">
           <img src="screenshots/export_tsline.png" alt="Exported PNG Time Series Line Plot of TOTEMP" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
           <h3>5. Clean Desktop-Ratio .PNG Export (<code>tsline</code>)</h3>
           <p>Direct <code>.PNG</code> export from the Graph window produces clean, publication-ready Stata proportions without mobile UI clutter.</p>
         </div>
 
-        <div class="card" style="padding:14px;">
+        <div class="card" data-cat="graphs" style="padding:14px;">
           <img src="screenshots/export_scatter_lfit.png" alt="Exported PNG Twoway Scatter and Fitted OLS Line" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
           <h3>6. Twoway Scatter &amp; OLS Fitted Line (.PNG Export)</h3>
           <p>Generated with <code>twoway (scatter TOTEMP GNP) (lfit TOTEMP GNP)</code> and exported at full desktop resolution.</p>
         </div>
 
-        <div class="card" style="padding:14px;">
+        <div class="card" data-cat="editors" style="padding:14px;">
           <img src="screenshots/dofile_editor.jpg" alt="Built-in Stata Do-file Script Editor" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
           <h3>7. Built-in Do-file Editor &amp; Batch Runner</h3>
           <p>Write, save, and execute reproducible <code>.do</code> scripts with syntax highlighting and one-tap execution.</p>
         </div>
 
-        <div class="card" style="padding:14px;">
+        <div class="card" data-cat="editors" style="padding:14px;">
           <img src="screenshots/help_viewer.jpg" alt="Built-in Stata-Style Help Viewer" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
-          <h3>8. Interactive Help Viewer (190+ Commands)</h3>
+          <h3>8. Interactive Help Viewer (189 Help Topics)</h3>
           <p>Built-in syntax reference with clickable <code>Run:</code> examples, command search, and return code documentation.</p>
         </div>
 
-        <div class="card" style="padding:16px; grid-column: 1 / -1;">
+        <div class="card" data-cat="editors" style="padding:16px; grid-column: 1 / -1;">
           <img src="screenshots/data_editor_longley.jpg" alt="Landscape Data Editor Spreadsheet View" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
           <h3>9. Stata-Style Data Editor (Edit / Browse)</h3>
           <p>Inspect and edit dataset variables, rows, and cell values (<code>TOTEMP[1] = 60323</code>) across all 7 columns in landscape view.</p>
@@ -798,7 +819,7 @@
         <div class="card">
           <h3>Version History / Changelog</h3>
           <ul style="margin:10px 0 0 18px; line-height:1.65;">
-            <li><strong>v1.0.0 (Current Release):</strong> Full 785+ token command, subcommand, alias &amp; math-function engine with full numlist lag parsing (<code>lags(1/2)</code>, <code>lags(1(1)3)</code>).</li>
+            <li><strong>v1.0.0 (Current Release):</strong> Full 700+ token command, subcommand, alias &amp; math-function engine with full numlist lag parsing (<code>lags(1/2)</code>, <code>lags(1(1)3)</code>).</li>
             <li><strong>PhD Causal &amp; Panel Suite:</strong> Native <code>csdid</code>, <code>did_imputation</code>, <code>eventdd</code>, <code>rdrobust</code>, <code>synth</code>, <code>psmatch2</code>, <code>reghdfe</code>, <code>ivreghdfe</code>, <code>xtabond2</code>, <code>xtscc</code>, <code>xtpedroni</code>, <code>xtwest</code>, and <code>boottest</code>.</li>
             <li><strong>Macro-Finance, SEM &amp; I/O:</strong> <code>mgarch</code>, <code>mswitch</code>, <code>ardl</code>, <code>var/vec</code>, <code>sem/gsem</code>, <code>simulate</code>, <code>esttab</code>, and archive-aware import (<code>.dta</code>, <code>.xlsx</code>, <code>.sav</code>, <code>.sas7bdat</code>, <code>.rds</code>, <code>.json</code>, <code>.zip</code>, <code>.rar</code>, <code>.7z</code>).</li>
           </ul>
@@ -966,9 +987,16 @@ Standard errors in parentheses
   };
 
   function showDemo(key, btn) {
+    if (!demos[key]) return;
     document.getElementById('termOutput').textContent = demos[key];
-    document.querySelectorAll('.cmd-chip').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
+    document.querySelectorAll('.cmd-chip').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-pressed', 'false');
+    });
+    if (btn) {
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+    }
   }
   showDemo('ols');
 </script>
@@ -977,6 +1005,15 @@ Standard errors in parentheses
   <img id="imgLightboxTarget" src="" alt="Full Size Preview" style="max-width:96vw; max-height:92vh; border-radius:10px; box-shadow:0 20px 50px rgba(0,0,0,0.6); border:2px solid #334155;">
 </div>
 <script>
+function filterGallery(cat, btn) {
+  document.querySelectorAll('#showcaseGallery .card[data-cat]').forEach(function(card) {
+    card.style.display = (cat === 'all' || card.getAttribute('data-cat') === cat) ? '' : 'none';
+  });
+  document.querySelectorAll('.gal-btn').forEach(function(b) {
+    b.classList.remove('active');
+  });
+  if (btn) btn.classList.add('active');
+}
 document.querySelectorAll('#comparison img').forEach(function(im) {
   im.style.cursor = 'zoom-in';
   im.title = 'Tap to zoom full screen';
