@@ -400,6 +400,33 @@
           <a href="https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases/latest/download/Bahirab.Stats.apk" target="_blank" class="btn btn-primary">Download Android APK</a>
           <a href="https://t.me/Bahirab19" target="_blank" class="btn btn-secondary">Get Access Code (@Bahirab19)</a>
         </div>
+        <div class="apk-verify-box" style="margin-top:14px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;max-width:560px;text-align:left;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <span style="font-size:12.5px;font-weight:700;color:#0f172a;">APK Security Verification (SHA-256)</span>
+            <span style="font-size:11px;font-weight:600;color:#1e40af;background:#dbeafe;padding:3px 10px;border-radius:999px;">Google Play Store Release Coming Soon</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:7px 10px;">
+            <code id="apkSha256" style="flex:1;font-size:11px;color:#334155;word-break:break-all;font-family:monospace;">bdddcb220459d1375ffd1ab72a024fc895d1a5d1522556edb2c518364d730d2b</code>
+            <button type="button" id="btnCopyApkHash" onclick="copyApkHash(this)" style="flex-shrink:0;padding:6px 12px;border:none;border-radius:6px;background:#1d4ed8;color:#ffffff;font-size:12px;font-weight:600;cursor:pointer;">Copy Hash</button>
+          </div>
+          <p style="margin:7px 0 0;font-size:11px;color:#64748b;line-height:1.35;">Verify this SHA-256 checksum against the downloaded Bahirab.Stats.apk before installing.</p>
+        </div>
+        <script>
+          function copyApkHash(btn) {
+            const el = document.getElementById("apkSha256");
+            if (!el) return;
+            const hash = el.textContent.trim();
+            const done = () => {
+              const prev = btn.textContent;
+              btn.textContent = "Copied!";
+              btn.style.background = "#15803d";
+              setTimeout(() => { btn.textContent = prev; btn.style.background = "#1d4ed8"; }, 2000);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(hash).then(done).catch(() => {});
+            }
+          }
+        </script>
         <div class="ref-link-row">
           <a href="commands.html">Browse Online Command Reference (700+ Tokens) &rarr;</a> &nbsp;&middot;&nbsp; <a href="#specs">Specs &amp; Limitations</a>
         </div>
