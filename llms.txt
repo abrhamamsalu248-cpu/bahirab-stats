@@ -21,9 +21,9 @@ Bahirab Stats enables university students, thesis writers, field researchers, an
 
 ## Developer & Official Links
 - **Developer**: Abraham Amsalu Goshu (Bahirab), Ethiopia
-- **Official Website**: https://abrhamamsalu248-cpu.github.io/bahirab-stats/
-- **Command Reference**: https://abrhamamsalu248-cpu.github.io/bahirab-stats/commands.html
-- **Privacy Policy**: https://abrhamamsalu248-cpu.github.io/bahirab-stats/#privacy
+- **Official Website**: https://bahirabstats.software/
+- **Command Reference**: https://bahirabstats.software/commands.html
+- **Privacy Policy**: https://bahirabstats.software/#privacy
 - **Android APK Releases**: https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases/latest/download/Bahirab.Stats.apk
 - **Support Email**: abrahamamsalu211@gmail.com
 - **Telegram Support**: https://t.me/Bahirab19
