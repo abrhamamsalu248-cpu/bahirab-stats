@@ -2,14 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://bahirabstats.software/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-21</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://bahirabstats.software/llms.txt</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://bahirabstats.software/commands.html</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>

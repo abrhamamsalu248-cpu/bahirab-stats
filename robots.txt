@@ -1,11 +1,17 @@
 User-agent: *
 Allow: /
 
-User-agent: GPTBot
+User-agent: Googlebot
 Allow: /
 
-User-agent: Google-Extended
+User-agent: OAI-SearchBot
 Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
 
 User-agent: PerplexityBot
 Allow: /
@@ -16,4 +22,4 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-Sitemap: https://abrhamamsalu248-cpu.github.io/bahirab-stats/sitemap.xml
+Sitemap: https://bahirabstats.software/sitemap.xml
