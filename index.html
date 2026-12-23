@@ -1354,10 +1354,18 @@
         </div>
         <ul style="margin:0; padding-left:18px; color:#334155; font-size:0.87rem; line-height:1.62; display:flex; flex-direction:column; gap:5px;">
           <li><strong>Your Datasets Stay on Your Device:</strong> All statistical analysis, graphing, data editing, <code>.do</code> scripts, and file exports run locally inside the Android app. No third-party ad networks or analytics SDKs are bundled (6 core Gradle dependencies).</li>
-          <li><strong>First-Party Website Visit Counts:</strong> This site records minimal first-party visit metrics (page path, approximate country from Cloudflare, device type, and referrer) to understand documentation usage. Automated search/AI crawlers are excluded.</li>
+          <li><strong>First-Party Website Visit Counts:</strong> This site records minimal first-party visit metrics (page path, approximate country from Cloudflare, device type, source/referrer, and a short SHA-256 network hash—never your raw IP) to understand documentation usage and avoid duplicate miscounts. Automated search/AI crawlers are excluded.</li>
           <li><strong>In-App Help Links (<code>?uid=</code>):</strong> When you tap <em>Online Help &amp; Docs</em> or <em>Official Website</em> from inside Bahirab Stats, the link includes your app device ID (<code>?uid=</code>) so aggregate app-to-web visits appear in the developer&rsquo;s admin panel. The parameter is immediately stripped from the address bar via <code>history.replaceState</code> so copying or sharing the clean URL does not include that ID.</li>
           <li><strong>Network-Dependent Features Only:</strong> Internet access is used strictly for license checks, live pricing sync, optional CBE FT / receipt verification, in-app support messages, and feedback submitted via the <a class="req-link" href="#contact">contact form</a>.</li>
         </ul>
+        <!-- BAHIRAB V8 LINK BOX START --><div style="margin-top:12px; padding:11px 13px; background:#F0FDFA; border:1px solid #99F6E4; border-radius:10px;">
+          <div style="font-size:0.84rem; font-weight:700; color:#0F294A; margin-bottom:4px;">Already using Bahirab Stats? Link this browser (optional)</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <input type="text" id="webLinkCodeInput" placeholder="e.g. BHST-XXXX-XXXX" autocomplete="off" style="flex:1; min-width:170px; padding:7px 10px; border:1px solid #94A3B8; border-radius:7px; font-family:ui-monospace,monospace; font-size:0.82rem;" />
+            <button type="button" id="webLinkCodeBtn" style="background:#0F294A; color:#fff; border:none; border-radius:7px; padding:7px 13px; font-size:0.78rem; font-weight:700; cursor:pointer;">Link Browser</button>
+          </div>
+          <div id="webLinkCodeMsg" style="font-size:0.78rem; color:#475569; margin-top:5px;">Useful inside Telegram&rsquo;s in-app browser so future visits remain linked without sharing your name publicly.</div>
+        </div><!-- BAHIRAB V8 LINK BOX END -->
         <div class="cite-box">
           <code id="citeText">Goshu, A. A. (2026). Bahirab Stats (Version 1.0.0) [Android software]. Independent release. https://bahirabstats.software/</code>
           <button type="button" id="copyCiteBtn" class="cite-btn">Copy Citation</button>
@@ -1643,27 +1651,83 @@ document.querySelectorAll('#comparison img').forEach(function(im) {
   </script>
 
 <script>/* BAHIRAB_V7_WEB_VISIT */(function(){
+  function getCk(n){
+    var m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"));
+    return m?decodeURIComponent(m[1]):"";
+  }
+  function setCk(n,v){
+    try{document.cookie=n+"="+encodeURIComponent(v)+"; max-age=31536000; path=/; SameSite=Lax; Secure";}catch(e){}
+  }
+  function sendVisit(did,tok,src,pg){
+    fetch("https://bahirab-license-server.abrhamamsalu248.workers.dev/api/web/visit",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      keepalive:true,
+      body:JSON.stringify({
+        device_id:(did||"").slice(0,80),
+        link_token:(tok||"").slice(0,100),
+        src:(src||"").slice(0,32),
+        page:(pg||"/").slice(0,120),
+        referrer:(document.referrer||"").slice(0,160)
+      })
+    }).catch(function(){});
+  }
   try{
-    var u=new URLSearchParams(window.location.search),q=(u.get("uid")||"").trim(),k="bahirab_web_uid";
+    var u=new URLSearchParams(window.location.search);
+    var q=(u.get("uid")||"").trim();
+    var src=(u.get("src")||u.get("ref")||"").trim();
+    var k="bahirab_web_uid",tk="bahirab_web_link_tok";
     if(q){
       try{localStorage.setItem(k,q.slice(0,80));}catch(e){}
+      setCk(k,q.slice(0,80));
       u.delete("uid");
       var qs=u.toString(),clean=window.location.pathname+(qs?"?"+qs:"")+window.location.hash;
       try{window.history.replaceState(null,"",clean);}catch(e){}
     }
     var did=q;
     if(!did){try{did=localStorage.getItem(k)||"";}catch(e){}}
+    if(!did){did=getCk(k);}
+    var tok="";
+    try{tok=localStorage.getItem(tk)||"";}catch(e){}
+    if(!tok){tok=getCk(tk);}
     var pg=window.location.pathname||"/",sk="bahirab_wv_"+pg;
     var already=false;
     try{already=sessionStorage.getItem(sk)==="1";}catch(e){}
-    if(!q&&already)return;
-    try{sessionStorage.setItem(sk,"1");}catch(e){}
-    fetch("https://bahirab-license-server.abrhamamsalu248.workers.dev/api/web/visit",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      keepalive:true,
-      body:JSON.stringify({device_id:did.slice(0,80),page:pg.slice(0,120),referrer:(document.referrer||"").slice(0,160)})
-    }).catch(function(){});
+    if(q||src||!already){
+      try{sessionStorage.setItem(sk,"1");}catch(e){}
+      sendVisit(did,tok,src,pg);
+    }
+    var lb=document.getElementById("webLinkCodeBtn"),li=document.getElementById("webLinkCodeInput"),ls=document.getElementById("webLinkCodeMsg");
+    if(tok&&ls){ls.textContent="This browser is linked to your Bahirab Stats account.";ls.style.color="#0F766E";}
+    if(lb&&li&&ls){
+      lb.addEventListener("click",function(){
+        var code=(li.value||"").trim().toUpperCase();
+        if(!code){ls.textContent="Enter your BHST-... Access Code.";ls.style.color="#B45309";return;}
+        lb.disabled=true;ls.textContent="Verifying...";ls.style.color="#475569";
+        fetch("https://bahirab-license-server.abrhamamsalu248.workers.dev/api/web/link-code",{
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({code:code})
+        }).then(function(r){return r.json();}).then(function(d){
+          lb.disabled=false;
+          if(d&&d.ok&&d.token){
+            try{localStorage.setItem(tk,d.token);}catch(e){}
+            setCk(tk,d.token);
+            li.value="";
+            ls.textContent="Linked ("+(d.code_masked||"verified")+"). Future visits in this browser stay recognized.";
+            ls.style.color="#0F766E";
+            sendVisit(did,d.token,src||"code_link",pg);
+          }else{
+            ls.textContent=(d&&d.message)||"Could not verify Access Code.";
+            ls.style.color="#B91C1C";
+          }
+        }).catch(function(){
+          lb.disabled=false;
+          ls.textContent="Network error. Try again.";
+          ls.style.color="#B91C1C";
+        });
+      });
+    }
   }catch(e){}
 })();</script>
 <script>/* BAHIRAB_V7_FB_TAGS */(function(){
