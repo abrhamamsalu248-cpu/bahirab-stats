@@ -1,6 +1,6 @@
 {
   "total_tokens": 770,
-  "total_help_topics": 360,
+  "total_help_topics": 403,
   "by_file": {
     "MainActivity.kt": [
       "ac",
@@ -3228,6 +3228,522 @@
       "title": "[P] while — Conditional loop block",
       "syntax": "while exp { ... }",
       "menu": "Command-line / Do-file Editor",
+      "has_examples": true
+    },
+    {
+      "topic": "r(1)",
+      "aliases": [
+        "r1",
+        "break"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 1",
+      "syntax": "--Break--",
+      "menu": "Toolbar > Break",
+      "has_examples": true
+    },
+    {
+      "topic": "r(3)",
+      "aliases": [
+        "r3",
+        "rc 3"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(3) — no dataset in memory",
+      "syntax": "help r(3)   |   tap blue r(3); link in Results",
+      "menu": "Help > Command... (type r(3))",
+      "has_examples": false
+    },
+    {
+      "topic": "r(4)",
+      "aliases": [
+        "r4",
+        "rc 4"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(4) — no; data in memory would be lost",
+      "syntax": "no; data in memory would be lost",
+      "menu": "File > Open...",
+      "has_examples": true
+    },
+    {
+      "topic": "r(9)",
+      "aliases": [
+        "r9",
+        "rc 9"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 9",
+      "syntax": "assertion is false",
+      "menu": "Data > Data utilities > Assert",
+      "has_examples": true
+    },
+    {
+      "topic": "r(100)",
+      "aliases": [
+        "r100",
+        "rc 100"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(100) — varlist / filename / argument required",
+      "syntax": "varlist required / =exp required",
+      "menu": "Help > Programming, Matrices & Errors [P]",
+      "has_examples": true
+    },
+    {
+      "topic": "r(101)",
+      "aliases": [
+        "r101",
+        "rc 101"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 101",
+      "syntax": "varlist not allowed / =exp not allowed / weights not allowed",
+      "menu": "Help > Programming, Matrices & Errors [P]",
+      "has_examples": true
+    },
+    {
+      "topic": "r(102)",
+      "aliases": [
+        "r102",
+        "rc 102"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(102) — too few variables specified",
+      "syntax": "too few variables specified",
+      "menu": "Help > Programming, Matrices & Errors [P]",
+      "has_examples": true
+    },
+    {
+      "topic": "r(103)",
+      "aliases": [
+        "r103",
+        "rc 103"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(103) — too many variables specified",
+      "syntax": "too many variables specified",
+      "menu": "Help > Programming, Matrices & Errors [P]",
+      "has_examples": true
+    },
+    {
+      "topic": "r(107)",
+      "aliases": [
+        "r107",
+        "rc 107"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(107) — not possible with numeric variable",
+      "syntax": "not possible with numeric variable",
+      "menu": "Data > Variables Manager",
+      "has_examples": true
+    },
+    {
+      "topic": "r(108)",
+      "aliases": [
+        "r108",
+        "rc 108"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(108) — not possible with string variable",
+      "syntax": "not possible with string variable",
+      "menu": "Data > Variables Manager",
+      "has_examples": true
+    },
+    {
+      "topic": "r(109)",
+      "aliases": [
+        "r109",
+        "rc 109"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(109) — type mismatch",
+      "syntax": "type mismatch",
+      "menu": "Data > Variables Manager",
+      "has_examples": true
+    },
+    {
+      "topic": "r(110)",
+      "aliases": [
+        "r110",
+        "rc 110"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(110) — variable already defined",
+      "syntax": "__________ already defined",
+      "menu": "Data > Create or change data",
+      "has_examples": true
+    },
+    {
+      "topic": "r(111)",
+      "aliases": [
+        "r111",
+        "rc 111"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(111) — variable, program, or item not found",
+      "syntax": "__________ not found",
+      "menu": "Window > Variables",
+      "has_examples": true
+    },
+    {
+      "topic": "r(119)",
+      "aliases": [
+        "r119",
+        "rc 119"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(119) — data not st (run stset first)",
+      "syntax": "help r(119)   |   tap blue r(119); link in Results",
+      "menu": "Help > Command... (type r(119))",
+      "has_examples": false
+    },
+    {
+      "topic": "r(120)",
+      "aliases": [
+        "r120",
+        "rc 120"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(120) — invalid %format",
+      "syntax": "invalid %fmt",
+      "menu": "Data > Variables Manager",
+      "has_examples": true
+    },
+    {
+      "topic": "r(132)",
+      "aliases": [
+        "r132",
+        "rc 132"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(132) — too few/many quotes",
+      "syntax": "too many ) or unmatched parenthesis",
+      "menu": "Help > Command...",
+      "has_examples": true
+    },
+    {
+      "topic": "r(133)",
+      "aliases": [
+        "r133",
+        "rc 133"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(133) — unknown/invalid function",
+      "syntax": "unknown function",
+      "menu": "Help > Command...",
+      "has_examples": true
+    },
+    {
+      "topic": "r(198)",
+      "aliases": [
+        "r198",
+        "rc 198"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(198) — invalid syntax",
+      "syntax": "invalid syntax",
+      "menu": "Help > Command...",
+      "has_examples": true
+    },
+    {
+      "topic": "r(199)",
+      "aliases": [
+        "r199",
+        "rc 199"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(199) — unrecognized command",
+      "syntax": "unrecognized command",
+      "menu": "Help > Search...",
+      "has_examples": true
+    },
+    {
+      "topic": "r(301)",
+      "aliases": [
+        "r301",
+        "rc 301"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(301) — last estimates not found",
+      "syntax": "last estimates not found",
+      "menu": "Statistics > Postestimation",
+      "has_examples": true
+    },
+    {
+      "topic": "r(321)",
+      "aliases": [
+        "r321",
+        "rc 321"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(321) — requested action not valid after most recent estimation",
+      "syntax": "requested action not valid after most recent estimation command",
+      "menu": "Statistics > Postestimation",
+      "has_examples": true
+    },
+    {
+      "topic": "r(322)",
+      "aliases": [
+        "r322",
+        "rc 322"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(322) — covariate or option not found in active model",
+      "syntax": "help r(322)   |   tap blue r(322); link in Results",
+      "menu": "Help > Command... (type r(322))",
+      "has_examples": false
+    },
+    {
+      "topic": "r(416)",
+      "aliases": [
+        "r416",
+        "rc 416"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(416) — missing values encountered",
+      "syntax": "help r(416)   |   tap blue r(416); link in Results",
+      "menu": "Help > Command... (type r(416))",
+      "has_examples": false
+    },
+    {
+      "topic": "r(420)",
+      "aliases": [
+        "r420",
+        "rc 420"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(420) — group / binary requirement not met",
+      "syntax": "help r(420)   |   tap blue r(420); link in Results",
+      "menu": "Help > Command... (type r(420))",
+      "has_examples": false
+    },
+    {
+      "topic": "r(430)",
+      "aliases": [
+        "r430",
+        "rc 430"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(430) — convergence not achieved",
+      "syntax": "convergence not achieved",
+      "menu": "Statistics > Binary outcomes",
+      "has_examples": true
+    },
+    {
+      "topic": "r(450)",
+      "aliases": [
+        "r450",
+        "rc 450"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(450) — variable is not a 0/1 binary variable",
+      "syntax": "help r(450)   |   tap blue r(450); link in Results",
+      "menu": "Help > Command... (type r(450))",
+      "has_examples": false
+    },
+    {
+      "topic": "r(451)",
+      "aliases": [
+        "r451",
+        "rc 451"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(451) — repeated time values in sample",
+      "syntax": "help r(451)   |   tap blue r(451); link in Results",
+      "menu": "Help > Command... (type r(451))",
+      "has_examples": false
+    },
+    {
+      "topic": "r(459)",
+      "aliases": [
+        "r459",
+        "rc 459"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(459) — something that should be true of your data is not",
+      "syntax": "something that should be true of your data is not (panel/time variable not set)",
+      "menu": "Statistics > Longitudinal/panel data > Setup and utilities > Declare dataset to be panel data",
+      "has_examples": true
+    },
+    {
+      "topic": "r(481)",
+      "aliases": [
+        "r481",
+        "rc 481"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(481) — equation/system not identified",
+      "syntax": "help r(481)   |   tap blue r(481); link in Results",
+      "menu": "Help > Command... (type r(481))",
+      "has_examples": false
+    },
+    {
+      "topic": "r(498)",
+      "aliases": [
+        "r498",
+        "rc 498"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(498) — model comparison or specification error",
+      "syntax": "help r(498)   |   tap blue r(498); link in Results",
+      "menu": "Help > Command... (type r(498))",
+      "has_examples": false
+    },
+    {
+      "topic": "r(499)",
+      "aliases": [
+        "r499",
+        "rc 499"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(499) — too few groups for test",
+      "syntax": "help r(499)   |   tap blue r(499); link in Results",
+      "menu": "Help > Command... (type r(499))",
+      "has_examples": false
+    },
+    {
+      "topic": "r(503)",
+      "aliases": [
+        "r503",
+        "rc 503"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(503) — conformability error",
+      "syntax": "help r(503)   |   tap blue r(503); link in Results",
+      "menu": "Help > Command... (type r(503))",
+      "has_examples": false
+    },
+    {
+      "topic": "r(505)",
+      "aliases": [
+        "r505",
+        "rc 505"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(505) — matrix not square",
+      "syntax": "help r(505)   |   tap blue r(505); link in Results",
+      "menu": "Help > Command... (type r(505))",
+      "has_examples": false
+    },
+    {
+      "topic": "r(506)",
+      "aliases": [
+        "r506",
+        "rc 506"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(506) — matrix not positive definite / singular",
+      "syntax": "help r(506)   |   tap blue r(506); link in Results",
+      "menu": "Help > Command... (type r(506))",
+      "has_examples": false
+    },
+    {
+      "topic": "r(601)",
+      "aliases": [
+        "r601",
+        "rc 601"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(601) — file or working folder not found",
+      "syntax": "file __________ not found",
+      "menu": "File > Change Working Directory...",
+      "has_examples": true
+    },
+    {
+      "topic": "r(603)",
+      "aliases": [
+        "r603",
+        "rc 603"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(603) — file could not be opened or created",
+      "syntax": "help r(603)   |   tap blue r(603); link in Results",
+      "menu": "Help > Command... (type r(603))",
+      "has_examples": false
+    },
+    {
+      "topic": "r(604)",
+      "aliases": [
+        "r604",
+        "rc 604"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(604) — log file already open",
+      "syntax": "help r(604)   |   tap blue r(604); link in Results",
+      "menu": "Help > Command... (type r(604))",
+      "has_examples": false
+    },
+    {
+      "topic": "r(606)",
+      "aliases": [
+        "r606",
+        "rc 606"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(606) — no log file open",
+      "syntax": "help r(606)   |   tap blue r(606); link in Results",
+      "menu": "Help > Command... (type r(606))",
+      "has_examples": false
+    },
+    {
+      "topic": "r(610)",
+      "aliases": [
+        "r610",
+        "rc 610"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(610) — file not valid dataset format / read error",
+      "syntax": "help r(610)   |   tap blue r(610); link in Results",
+      "menu": "Help > Command... (type r(610))",
+      "has_examples": false
+    },
+    {
+      "topic": "r(612)",
+      "aliases": [
+        "r612",
+        "rc 612"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(612) — unexpected end of file (unclosed '{' block)",
+      "syntax": "help r(612)   |   tap blue r(612); link in Results",
+      "menu": "Help > Command... (type r(612))",
+      "has_examples": false
+    },
+    {
+      "topic": "r(622)",
+      "aliases": [
+        "r622",
+        "rc 622"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(622) — nothing to restore",
+      "syntax": "help r(622)   |   tap blue r(622); link in Results",
+      "menu": "Help > Command... (type r(622))",
+      "has_examples": false
+    },
+    {
+      "topic": "r(2000)",
+      "aliases": [
+        "r2000",
+        "rc 2000"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(2000) — no observations",
+      "syntax": "no observations",
+      "menu": "File > Open...",
+      "has_examples": true
+    },
+    {
+      "topic": "r(2001)",
+      "aliases": [
+        "r2001",
+        "rc 2001"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(2001) — insufficient observations",
+      "syntax": "insufficient observations",
+      "menu": "Statistics > Linear models and related > Linear regression",
       "has_examples": true
     },
     {

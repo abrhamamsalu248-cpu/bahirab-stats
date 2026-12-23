@@ -2,9 +2,9 @@
   "generated": "2026-12-23",
   "app": "Bahirab Stats",
   "version": "1.0.0",
-  "total_topics": 360,
-  "auto_parsed": 313,
-  "viewer_parsed": 243,
+  "total_topics": 403,
+  "auto_parsed": 355,
+  "viewer_parsed": 267,
   "topics": [
     {
       "topic": "append",
@@ -3019,6 +3019,1021 @@
         "local",
         "if",
         "capture"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(1)",
+      "aliases": [
+        "r1",
+        "break"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 1",
+      "syntax": "--Break--",
+      "menu": "Toolbar > Break",
+      "description": "Execution was interrupted by tapping the Break toolbar button while a command or Do-file was running.",
+      "options": "No data corruption occurs; inspect Results or History to see the last completed command.",
+      "examples": [
+        "help contents"
+      ],
+      "storedResults": "r(1)",
+      "alsoSee": [
+        "r(199)",
+        "r(111)",
+        "r(2000)"
+      ],
+      "source": "StataHelpViewer.kt"
+    },
+    {
+      "topic": "r(3)",
+      "aliases": [
+        "r3",
+        "rc 3"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(3) — no dataset in memory",
+      "syntax": "help r(3)   |   tap blue r(3); link in Results",
+      "menu": "Help > Command... (type r(3))",
+      "description": "No dataset is currently loaded in memory.\n\nCommon messages in Bahirab Stats:\n  - no dataset in memory",
+      "options": "How to fix:\nLoad a dataset first with 'use filename.dta, clear', 'sysuse eth_wages, clear', or File > Open...",
+      "examples": [],
+      "storedResults": "Return code _rc = 3",
+      "alsoSee": [
+        "contents",
+        "help"
+      ],
+      "source": "StataHelpDocsAuto.kt"
+    },
+    {
+      "topic": "r(4)",
+      "aliases": [
+        "r4",
+        "rc 4"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(4) — no; data in memory would be lost",
+      "syntax": "no; data in memory would be lost",
+      "menu": "File > Open...",
+      "description": "The current dataset has unsaved changes and the command would replace or clear it.\n\nCommon messages in Bahirab Stats:\n  - no; data in memory would be lost",
+      "options": "Append ', clear' (e.g., 'sysuse eth_wages, clear' or 'use data.dta, clear') or save current work first with 'save'.",
+      "examples": [
+        "sysuse eth_wages, clear",
+        "save"
+      ],
+      "storedResults": "r(4)",
+      "alsoSee": [
+        "use",
+        "sysuse",
+        "clear",
+        "save",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(9)",
+      "aliases": [
+        "r9",
+        "rc 9"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 9",
+      "syntax": "assertion is false",
+      "menu": "Data > Data utilities > Assert",
+      "description": "One or more observations violated the logical condition specified in an assert statement.",
+      "options": "How to fix:\nInspect failing rows with 'list varlist if !(condition)' or check missing values.",
+      "examples": [
+        "help assert"
+      ],
+      "storedResults": "r(9)",
+      "alsoSee": [
+        "assert",
+        "count",
+        "list",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(100)",
+      "aliases": [
+        "r100",
+        "rc 100"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(100) — varlist / filename / argument required",
+      "syntax": "varlist required / =exp required",
+      "menu": "Help > Programming, Matrices & Errors [P]",
+      "description": "A required variable name, filename, or argument was omitted.\n\nCommon messages in Bahirab Stats:\n  - do-file nesting depth exceeded (max 10)\n  - filename required\n  - varlist required\n  - varname required",
+      "options": "How to fix:\nCheck the command's Syntax section in Help and supply the missing variable(s) or filename.",
+      "examples": [
+        "help generate",
+        "help regress"
+      ],
+      "storedResults": "r(100)",
+      "alsoSee": [
+        "r(198)",
+        "r(111)",
+        "generate",
+        "regress",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(101)",
+      "aliases": [
+        "r101",
+        "rc 101"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 101",
+      "syntax": "varlist not allowed / =exp not allowed / weights not allowed",
+      "menu": "Help > Programming, Matrices & Errors [P]",
+      "description": "A variable list, = expression assignment (such as histogram y = ln(x)), weight, or in/if qualifier was supplied to a command that does not allow it.",
+      "options": "Generate new variables separately using generate newvar = exp before running plotting or postestimation commands.",
+      "examples": [
+        "help generate",
+        "help histogram"
+      ],
+      "storedResults": "r(101)",
+      "alsoSee": [
+        "r(100)",
+        "r(198)",
+        "generate",
+        "histogram",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(102)",
+      "aliases": [
+        "r102",
+        "rc 102"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(102) — too few variables specified",
+      "syntax": "too few variables specified",
+      "menu": "Help > Programming, Matrices & Errors [P]",
+      "description": "The command requires more variables than were supplied (e.g., dependent + at least one predictor).\n\nCommon messages in Bahirab Stats:\n  - at least 2 numeric variables required\n  - at least 2 variables required\n  - at least 2 variables required for alpha\n  - syntax: pcorr depvar indepvars (requires at least 3 variables)",
+      "options": "Consult help <command> for the minimum number of required variables.",
+      "examples": [
+        "help scatter",
+        "help regress"
+      ],
+      "storedResults": "r(102)",
+      "alsoSee": [
+        "r(100)",
+        "r(103)",
+        "scatter",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(103)",
+      "aliases": [
+        "r103",
+        "rc 103"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(103) — too many variables specified",
+      "syntax": "too many variables specified",
+      "menu": "Help > Programming, Matrices & Errors [P]",
+      "description": "More variables were supplied than the command accepts.\n\nCommon messages in Bahirab Stats:\n  - too many variables in table\n  - too many variables specified",
+      "options": "Specify a single variable or consult help <command>.",
+      "examples": [
+        "help histogram",
+        "help kdensity"
+      ],
+      "storedResults": "r(103)",
+      "alsoSee": [
+        "r(101)",
+        "r(102)",
+        "histogram",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(107)",
+      "aliases": [
+        "r107",
+        "rc 107"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(107) — not possible with numeric variable",
+      "syntax": "not possible with numeric variable",
+      "menu": "Data > Variables Manager",
+      "description": "A numeric variable was given where a string variable is required (e.g., 'split').\n\nCommon messages in Bahirab Stats:\n  - <arg> is not a string variable\n  - not possible with numeric variable",
+      "options": "How to fix:\nCheck the variable type with 'describe varname' or convert with 'tostring varname, replace'.",
+      "examples": [
+        "help tostring",
+        "help decode"
+      ],
+      "storedResults": "r(107)",
+      "alsoSee": [
+        "r(108)",
+        "r(109)",
+        "tostring",
+        "decode",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(108)",
+      "aliases": [
+        "r108",
+        "rc 108"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(108) — not possible with string variable",
+      "syntax": "not possible with string variable",
+      "menu": "Data > Variables Manager",
+      "description": "A string variable was given where a numeric variable is required.\n\nCommon messages in Bahirab Stats:\n  - not possible with string variable",
+      "options": "Convert string variables to numeric using destring varname, replace or encode strvar, gen(numvar).",
+      "examples": [
+        "help destring",
+        "help encode"
+      ],
+      "storedResults": "r(108)",
+      "alsoSee": [
+        "r(107)",
+        "r(109)",
+        "destring",
+        "encode",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(109)",
+      "aliases": [
+        "r109",
+        "rc 109"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(109) — type mismatch",
+      "syntax": "type mismatch",
+      "menu": "Data > Variables Manager",
+      "description": "A string variable was used in a numeric calculation/model, or numeric/string types conflicted.\n\nCommon messages in Bahirab Stats:\n  - <arg>: string variable not allowed\n  - string variable <arg> not allowed\n  - string variable <arg> not allowed in graph matrix\n  - type mismatch",
+      "options": "Use 'destring varname, replace' to convert numeric strings to numbers, 'encode strvar, gen(numvar)' for labeled categories, or 'tostring' for numbers to strings.",
+      "examples": [
+        "describe",
+        "help destring",
+        "help encode"
+      ],
+      "storedResults": "r(109)",
+      "alsoSee": [
+        "destring",
+        "tostring",
+        "encode",
+        "decode",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(110)",
+      "aliases": [
+        "r110",
+        "rc 110"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(110) — variable already defined",
+      "syntax": "__________ already defined",
+      "menu": "Data > Create or change data",
+      "description": "You tried to create (gen/egen/clonevar/encode/predict) a variable whose name already exists.\n\nCommon messages in Bahirab Stats:\n  - <arg> already defined\n  - error: <arg> is specified twice\n  - label <arg> already defined\n  - variable <arg> already defined",
+      "options": "Choose a different variable name, use replace to update existing values, or remove the existing variable with drop.",
+      "examples": [
+        "help generate",
+        "help replace",
+        "help drop"
+      ],
+      "storedResults": "r(110)",
+      "alsoSee": [
+        "generate",
+        "replace",
+        "drop",
+        "r(111)",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(111)",
+      "aliases": [
+        "r111",
+        "rc 111"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(111) — variable, program, or item not found",
+      "syntax": "__________ not found",
+      "menu": "Window > Variables",
+      "description": "The named variable, scalar, matrix, program, or stored result does not exist in memory.\n\nCommon messages in Bahirab Stats:\n  - no variables defined\n  - program <arg> not found\n  - variable <arg> not found in master data\n  - variable <arg> not found in using data",
+      "options": "How to fix:\n1) Check spelling and case sensitivity.\n2) Run 'describe' or check the Variables pane.\n3) If calling a postestimation item or program, verify the prerequisite model/program ran.",
+      "examples": [
+        "describe",
+        "lookfor"
+      ],
+      "storedResults": "r(111)",
+      "alsoSee": [
+        "describe",
+        "lookfor",
+        "estimates",
+        "r(199)",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(119)",
+      "aliases": [
+        "r119",
+        "rc 119"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(119) — data not st (run stset first)",
+      "syntax": "help r(119)   |   tap blue r(119); link in Results",
+      "menu": "Help > Command... (type r(119))",
+      "description": "A survival-analysis command was run before declaring survival time and failure variables.\n\nCommon messages in Bahirab Stats:\n  - data not st (run stset first)\n  - data not st (run stset timevar, failure(failvar) first)\n  - data not stset; run stset timevar, failure(failvar) first\n  - failure variable required in stset",
+      "options": "How to fix:\nRun 'stset timevar, failure(failvar)' first, then retry the survival command (e.g., stcox, streg, stcrreg, sts).",
+      "examples": [],
+      "storedResults": "Return code _rc = 119",
+      "alsoSee": [
+        "contents",
+        "help"
+      ],
+      "source": "StataHelpDocsAuto.kt"
+    },
+    {
+      "topic": "r(120)",
+      "aliases": [
+        "r120",
+        "rc 120"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(120) — invalid %format",
+      "syntax": "invalid %fmt",
+      "menu": "Data > Variables Manager",
+      "description": "A display format string (e.g., in 'format var %fmt') is not valid.\n\nCommon messages in Bahirab Stats:\n  - invalid %fmt: <arg>",
+      "options": "Consult help format for supported numeric, date, and string display formats.",
+      "examples": [
+        "help format"
+      ],
+      "storedResults": "r(120)",
+      "alsoSee": [
+        "format",
+        "describe",
+        "list",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(132)",
+      "aliases": [
+        "r132",
+        "rc 132"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(132) — too few/many quotes",
+      "syntax": "too many ) or unmatched parenthesis",
+      "menu": "Help > Command...",
+      "description": "Quotation marks are unbalanced in the command or expression.\n\nCommon messages in Bahirab Stats:\n  - unmatched parenthesis",
+      "options": "How to fix:\nEnsure every opening double quote (\") has a matching closing double quote.",
+      "examples": [
+        "help display",
+        "help generate"
+      ],
+      "storedResults": "r(132)",
+      "alsoSee": [
+        "r(198)",
+        "generate",
+        "display",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(133)",
+      "aliases": [
+        "r133",
+        "rc 133"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(133) — unknown/invalid function",
+      "syntax": "unknown function",
+      "menu": "Help > Command...",
+      "description": "An unrecognized function name or malformed function call appeared in an expression.\n\nCommon messages in Bahirab Stats:\n  - unknown egen function <arg>()\n  - unknown function <arg>()",
+      "options": "Verify function spelling (e.g., ln(), exp(), sqrt(), abs(), round(), normal(), invnormal()).",
+      "examples": [
+        "help generate",
+        "help display"
+      ],
+      "storedResults": "r(133)",
+      "alsoSee": [
+        "generate",
+        "display",
+        "r(198)",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(198)",
+      "aliases": [
+        "r198",
+        "rc 198"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(198) — invalid syntax",
+      "syntax": "invalid syntax",
+      "menu": "Help > Command...",
+      "description": "The command syntax, option name, or argument format could not be parsed.\n\nCommon messages in Bahirab Stats:\n  - invalid foreach syntax\n  - invalid forvalues syntax\n  - program name required\n  - syntax: program define name ... end | program drop name | program list",
+      "options": "Check comma placement before options, matching parentheses, and '==' inside 'if' expressions.",
+      "examples": [
+        "help regress",
+        "help ivregress"
+      ],
+      "storedResults": "r(198)",
+      "alsoSee": [
+        "r(199)",
+        "regress",
+        "ivregress",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(199)",
+      "aliases": [
+        "r199",
+        "rc 199"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(199) — unrecognized command",
+      "syntax": "unrecognized command",
+      "menu": "Help > Search...",
+      "description": "The command name is not implemented or is misspelled.\n\nCommon messages in Bahirab Stats:\n  - else not allowed\n  - unrecognized block construct: <arg>\n  - unrecognized command:  <arg>",
+      "options": "Use 'search <keyword>' or 'help contents' to browse all supported commands.",
+      "examples": [
+        "help contents",
+        "describe"
+      ],
+      "storedResults": "r(199)",
+      "alsoSee": [
+        "r(198)",
+        "help",
+        "search",
+        "contents"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(301)",
+      "aliases": [
+        "r301",
+        "rc 301"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(301) — last estimates not found",
+      "syntax": "last estimates not found",
+      "menu": "Statistics > Postestimation",
+      "description": "A postestimation command (predict, estat, margins, test, lincom, vif, etc.) was run with no active estimation model.\n\nCommon messages in Bahirab Stats:\n  - last estimates not found\n  - lroc only valid after logit/probit\n  - margins requires active regression estimates\n  - no active estimation results to store",
+      "options": "Fit an estimation model first (e.g., regress, logit, probit, ivregress, xtreg) or restore estimates via 'estimates restore'.",
+      "examples": [
+        "help regress",
+        "help logit",
+        "help estimates"
+      ],
+      "storedResults": "r(301)",
+      "alsoSee": [
+        "regress",
+        "logit",
+        "predict",
+        "margins",
+        "estat",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(321)",
+      "aliases": [
+        "r321",
+        "rc 321"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(321) — requested action not valid after most recent estimation",
+      "syntax": "requested action not valid after most recent estimation command",
+      "menu": "Statistics > Postestimation",
+      "description": "The postestimation command is incompatible with the last fitted model.\n\nCommon messages in Bahirab Stats:\n  - estat classification not valid after <arg>\n  - estat endogenous not valid after current estimation\n  - estat ic not valid after <arg>\n  - unknown estat subcommand <arg>",
+      "options": "How to fix:\nVerify that the active model type supports this postestimation command (e.g., 'estat hettest' applies after OLS 'regress').",
+      "examples": [
+        "help estat",
+        "help predict"
+      ],
+      "storedResults": "r(321)",
+      "alsoSee": [
+        "r(301)",
+        "estat",
+        "predict",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(322)",
+      "aliases": [
+        "r322",
+        "rc 322"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(322) — covariate or option not found in active model",
+      "syntax": "help r(322)   |   tap blue r(322); link in Results",
+      "menu": "Help > Command... (type r(322))",
+      "description": "A variable or term referenced in a postestimation command is absent from the active model's covariate list.\n\nCommon messages in Bahirab Stats:\n  - <arg> not found in list of covariates",
+      "options": "How to fix:\nCheck the exact variable names in the preceding estimation table.",
+      "examples": [],
+      "storedResults": "Return code _rc = 322",
+      "alsoSee": [
+        "contents",
+        "help"
+      ],
+      "source": "StataHelpDocsAuto.kt"
+    },
+    {
+      "topic": "r(416)",
+      "aliases": [
+        "r416",
+        "rc 416"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(416) — missing values encountered",
+      "syntax": "help r(416)   |   tap blue r(416); link in Results",
+      "menu": "Help > Command... (type r(416))",
+      "description": "Missing values were encountered in a series where the command (e.g., tsfilter) requires contiguous non-missing data.\n\nCommon messages in Bahirab Stats:\n  - missing values encountered in tsfilter",
+      "options": "How to fix:\nRestrict the sample with 'if !missing(var)' or interpolate/fill missing values before running tsfilter.",
+      "examples": [],
+      "storedResults": "Return code _rc = 416",
+      "alsoSee": [
+        "contents",
+        "help"
+      ],
+      "source": "StataHelpDocsAuto.kt"
+    },
+    {
+      "topic": "r(420)",
+      "aliases": [
+        "r420",
+        "rc 420"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(420) — group / binary requirement not met",
+      "syntax": "help r(420)   |   tap blue r(420); link in Results",
+      "menu": "Help > Command... (type r(420))",
+      "description": "A command expecting exactly 2 groups or at least 2 distinct groups (e.g., ranksum, kwallis, ttest) found the wrong count.\n\nCommon messages in Bahirab Stats:\n  - <arg> takes on <arg> values, not 2\n  - kwallis requires at least 2 groups\n  - more than 2 groups found, only 2 allowed in ttest, by()\n  - ranksum requires exactly 2 groups (found <arg>)",
+      "options": "How to fix:\nCheck group counts with 'tabulate groupvar' and restrict to the intended groups with 'if'.",
+      "examples": [],
+      "storedResults": "Return code _rc = 420",
+      "alsoSee": [
+        "contents",
+        "help"
+      ],
+      "source": "StataHelpDocsAuto.kt"
+    },
+    {
+      "topic": "r(430)",
+      "aliases": [
+        "r430",
+        "rc 430"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(430) — convergence not achieved",
+      "syntax": "convergence not achieved",
+      "menu": "Statistics > Binary outcomes",
+      "description": "Maximum likelihood or iterative panel/nonlinear estimation did not converge.\n\nCommon messages in Bahirab Stats:\n  - convergence not achieved\n  - convergence not achieved (requires at least 2 ordered levels)\n  - mlogit convergence failed\n  - tobit estimation failed",
+      "options": "Check for collinearity, perfect prediction, extreme variable scales, or insufficient sample size.",
+      "examples": [
+        "help logit",
+        "help probit"
+      ],
+      "storedResults": "r(430)",
+      "alsoSee": [
+        "logit",
+        "probit",
+        "mlogit",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(450)",
+      "aliases": [
+        "r450",
+        "rc 450"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(450) — variable is not a 0/1 binary variable",
+      "syntax": "help r(450)   |   tap blue r(450); link in Results",
+      "menu": "Help > Command... (type r(450))",
+      "description": "A binary-outcome command expected a 0/1 variable but encountered other values.\n\nCommon messages in Bahirab Stats:\n  - <arg> is not a 0/1 variable",
+      "options": "How to fix:\nInspect values with 'tabulate varname' and recode to 0 and 1 if appropriate.",
+      "examples": [],
+      "storedResults": "Return code _rc = 450",
+      "alsoSee": [
+        "contents",
+        "help"
+      ],
+      "source": "StataHelpDocsAuto.kt"
+    },
+    {
+      "topic": "r(451)",
+      "aliases": [
+        "r451",
+        "rc 451"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(451) — repeated time values in sample",
+      "syntax": "help r(451)   |   tap blue r(451); link in Results",
+      "menu": "Help > Command... (type r(451))",
+      "description": "Duplicate time indices were found where unique time values are required (e.g., 'tsset').\n\nCommon messages in Bahirab Stats:\n  - repeated time values in sample; restrict to one panel with if or use tsset",
+      "options": "How to fix:\nFor panel data, use 'xtset idvar timevar' instead of 'tsset', or restrict to one panel with 'if idvar == #'.",
+      "examples": [],
+      "storedResults": "Return code _rc = 451",
+      "alsoSee": [
+        "contents",
+        "help"
+      ],
+      "source": "StataHelpDocsAuto.kt"
+    },
+    {
+      "topic": "r(459)",
+      "aliases": [
+        "r459",
+        "rc 459"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(459) — something that should be true of your data is not",
+      "syntax": "something that should be true of your data is not (panel/time variable not set)",
+      "menu": "Statistics > Longitudinal/panel data > Setup and utilities > Declare dataset to be panel data",
+      "description": "Usually means time-series ('tsset') or panel ('xtset') variables are not set, or panel/time data failed an internal check.\n\nCommon messages in Bahirab Stats:\n  - <arg> estimation failed due to collinearity\n  - panel variable not set; use xtset\n  - time variable not set; use tsset\n  - zandrews estimation failed due to collinearity",
+      "options": "Run 'xtset panelvar timevar' or 'tsset timevar' first. Check duplicates with 'duplicates report'.",
+      "examples": [
+        "help xtset",
+        "help tsset",
+        "help duplicates"
+      ],
+      "storedResults": "r(459)",
+      "alsoSee": [
+        "xtset",
+        "tsset",
+        "xtreg",
+        "duplicates",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(481)",
+      "aliases": [
+        "r481",
+        "rc 481"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(481) — equation/system not identified",
+      "syntax": "help r(481)   |   tap blue r(481); link in Results",
+      "menu": "Help > Command... (type r(481))",
+      "description": "An instrumental-variables (2SLS/xtivreg) model failed the order condition for identification.\n\nCommon messages in Bahirab Stats:\n  - 2SLS identification failed (order condition requires instruments >= endogenous)\n  - xtivreg fd identification failed\n  - xtivreg identification failed",
+      "options": "How to fix:\nInclude at least as many excluded instruments as endogenous regressors.",
+      "examples": [],
+      "storedResults": "Return code _rc = 481",
+      "alsoSee": [
+        "contents",
+        "help"
+      ],
+      "source": "StataHelpDocsAuto.kt"
+    },
+    {
+      "topic": "r(498)",
+      "aliases": [
+        "r498",
+        "rc 498"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(498) — model comparison or specification error",
+      "syntax": "help r(498)   |   tap blue r(498); link in Results",
+      "menu": "Help > Command... (type r(498))",
+      "description": "Models being compared (e.g., Hausman test) have incompatible predictors or no common coefficients.\n\nCommon messages in Bahirab Stats:\n  - models have different predictors\n  - no common coefficients found between <arg> and <arg>",
+      "options": "How to fix:\nEnsure both models include the same overlapping set of explanatory variables.",
+      "examples": [],
+      "storedResults": "Return code _rc = 498",
+      "alsoSee": [
+        "contents",
+        "help"
+      ],
+      "source": "StataHelpDocsAuto.kt"
+    },
+    {
+      "topic": "r(499)",
+      "aliases": [
+        "r499",
+        "rc 499"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(499) — too few groups for test",
+      "syntax": "help r(499)   |   tap blue r(499); link in Results",
+      "menu": "Help > Command... (type r(499))",
+      "description": "At least 2 groups are required, but only 1 group was found in the active sample.\n\nCommon messages in Bahirab Stats:\n  - 1 group found, 2 or more required",
+      "options": "How to fix:\nCheck 'tabulate groupvar if ...' and widen the sample filter so 2 or more groups remain.",
+      "examples": [],
+      "storedResults": "Return code _rc = 499",
+      "alsoSee": [
+        "contents",
+        "help"
+      ],
+      "source": "StataHelpDocsAuto.kt"
+    },
+    {
+      "topic": "r(503)",
+      "aliases": [
+        "r503",
+        "rc 503"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(503) — conformability error",
+      "syntax": "help r(503)   |   tap blue r(503); link in Results",
+      "menu": "Help > Command... (type r(503))",
+      "description": "Matrix dimensions do not match for the requested matrix operation.\n\nCommon messages in Bahirab Stats:\n  - conformability error",
+      "options": "How to fix:\nInspect matrix dimensions with 'matrix list' before multiplying, adding, or assigning.",
+      "examples": [],
+      "storedResults": "Return code _rc = 503",
+      "alsoSee": [
+        "contents",
+        "help"
+      ],
+      "source": "StataHelpDocsAuto.kt"
+    },
+    {
+      "topic": "r(505)",
+      "aliases": [
+        "r505",
+        "rc 505"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(505) — matrix not square",
+      "syntax": "help r(505)   |   tap blue r(505); link in Results",
+      "menu": "Help > Command... (type r(505))",
+      "description": "The requested matrix operation (e.g., inverse or determinant) requires a square matrix.\n\nCommon messages in Bahirab Stats:\n  - matrix not square",
+      "options": "How to fix:\nCheck rows and columns with 'matrix list'.",
+      "examples": [],
+      "storedResults": "Return code _rc = 505",
+      "alsoSee": [
+        "contents",
+        "help"
+      ],
+      "source": "StataHelpDocsAuto.kt"
+    },
+    {
+      "topic": "r(506)",
+      "aliases": [
+        "r506",
+        "rc 506"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(506) — matrix not positive definite / singular",
+      "syntax": "help r(506)   |   tap blue r(506); link in Results",
+      "menu": "Help > Command... (type r(506))",
+      "description": "A covariance matrix or V_b - V_B matrix is singular, contains missing values, or is not positive definite.\n\nCommon messages in Bahirab Stats:\n  - V_b - V_B is not positive definite\n  - matrix has missing values or is singular\n  - matrix not positive definite",
+      "options": "How to fix:\nCheck for perfect collinearity among regressors, zero-variance variables, or small-sample issues.",
+      "examples": [],
+      "storedResults": "Return code _rc = 506",
+      "alsoSee": [
+        "contents",
+        "help"
+      ],
+      "source": "StataHelpDocsAuto.kt"
+    },
+    {
+      "topic": "r(601)",
+      "aliases": [
+        "r601",
+        "rc 601"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(601) — file or working folder not found",
+      "syntax": "file __________ not found",
+      "menu": "File > Change Working Directory...",
+      "description": "The requested file or working folder could not be found.\n\nCommon messages in Bahirab Stats:\n  - application context unavailable\n  - file <arg> not found in working folder\n  - file <arg> not found in working folder or built-in samples\n  - no working folder selected (tap folder path on status bar first)",
+      "options": "Set your folder via File > Change Working Directory..., list files with 'dir', or view built-in datasets via 'sysuse dir'.",
+      "examples": [
+        "dir",
+        "sysuse dir"
+      ],
+      "storedResults": "r(601)",
+      "alsoSee": [
+        "use",
+        "sysuse",
+        "dir",
+        "cd",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(603)",
+      "aliases": [
+        "r603",
+        "rc 603"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(603) — file could not be opened or created",
+      "syntax": "help r(603)   |   tap blue r(603); link in Results",
+      "menu": "Help > Command... (type r(603))",
+      "description": "Saving or creating a file failed (permissions, invalid filename, or folder access error).\n\nCommon messages in Bahirab Stats:\n  - could not create <arg>\n  - could not create <arg> in folder\n  - export failed: <arg>\n  - save failed: <arg>",
+      "options": "How to fix:\nUse the Save As picker to choose a writable folder and valid filename, and verify storage space.",
+      "examples": [],
+      "storedResults": "Return code _rc = 603",
+      "alsoSee": [
+        "contents",
+        "help"
+      ],
+      "source": "StataHelpDocsAuto.kt"
+    },
+    {
+      "topic": "r(604)",
+      "aliases": [
+        "r604",
+        "rc 604"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(604) — log file already open",
+      "syntax": "help r(604)   |   tap blue r(604); link in Results",
+      "menu": "Help > Command... (type r(604))",
+      "description": "A log file is already active when 'log using' was called.\n\nCommon messages in Bahirab Stats:\n  - log file already open",
+      "options": "How to fix:\nClose the active log first with 'log close' (or 'capture log close'), then open a new log.",
+      "examples": [],
+      "storedResults": "Return code _rc = 604",
+      "alsoSee": [
+        "contents",
+        "help"
+      ],
+      "source": "StataHelpDocsAuto.kt"
+    },
+    {
+      "topic": "r(606)",
+      "aliases": [
+        "r606",
+        "rc 606"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(606) — no log file open",
+      "syntax": "help r(606)   |   tap blue r(606); link in Results",
+      "menu": "Help > Command... (type r(606))",
+      "description": "A 'log close' or 'log query' command was run with no open log file.\n\nCommon messages in Bahirab Stats:\n  - no log file open",
+      "options": "How to fix:\nStart a log with 'log using session.log' first, or guard closing with 'capture log close'.",
+      "examples": [],
+      "storedResults": "Return code _rc = 606",
+      "alsoSee": [
+        "contents",
+        "help"
+      ],
+      "source": "StataHelpDocsAuto.kt"
+    },
+    {
+      "topic": "r(610)",
+      "aliases": [
+        "r610",
+        "rc 610"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(610) — file not valid dataset format / read error",
+      "syntax": "help r(610)   |   tap blue r(610); link in Results",
+      "menu": "Help > Command... (type r(610))",
+      "description": "The file could not be read as a valid .dta, .xlsx, or .csv dataset.\n\nCommon messages in Bahirab Stats:\n  - error reading <arg>: <arg>\n  - unable to read <arg>",
+      "options": "How to fix:\nConfirm the file is not corrupted and matches its extension (.dta, .xlsx, or .csv).",
+      "examples": [],
+      "storedResults": "Return code _rc = 610",
+      "alsoSee": [
+        "contents",
+        "help"
+      ],
+      "source": "StataHelpDocsAuto.kt"
+    },
+    {
+      "topic": "r(612)",
+      "aliases": [
+        "r612",
+        "rc 612"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(612) — unexpected end of file (unclosed '{' block)",
+      "syntax": "help r(612)   |   tap blue r(612); link in Results",
+      "menu": "Help > Command... (type r(612))",
+      "description": "A '{' block (foreach, forvalues, while, if, capture, quietly) reached the end of the script without a matching '}'.\n\nCommon messages in Bahirab Stats:\n  - unexpected end of file (unclosed '{' block)",
+      "options": "How to fix:\nEnsure every opening '{' has a matching '}' on its own line.",
+      "examples": [],
+      "storedResults": "Return code _rc = 612",
+      "alsoSee": [
+        "contents",
+        "help"
+      ],
+      "source": "StataHelpDocsAuto.kt"
+    },
+    {
+      "topic": "r(622)",
+      "aliases": [
+        "r622",
+        "rc 622"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(622) — nothing to restore",
+      "syntax": "help r(622)   |   tap blue r(622); link in Results",
+      "menu": "Help > Command... (type r(622))",
+      "description": "'restore' was called without a preceding 'preserve'.\n\nCommon messages in Bahirab Stats:\n  - nothing to restore",
+      "options": "How to fix:\nRun 'preserve' before modifying/dropping data if you plan to roll back with 'restore'.",
+      "examples": [],
+      "storedResults": "Return code _rc = 622",
+      "alsoSee": [
+        "contents",
+        "help"
+      ],
+      "source": "StataHelpDocsAuto.kt"
+    },
+    {
+      "topic": "r(2000)",
+      "aliases": [
+        "r2000",
+        "rc 2000"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(2000) — no observations",
+      "syntax": "no observations",
+      "menu": "File > Open...",
+      "description": "Zero non-missing observations remain after applying missing-value checks and 'if'/'in' filters.\n\nCommon messages in Bahirab Stats:\n  - missing values found in breakvar <arg> within e(sample)\n  - no failures observed\n  - no non-missing values\n  - no observations",
+      "options": "How to fix:\nVerify your 'if' expression (e.g., date range yq(YYYY,Q) matches the data), check missing values with 'misstable summarize', and confirm data is loaded.",
+      "examples": [
+        "sysuse eth_wages, clear",
+        "count"
+      ],
+      "storedResults": "r(2000)",
+      "alsoSee": [
+        "use",
+        "sysuse",
+        "count",
+        "misstable",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(2001)",
+      "aliases": [
+        "r2001",
+        "rc 2001"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(2001) — insufficient observations",
+      "syntax": "insufficient observations",
+      "menu": "Statistics > Linear models and related > Linear regression",
+      "description": "Too few non-missing observations remain to fit the model or compute the test statistic (or perfect collinearity occurred).\n\nCommon messages in Bahirab Stats:\n  - estimation failed\n  - insufficient observations\n  - insufficient observations or perfect collinearity\n  - panel estimation failed",
+      "options": "Check sample size with count, inspect missing values with misstable summarize, or reduce the number of regressors.",
+      "examples": [
+        "count",
+        "misstable summarize"
+      ],
+      "storedResults": "r(2001)",
+      "alsoSee": [
+        "r(2000)",
+        "count",
+        "regress",
+        "contents",
+        "help"
       ],
       "source": "merged"
     },

@@ -4,7 +4,7 @@
 
 ## Verified Specs (v1.0.0)
 - **Package ID**: `com.bahirab.stats` | **Codebase**: 18 Kotlin source files (66,445 lines)
-- **Commands & Help**: 770 command, subcommand & alias tokens; 360 complete in-app help entries (syntax, menu paths, descriptions, options, return codes, examples, stored results, cross-references).
+- **Commands & Help**: 770 command, subcommand & alias tokens; 403 complete in-app help entries (syntax, menu paths, descriptions, options, return codes, examples, stored results, cross-references).
 - **Offline Multi-Format Engine**: Stata (`.dta`), Excel (`.xlsx`, `.xls`, `.xlsm`, `.xlsb`), OpenDocument (`.ods`), CSV/TSV/text (`.csv`, `.tsv`, `.txt`, `.dat`), SPSS (`.sav`, `.zsav`), SAS (`.sas7bdat`, `.xpt`), R (`.rds`, `.rdata`), JSON/NDJSON/XML, and compressed archives (`.zip`, `.rar`, `.7z`, `.tar`, `.gz`, `.bz2`, `.xz`) via Android "Open with".
 - **Graphs & Exports**: `scatter`, `line`, `connected`, `tsline`, `lfit`, `qfit`, `bar`, `box`, `hist`/`histogram`, `dot`, `area`, `spike`, `pie`, `twoway`, and publication tables (`eststo`, `esttab`, `outreg2`).
 
@@ -18,7 +18,7 @@
 
 ## Official Links
 - Website: https://bahirabstats.software/
-- Help & Command Reference (360 Topics): https://bahirabstats.software/commands.html
+- Help & Command Reference (403 Topics): https://bahirabstats.software/commands.html
 - Help JSON API: https://bahirabstats.software/help_docs.json
 - Command Audit JSON: https://bahirabstats.software/commands_audit.json
 - Pricing & Payment Guide: https://bahirabstats.software/#access
