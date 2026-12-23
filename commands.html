@@ -5296,4 +5296,27 @@ document.getElementById('btnExpand').addEventListener('click',function(){var o=0
 document.getElementById('btnCollapse').addEventListener('click',function(){document.querySelectorAll('.help-card').forEach(function(c){c.open=false;});});
 document.addEventListener('click',function(e){var b=e.target.closest('.copy-mini');if(b){var t=b.getAttribute('data-copy')||'';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){var p=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=p;},1200);}).catch(function(){});}return;}var l=e.target.closest('.see-link,.tok-linked');if(l){var h=l.getAttribute('href')||'';if(h.indexOf('#help-')===0)oh(h);}});
 function oh(h){if(!h||h.length<2)return;var id=h.slice(1),el=document.getElementById(id)||document.getElementById('help-'+id.toLowerCase());if(el&&el.tagName==='DETAILS'){ac='all';s.value='';cs.forEach(function(x){x.classList.toggle('active',x.getAttribute('data-cat')==='all');});flt();el.open=true;setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});},40);}}
-window.addEventListener('hashchange',function(){oh(location.hash);});if(location.hash)oh(location.hash);})();</script><script>/* BAHIRAB CMD DESKTOP VP */(function(){var m=document.getElementById("vpMeta"),b=document.getElementById("cmdViewToggle"),d="desktop";if(b&&m){b.addEventListener("click",function(){d=(d==="desktop")?"mobile":"desktop";m.setAttribute("content",d==="mobile"?"width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes":"width=1160, maximum-scale=5.0, user-scalable=yes");b.textContent=d==="mobile"?"Desktop View":"Mobile View";});}})();</script></body></html>
+window.addEventListener('hashchange',function(){oh(location.hash);});if(location.hash)oh(location.hash);})();</script><script>/* BAHIRAB CMD DESKTOP VP */(function(){var m=document.getElementById("vpMeta"),b=document.getElementById("cmdViewToggle"),d="desktop";if(b&&m){b.addEventListener("click",function(){d=(d==="desktop")?"mobile":"desktop";m.setAttribute("content",d==="mobile"?"width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes":"width=1160, maximum-scale=5.0, user-scalable=yes");b.textContent=d==="mobile"?"Desktop View":"Mobile View";});}})();</script><script>/* BAHIRAB_V7_WEB_VISIT */(function(){
+  try{
+    var u=new URLSearchParams(window.location.search),q=(u.get("uid")||"").trim(),k="bahirab_web_uid";
+    if(q){
+      try{localStorage.setItem(k,q.slice(0,80));}catch(e){}
+      u.delete("uid");
+      var qs=u.toString(),clean=window.location.pathname+(qs?"?"+qs:"")+window.location.hash;
+      try{window.history.replaceState(null,"",clean);}catch(e){}
+    }
+    var did=q;
+    if(!did){try{did=localStorage.getItem(k)||"";}catch(e){}}
+    var pg=window.location.pathname||"/",sk="bahirab_wv_"+pg;
+    var already=false;
+    try{already=sessionStorage.getItem(sk)==="1";}catch(e){}
+    if(!q&&already)return;
+    try{sessionStorage.setItem(sk,"1");}catch(e){}
+    fetch("https://bahirab-license-server.abrhamamsalu248.workers.dev/api/web/visit",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      keepalive:true,
+      body:JSON.stringify({device_id:did.slice(0,80),page:pg.slice(0,120),referrer:(document.referrer||"").slice(0,160)})
+    }).catch(function(){});
+  }catch(e){}
+})();</script></body></html>

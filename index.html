@@ -60,14 +60,14 @@
         "name": "Abraham Amsalu Goshu",
         "alternateName": "Bahirab"
       },
-      "description": "Independent, offline Stata-compatible statistical and econometric workstation for Android (18 Kotlin files, 66,445 lines, 6 dependencies, no ad/tracker SDKs). Recognizes 770 unique tokens (310 commands, 144 aliases, 128 functions, 64 graph styles, 119 options/subcommands, 5 sample datasets) and 403 built-in help entries (360 topic sheets + 43 return codes). Native import: .dta, .xlsx, .xls, .ods, .csv, .tsv, .txt, .sav/.zsav, .json/.jsonl/.ndjson, .xml, .do & archives (.zip, .rar, .7z, .tar, .gz, .bz2, .xz). Native save/export: .dta (118 & 114/saveold), .csv, .png, .pdf, .gph, esttab text tables, .log/.smcl & .do. Not affiliated with StataCorp LLC or any university.",
+      "description": "Independent, offline Stata-compatible statistical and econometric workstation for Android (18 Kotlin files, 66,883 lines, 6 dependencies, no ad/tracker SDKs). Recognizes 770 unique tokens (310 commands, 144 aliases, 128 functions, 64 graph styles, 119 options/subcommands, 5 sample datasets) and 403 built-in help entries (360 topic sheets + 43 return codes). Native import: .dta, .xlsx, .xls, .ods, .csv, .tsv, .txt, .sav/.zsav, .json/.jsonl/.ndjson, .xml, .do & archives (.zip, .rar, .7z, .tar, .gz, .bz2, .xz). Native save/export: .dta (118 & 114/saveold), .xlsx (export excel), .csv, .tsv, formatted esttab/outreg2 tables (.tex, .rtf/.doc, .html, .csv, .tsv, .txt), .png, vector .pdf, .gph, Results .txt, .log/.smcl & .do. Not affiliated with StataCorp LLC or any university.",
       "featureList": [
         "770 unique engine tokens (310 commands, 144 aliases, 128 functions, 64 graph styles, 119 options, 5 sample datasets)",
         "403 complete built-in help entries (360 topics + 43 return codes)",
-        "Native offline Kotlin engine (18 files, 66,445 lines, 6 Gradle dependencies, no ad/tracker SDKs)",
+        "Native offline Kotlin engine (18 files, 66,883 lines, 6 Gradle dependencies, no ad/tracker SDKs)",
         "Native import: .dta, .xlsx, .xls, .ods, .csv, .tsv, .txt, .sav/.zsav, .json/.jsonl/.ndjson, .xml, .do, .zip, .rar, .7z, .tar, .gz, .bz2, .xz",
-        "Native save/export: .dta (format 118 & 114/saveold), .csv, .png, .pdf, .gph, UTF-8 esttab tables, .log/.smcl & .do",
-        "No hard-coded small row cap (android:largeHeap=true + chunked/streaming readers; practical scale depends on device RAM, columns & command)",
+        "Native save/export: .dta (118 & 114/saveold), .xlsx (export excel), .csv, .tsv, formatted esttab/outreg2 (.tex, .rtf/.doc, .html, .csv, .tsv, .txt), .png, .pdf, .gph, Results .txt, .log/.smcl & .do",
+        "Canvas-rendered Data Editor (starts 1,000x50 in Edit mode, auto-expands +500 rows / +25 cols) with no hard-coded small row cap",
         "Built-in community estimators run without ssc install (reghdfe, ivreghdfe, xtabond2, csdid, rdrobust, synth, esttab, outreg2, coefplot)",
         "3-day free trial; Telebirr & CBE (optional FT auto-verify) in Ethiopia; geo-aware international options (TRC20/BEP20 server hooks; direct arrangement via @Bahirab19)"
       ],
@@ -140,7 +140,7 @@
           "name": "How many observations can Bahirab Stats load and which file formats can it open vs. export?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "There is no small hard-coded row cap in StataDataset.kt or StataFileIO.kt; the app enables android:largeHeap=true and uses chunked/streaming readers (including streaming SPSS .sav/.zsav input). Practical capacity depends on device RAM, variable count, string lengths, and estimator complexity (typically thousands to tens of thousands—and on higher-RAM devices, low hundreds of thousands—of rows comfortably). Native import covers .dta, .xlsx, .xls, .ods, .csv, .tsv, .txt, .sav/.zsav, .json/.jsonl/.ndjson, .xml, .do, and archives (.zip, .rar, .7z, .tar, .gz, .bz2, .xz). Native save/export covers .dta (format 118 and 114/saveold), .csv, .png, .pdf, .gph, UTF-8 esttab tables, .log/.smcl, and .do."
+            "text": "There is no small hard-coded row cap in StataDataset.kt or StataFileIO.kt; android:largeHeap=true is enabled, SPSS .sav/.zsav uses streaming reads, and the Canvas Data Editor starts at 1,000x50 in Edit mode and expands automatically (+500 rows / +25 cols beyond loaded data). Practical capacity depends on device RAM, column count, string lengths, and estimator complexity. Native import covers .dta, .xlsx, .xls, .ods, .csv, .tsv, .txt, .sav/.zsav, .json/.jsonl/.ndjson, .xml, .do, and archives (.zip, .rar, .7z, .tar, .gz, .bz2, .xz). Native save/export covers .dta (118 and 114/saveold), .xlsx (export excel), .csv, .tsv, formatted esttab/outreg2 regression tables (.tex, .rtf/.doc, .html, .csv, .tsv, .txt), graphs (.png, vector .pdf, .gph), Results .txt, .log/.smcl, and .do scripts."
           }
         }
       ]
@@ -730,7 +730,7 @@
     <div class="container">
       <div class="sec-head">
         <h2>Supported Files: What You Can Open vs. Save / Export</h2>
-        <p>Verified directly against <code>StataFileIO.kt</code>, <code>StataGraphView.kt</code>, <code>StataCommandProcessor.kt</code>, and <code>MainActivity.kt</code> — clear about what is native in v1.0.0 and what is planned next.</p>
+        <p>Verified directly against <code>StataFileIO.kt</code>, <code>StataGraphView.kt</code>, <code>StataCommandProcessor.kt</code>, and <code>MainActivity.kt</code> — transparent about every native format in the latest build and what is planned next.</p>
       </div>
 
       <div class="io-grid">
@@ -743,28 +743,27 @@
             <li><strong>Delimited Text &amp; Structured Data:</strong> <code>.csv</code>, <code>.tsv</code>, <code>.txt</code>, <code>.json</code>, <code>.jsonl</code>, <code>.ndjson</code>, and <code>.xml</code>.</li>
             <li><strong>SPSS Datasets:</strong> <code>.sav</code> and compressed <code>.zsav</code> (streaming reader designed for large files on disk).</li>
             <li><strong>Compressed Archives (nested up to 4 levels):</strong> <code>.zip</code>, <code>.rar</code> (RAR4 &amp; RAR5), <code>.7z</code>, <code>.tar</code>, <code>.gz</code> / <code>.gzip</code> / <code>.tgz</code>, <code>.bz2</code> / <code>.tbz2</code>, and <code>.xz</code> / <code>.txz</code>.</li>
-            <li><strong>Scripts &amp; Logs:</strong> <code>.do</code> script execution in the Do-file Editor.</li>
+            <li><strong>Scripts &amp; Logs:</strong> <code>.do</code> script execution in the Do-file Editor (with portrait &amp; landscape <code>&rarr; .do</code> History export).</li>
           </ul>
           <p class="io-note">
-            <strong>Transparency note on Android intent filters:</strong> <code>AndroidManifest.xml</code> registers 36 file extensions for Android "Open with" routing. Extensions such as <code>.sas7bdat</code>, <code>.xpt</code>, <code>.rds</code>, <code>.rdata</code>, <code>.por</code>, <code>.xlsm</code>, <code>.xlsb</code>, <code>.dat</code>, <code>.raw</code>, and <code>.ado</code> do <em>not</em> yet have dedicated binary parsers in v1.0.0 — convert SAS/R/macro-Excel files to <code>.dta</code>, <code>.csv</code>, or <code>.xlsx</code> before opening.
+            <strong>Transparency note on Android intent filters:</strong> <code>AndroidManifest.xml</code> registers 36 file extensions for Android "Open with" routing. Extensions such as <code>.sas7bdat</code>, <code>.xpt</code>, <code>.rds</code>, <code>.rdata</code>, <code>.por</code>, <code>.xlsm</code>, <code>.xlsb</code>, <code>.dat</code>, <code>.raw</code>, and <code>.ado</code> do <em>not</em> yet have dedicated binary parsers — convert SAS/R/macro-Excel files to <code>.dta</code>, <code>.csv</code>, or <code>.xlsx</code> before opening.
           </p>
         </div>
 
         <div class="io-card io-save">
           <div class="io-badge io-badge-save">NATIVE SAVE / EXPORT (VERIFIED IN CODE)</div>
-          <h3>What You Can Save &amp; Export Today (v1.0.0)</h3>
+          <h3>What You Can Save &amp; Export Natively (Latest Build)</h3>
           <ul class="io-list">
-            <li><strong>Stata 18 Dataset (<code>.dta</code> format 118):</strong> via <code>save</code> or <em>File → Save Dataset As</em>.</li>
-            <li><strong>Stata 11–13 Dataset (<code>.dta</code> format 114):</strong> via <code>saveold</code> or <em>Save Dataset As</em> for older Stata compatibility.</li>
-            <li><strong>CSV Spreadsheet (<code>.csv</code>):</strong> via <code>export delimited</code>, <code>outsheet</code>, or <em>Save Dataset As</em>.</li>
-            <li><strong>Graphs as PNG (<code>.png</code>):</strong> Save As separate file or Quick Save directly to your Gallery.</li>
-            <li><strong>Graphs as Vector PDF (<code>.pdf</code>):</strong> Save As separate document via the Graph viewer.</li>
-            <li><strong>Stata Graph Metadata (<code>.gph</code>):</strong> Save As graph metadata file.</li>
-            <li><strong>Regression Tables (UTF-8 text):</strong> <code>esttab ... using &lt;filename&gt;</code> writes the formatted table to your working folder (e.g., <code>.txt</code>, <code>.csv</code>, or <code>.tex</code> text).</li>
-            <li><strong>Session Logs &amp; Scripts:</strong> <code>log using session.log</code> (<code>.log</code> / <code>.smcl</code>) and <code>.do</code> script saving from the Do-file Editor.</li>
+            <li><strong>Stata 18 Dataset (<code>.dta</code> format 118):</strong> via <code>save</code> or <em>File &rarr; Save As...</em>.</li>
+            <li><strong>Stata 11&ndash;13 Dataset (<code>.dta</code> format 114):</strong> via <code>saveold</code> or <em>Save As...</em> for older Stata compatibility.</li>
+            <li><strong>Excel Workbook (<code>.xlsx</code>):</strong> native pure-Kotlin OOXML writer via <code>export excel using file.xlsx</code> or <em>File &rarr; Export &rarr; Excel workbook (.xlsx)</em>.</li>
+            <li><strong>CSV &amp; TSV Text (<code>.csv</code> / <code>.tsv</code>):</strong> via <code>export delimited</code> (<code>delimiter(tab)</code> for TSV), <code>outsheet</code>, or <em>File &rarr; Export</em>.</li>
+            <li><strong>Formatted Regression Tables (<code>esttab</code> / <code>outreg2</code>):</strong> auto-formatted by file extension to <strong>LaTeX (<code>.tex</code>)</strong>, <strong>Word RTF (<code>.rtf</code> / <code>.doc</code>)</strong>, <strong>HTML (<code>.html</code>)</strong>, <strong>CSV (<code>.csv</code>)</strong>, <strong>TSV (<code>.tsv</code>)</strong>, and plain text (<code>.txt</code>).</li>
+            <li><strong>Graphs:</strong> <code>.png</code> (Save As &amp; quick save to Gallery), vector <code>.pdf</code>, and Stata graph metadata (<code>.gph</code>).</li>
+            <li><strong>Results, Logs &amp; Scripts:</strong> full Results output (<code>.txt</code>), session logs (<code>.log</code> / <code>.smcl</code> via <code>log using</code>), and <code>.do</code> scripts from the Do-file Editor.</li>
           </ul>
           <p class="io-note io-road">
-            <strong>Planned Save/Export Additions (not yet native in v1.0.0):</strong> Direct Excel dataset export (<code>export excel</code> / <code>.xlsx</code>), tab-delimited (<code>.tsv</code>) picker option, native <code>.docx</code>/<code>.rtf</code>/<code>.pdf</code> table writers (<code>putexcel</code> / <code>putdocx</code> / <code>putpdf</code>), and SPSS <code>.sav</code> export. Until added, save to <code>.csv</code> or <code>.dta</code> (format 118/114) and open directly in Excel, Stata, R, or SPSS.
+            <strong>Built-in Guide &amp; Remaining Roadmap:</strong> Type <code>help save</code> or <code>help export</code> (or open <em>File &rarr; Export &rarr; Save &amp; Export Guide</em>) inside the app for copy-ready syntax examples. Not yet native: direct <code>.docx</code>/<code>putdocx</code>/<code>putpdf</code>/<code>putexcel</code> commands and SPSS <code>.sav</code> export &mdash; use <code>.rtf</code> (opens directly in Word) for regression tables and <code>.xlsx</code>/<code>.csv</code>/<code>.dta</code> for datasets.
           </p>
         </div>
       </div>
@@ -1111,39 +1110,39 @@
     <div class="container">
       <div class="sec-head">
         <h2>Dataset Capacity, Technical Scope &amp; Changelog</h2>
-        <p>Verified against the actual v1.0.0 Kotlin codebase (<code>com.bahirab.stats</code>) — clear, realistic specs with no guesswork.</p>
+        <p>Verified against the Kotlin codebase (<code>com.bahirab.stats</code>, v1.0.0 latest release build) — clear, realistic specs with no guesswork.</p>
       </div>
       <div class="grid-3">
         <div class="spec-card">
           <h3>How Many Observations Can It Load?</h3>
           <ul>
             <li><strong>No Hard-Coded Row Cap:</strong> No small fixed row/variable ceiling is hard-coded in <code>StataDataset.kt</code>, <code>StataFileIO.kt</code>, or <code>StataCommandProcessor.kt</code>. The app enables <code>android:largeHeap="true"</code> and uses chunked/streaming reads (e.g., 256 KB tag scans; streaming <code>DataInputStream</code> for SPSS <code>.sav</code>/<code>.zsav</code>).</li>
-            <li><strong>Practical Mobile Range:</strong> Typical coursework, thesis, and survey files (hundreds up to tens of thousands—and on higher-RAM phones/tablets, often low hundreds of thousands—of rows) generally run comfortably depending on model complexity.</li>
-            <li><strong>What Determines the Limit:</strong> (1) Available device RAM (Android heap ceilings vary by OEM &amp; OS), (2) number of variables/columns, (3) numeric vs. long string columns, (4) command memory/CPU (OLS/summary vs. dense GMM/bootstrap/Monte Carlo loops), and (5) import format.</li>
+            <li><strong>Data Editor (Edit &amp; Browse):</strong> Canvas-rendered grid (<code>StataDataGridView</code>) with viewport culling; blank Edit mode starts at <strong>1,000 rows &times; 50 columns</strong> and automatically expands (<code>+500</code> rows / <code>+25</code> columns beyond loaded data).</li>
+            <li><strong>Practical Mobile Range &amp; Limits:</strong> Typical coursework, thesis, and survey files (hundreds up to tens of thousands&mdash;and on higher-RAM phones/tablets, often low hundreds of thousands&mdash;of rows) generally run comfortably. Capacity depends on device RAM, column count, string lengths, estimator complexity, and file format.</li>
           </ul>
         </div>
         <div class="spec-card">
           <h3>External Packages (<code>ssc</code> / <code>.ado</code> / Mata)</h3>
           <ul>
-            <li><strong>Already Built In — No Download Needed:</strong> When you type <code>ssc install &lt;pkg&gt;</code> for any supported topic/alias (or <code>jb</code>), Bahirab Stats informs you it is already built in and ready to run offline right away. Flagship estimators include <code>reghdfe</code>, <code>ivreghdfe</code>, <code>xtabond2</code>, <code>csdid</code>, <code>did_imputation</code>, <code>eventdd</code>, <code>rdrobust</code>, <code>rdbwselect</code>, <code>synth</code>, <code>psmatch2</code>, <code>boottest</code>, <code>esttab</code>, <code>outreg2</code>, and <code>coefplot</code>.</li>
+            <li><strong>Already Built In &mdash; No Download Needed:</strong> When you type <code>ssc install &lt;pkg&gt;</code> for any supported topic/alias (or <code>jb</code>), Bahirab Stats informs you it is already built in and ready to run offline right away (including <code>reghdfe</code>, <code>ivreghdfe</code>, <code>xtabond2</code>, <code>csdid</code>, <code>did_imputation</code>, <code>eventdd</code>, <code>rdrobust</code>, <code>rdbwselect</code>, <code>synth</code>, <code>psmatch2</code>, <code>boottest</code>, <code>esttab</code>, <code>outreg2</code>, and <code>coefplot</code>).</li>
             <li><strong>Offline Security &amp; External Code:</strong> To stay self-contained and offline, the app does not download arbitrary third-party packages from SSC or execute compiled external Mata binaries.</li>
-            <li><strong>Verified Clean Build:</strong> <code>app/build.gradle.kts</code> contains just <strong>6 dependencies</strong> (AndroidX/Material + archive libraries <code>junrar</code>, <code>xz</code>, <code>commons-compress</code>) — <strong>no ad SDKs and no analytics/tracker SDKs</strong>.</li>
+            <li><strong>Verified Clean Build:</strong> <code>app/build.gradle.kts</code> contains just <strong>6 dependencies</strong> (AndroidX/Material + archive libraries <code>junrar</code>, <code>xz</code>, <code>commons-compress</code>) &mdash; <strong>no ad SDKs and no third-party analytics/tracker SDKs</strong>.</li>
           </ul>
         </div>
         <div class="spec-card">
-          <h3>Requirements, Status &amp; Roadmap</h3>
+          <h3>Requirements, Status &amp; Latest Updates</h3>
           <ul>
-            <li><strong>Engine &amp; OS:</strong> 18 Kotlin source files (66,445 lines); Android 5.0+ (<code>minSdk 21</code>, <code>targetSdk 34</code>). No Python, R, or Termux setup required.</li>
-            <li><strong>Offline vs. Online:</strong> All statistical analysis, graphing, data editing, and <code>.do</code> scripts run locally. Internet is used for license checks, live pricing sync, optional CBE FT/receipt submission, and support messages.</li>
+            <li><strong>Engine &amp; OS:</strong> 18 Kotlin source files (66,883 lines); <code>minSdk 21</code>, <code>targetSdk 34</code>. No Python, R, or Termux setup required.</li>
+            <li><strong>Latest Release Highlights (2026-12-23):</strong> Native <code>.xlsx</code> (<code>export excel</code>) &amp; <code>.tsv</code> exports; formatted <code>esttab</code>/<code>outreg2</code> (<code>.tex</code>, <code>.rtf</code>, <code>.html</code>, <code>.csv</code>, <code>.tsv</code>); Results <code>.txt</code> export; expanded <code>1,000&times;50</code> auto-growing Edit grid; landscape <code>&rarr; .do</code> History button; updated <code>help save</code>/<code>export</code>/<code>open</code>/<code>abraham</code> guides.</li>
             <li><strong>Bundled Data &amp; Benchmark:</strong> 7-significant-digit NIST Longley (1967) verification plus 5 offline sample datasets (<code>addis_retail</code>, <code>credit_default</code>, <code>eth_macro</code>, <code>eth_wages</code>, <code>firm_panel</code>).</li>
-            <li><strong>Upcoming Roadmap:</strong> Direct <code>.xlsx</code> (<code>export excel</code>) &amp; <code>.tsv</code> exports, native <code>.docx</code>/<code>.rtf</code> table writers, <code>.sav</code> export, expanded binary parsers for SAS/R files, and Google Play release.</li>
+            <li><strong>Next on Roadmap:</strong> Direct <code>.docx</code>/<code>putdocx</code>/<code>putpdf</code>/<code>putexcel</code>, SPSS <code>.sav</code> export, expanded binary parsers for SAS/R files, and Google Play release.</li>
           </ul>
         </div>
       </div>
       <div style="margin-top:20px;text-align:center;">
-        <a href="#formats" class="btn-ghost">Open vs. Save Matrix ↑</a>
-        <a href="#token-breakdown" class="btn-ghost" style="margin-left:8px;">770-Token Breakdown ↑</a>
-        <a href="commands.html" class="btn-ghost" style="margin-left:8px;">Search 403 Help Sheets →</a>
+        <a href="#formats" class="btn-ghost">Open vs. Save Matrix &uarr;</a>
+        <a href="#token-breakdown" class="btn-ghost" style="margin-left:8px;">770-Token Breakdown &uarr;</a>
+        <a href="commands.html" class="btn-ghost" style="margin-left:8px;">Search 403 Help Sheets &rarr;</a>
       </div>
     </div>
   </section>
@@ -1309,7 +1308,23 @@
   </section>
 </main>
 
-<footer>
+<!-- BAHIRAB V7 PRIVACY START --><section id="privacy" style="background:#F8FAFC; border-top:1px solid var(--border); padding:34px 0;">
+    <div class="container">
+      <div style="max-width:960px; margin:0 auto; background:#fff; border:1px solid var(--border); border-left:4px solid #0D9488; border-radius:12px; padding:18px 20px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <strong style="color:#0F294A; font-size:1rem;">Privacy, Local Computation &amp; Website Visit Transparency</strong>
+          <span style="font-size:0.72rem; font-weight:800; padding:3px 9px; border-radius:999px; background:#CCFBF1; color:#115E59;">No Ads &bull; No Third-Party Trackers</span>
+        </div>
+        <ul style="margin:0; padding-left:18px; color:#334155; font-size:0.87rem; line-height:1.62; display:flex; flex-direction:column; gap:5px;">
+          <li><strong>Your Datasets Stay on Your Device:</strong> All statistical analysis, graphing, data editing, <code>.do</code> scripts, and file exports run locally inside the Android app. No third-party ad networks or analytics SDKs are bundled (6 core Gradle dependencies).</li>
+          <li><strong>First-Party Website Visit Counts:</strong> This site records minimal first-party visit metrics (page path, approximate country from Cloudflare, device type, and referrer) to understand documentation usage. Automated search/AI crawlers are excluded.</li>
+          <li><strong>In-App Help Links (<code>?uid=</code>):</strong> When you tap <em>Online Help &amp; Docs</em> or <em>Official Website</em> from inside Bahirab Stats, the link includes your app device ID (<code>?uid=</code>) so aggregate app-to-web visits appear in the developer&rsquo;s admin panel. The parameter is immediately stripped from the address bar via <code>history.replaceState</code> so copying or sharing the clean URL does not include that ID.</li>
+          <li><strong>Network-Dependent Features Only:</strong> Internet access is used strictly for license checks, live pricing sync, optional CBE FT / receipt verification, in-app support messages, and feedback submitted via the contact form.</li>
+        </ul>
+      </div>
+    </div>
+  </section><!-- BAHIRAB V7 PRIVACY END -->
+  <footer>
   <div class="container footer-flex">
     <div class="footer-brand">
       <img src="logo.svg" alt="Bahirab Stats Logo" />
@@ -1586,5 +1601,29 @@ document.querySelectorAll('#comparison img').forEach(function(im) {
   })();
   </script>
 
+<script>/* BAHIRAB_V7_WEB_VISIT */(function(){
+  try{
+    var u=new URLSearchParams(window.location.search),q=(u.get("uid")||"").trim(),k="bahirab_web_uid";
+    if(q){
+      try{localStorage.setItem(k,q.slice(0,80));}catch(e){}
+      u.delete("uid");
+      var qs=u.toString(),clean=window.location.pathname+(qs?"?"+qs:"")+window.location.hash;
+      try{window.history.replaceState(null,"",clean);}catch(e){}
+    }
+    var did=q;
+    if(!did){try{did=localStorage.getItem(k)||"";}catch(e){}}
+    var pg=window.location.pathname||"/",sk="bahirab_wv_"+pg;
+    var already=false;
+    try{already=sessionStorage.getItem(sk)==="1";}catch(e){}
+    if(!q&&already)return;
+    try{sessionStorage.setItem(sk,"1");}catch(e){}
+    fetch("https://bahirab-license-server.abrhamamsalu248.workers.dev/api/web/visit",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      keepalive:true,
+      body:JSON.stringify({device_id:did.slice(0,80),page:pg.slice(0,120),referrer:(document.referrer||"").slice(0,160)})
+    }).catch(function(){});
+  }catch(e){}
+})();</script>
 </body>
 </html>

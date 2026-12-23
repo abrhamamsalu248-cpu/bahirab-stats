@@ -1,26 +1,32 @@
 # Bahirab Stats
 
-> Bahirab Stats is an independent, offline Stata-compatible statistical and econometric workstation for Android (minSdk 21 / Android 5.0+, targetSdk 34 / Android 14), developed by Abraham Amsalu Goshu (Bahirab).
+> Bahirab Stats is an independent, offline Stata-compatible statistical and econometric workstation for Android (minSdk 21, targetSdk 34), developed by Abraham Amsalu Goshu (Bahirab).
 
-## Verified Architecture & Privacy (v1.0.0)
-- **Package ID**: `com.bahirab.stats` | **Codebase**: 18 Kotlin source files (66,445 lines)
-- **Clean Dependencies**: Only 6 Gradle dependencies (AndroidX Core/AppCompat, Material, `junrar`, `xz`, `commons-compress`). No ad SDKs and no analytics/tracker SDKs.
+## Verified Architecture & Privacy (v1.0.0, updated 2026-12-23)
+- **Package ID**: `com.bahirab.stats` | **Codebase**: 18 Kotlin source files (66,883 lines)
+- **Clean Dependencies**: Only 6 Gradle dependencies (AndroidX Core/AppCompat, Material, `junrar`, `xz`, `commons-compress`). No ad SDKs and no third-party analytics/tracker SDKs.
 - **Offline Execution**: Statistical computation, graphing, data editing, and `.do` scripts run locally on-device with no Python, R, or Termux required. Internet is used for license checks, live pricing sync, optional CBE FT / receipt verification, and support messages.
+- **First-Party Web Analytics Transparency**: The website logs minimal first-party visit metrics (`POST https://bahirab-license-server.abrhamamsalu248.workers.dev/api/web/visit`, crawlers excluded). Links opened from inside the app pass `?uid=` for aggregate app-to-web visit counts; the website stores it locally and immediately strips `?uid=` from the address bar via `history.replaceState`.
 - **Benchmark**: Verified to 7 significant digits on NIST Longley (1967) (`regress`, `estat vif`, `estat dwatson`, `estat bgodfrey, lags(1/2)`).
 
 ## Verified Import vs. Save / Export Formats
-- **Native Import / Open**: Stata `.dta` (classic & modern), Excel `.xlsx` & `.xls` (BIFF8, SpreadsheetML XML, HTML-table XLS), OpenDocument `.ods`, delimited text `.csv`/`.tsv`/`.txt`, SPSS `.sav`/`.zsav` (streaming reader), `.json`/`.jsonl`/`.ndjson`, `.xml`, `.do` scripts, and archives `.zip`, `.rar` (RAR4/RAR5), `.7z`, `.tar`, `.gz`/`.gzip`/`.tgz`, `.bz2`/`.tbz2`, `.xz`/`.txz` (nested up to depth 4).
-- **Intent-Filter Transparency**: 36 extensions are registered in `AndroidManifest.xml` for Android "Open with" routing. Extensions `.sas7bdat`, `.xpt`, `.rds`, `.rdata`, `.por`, `.xlsm`, `.xlsb`, `.dat`, `.raw`, and `.ado` do NOT yet have dedicated binary parsers in v1.0.0; convert those files to `.dta`, `.csv`, or `.xlsx` before opening.
-- **Native Save / Export (v1.0.0)**: Stata 18 `.dta` (format 118, `save`), Stata 11–13 `.dta` (format 114, `saveold`), `.csv` (`export delimited` / `outsheet`), graphs as `.png` (Save As & Gallery), vector `.pdf`, and `.gph` metadata, UTF-8 text regression tables (`esttab ... using <filename>`), session logs (`log using`, `.log`/`.smcl`), and `.do` scripts.
-- **Planned / Not Yet Native**: Direct `export excel` (`.xlsx`), `.tsv` export picker, native `.docx`/`.rtf`/`.pdf` table writers (`putexcel`/`putdocx`/`putpdf`), and SPSS `.sav` export.
+- **Native Import / Open**: Stata `.dta` (classic & modern), Excel `.xlsx` & `.xls` (BIFF8, SpreadsheetML XML, HTML-table XLS), OpenDocument `.ods`, delimited text `.csv`/`.tsv`/`.txt`, SPSS `.sav`/`.zsav` (streaming reader), `.json`/`.jsonl`/`.ndjson`, `.xml`, `.do` scripts (portrait & landscape `-> .do` History export), and archives `.zip`, `.rar` (RAR4/RAR5), `.7z`, `.tar`, `.gz`/`.gzip`/`.tgz`, `.bz2`/`.tbz2`, `.xz`/`.txz` (nested up to depth 4).
+- **Intent-Filter Transparency**: 36 extensions are registered in `AndroidManifest.xml` for Android "Open with" routing. Extensions `.sas7bdat`, `.xpt`, `.rds`, `.rdata`, `.por`, `.xlsm`, `.xlsb`, `.dat`, `.raw`, and `.ado` do NOT yet have dedicated binary parsers; convert those files to `.dta`, `.csv`, or `.xlsx` before opening.
+- **Native Save / Export (Latest Build)**:
+  - Datasets: Stata 18 `.dta` (format 118, `save`), Stata 11-13 `.dta` (format 114, `saveold`), native Excel `.xlsx` (`export excel`, pure-Kotlin OOXML writer), `.csv` (`export delimited` / `outsheet`), and `.tsv` (`export delimited, delimiter(tab)`).
+  - Regression Tables (`esttab` / `outreg2`): auto-formatted by filename extension to LaTeX (`.tex`), Word RTF (`.rtf`/`.doc`), HTML (`.html`), CSV (`.csv`), TSV (`.tsv`), and plain text (`.txt`).
+  - Graphs, Results, Logs & Scripts: `.png` (Save As & Gallery), vector `.pdf`, `.gph` metadata, full Results `.txt` export, session logs (`log using`, `.log`/`.smcl`), and `.do` scripts.
+  - In-App Guides: `help save`, `help export`, `help open`, `help abraham` (`bahirab`).
+- **Planned / Not Yet Native**: Direct `.docx` / `putdocx` / `putpdf` / `putexcel` commands and SPSS `.sav` export (use `.rtf` for Word tables and `.xlsx`/`.csv`/`.dta` for datasets).
 
 ## Dataset Capacity (Observations & RAM)
 - No small hard-coded row/variable cap exists in `StataDataset.kt`, `StataFileIO.kt`, or `StataCommandProcessor.kt`. `android:largeHeap="true"` is enabled and file I/O uses chunked/streaming reads (256 KB tag scans; streaming `DataInputStream` for `.sav`/`.zsav`).
-- Practical capacity depends on: (1) device available RAM & Android heap ceiling, (2) variable/column count, (3) numeric vs. long string columns, (4) command complexity (OLS/summary vs. dense GMM/bootstrap/Monte Carlo loops), and (5) file format. Typical coursework, thesis, and survey datasets (hundreds to tens of thousands—and on higher-RAM phones/tablets, often low hundreds of thousands—of rows) generally run comfortably.
+- The Canvas-rendered Data Editor (`StataDataGridView`) uses viewport culling; Edit mode starts at `1,000` rows x `50` columns and auto-expands (`+500` rows / `+25` columns beyond loaded data).
+- Practical capacity depends on: (1) device available RAM & Android heap ceiling, (2) variable/column count, (3) numeric vs. long string columns, (4) command complexity, and (5) file format. Typical coursework, thesis, and survey datasets (hundreds to tens of thousands—and on higher-RAM phones/tablets, often low hundreds of thousands—of rows) generally run comfortably.
 
 ## Built-In Packages (`ssc install` Behavior)
 - Bahirab Stats does not download external third-party `.ado` packages or execute compiled external Mata binaries (offline, self-contained model).
-- However, `handleSsc` detects built-in topics/aliases (plus `jb`) and tells users they are already included and ready to use without `ssc install` — including `reghdfe`, `ivreghdfe`, `xtabond2`, `csdid`, `did_imputation`, `eventdd`, `rdrobust`, `rdbwselect`, `synth`, `psmatch2`, `boottest`, `wildbootstrap`, `xtpedroni`, `xtwest`, `xtscc`, `eststo`, `esttab`, `outreg2`, and `coefplot`.
+- `handleSsc` detects built-in topics/aliases (plus `jb`) and tells users they are already included and ready to use without `ssc install` — including `reghdfe`, `ivreghdfe`, `xtabond2`, `csdid`, `did_imputation`, `eventdd`, `rdrobust`, `rdbwselect`, `synth`, `psmatch2`, `boottest`, `wildbootstrap`, `xtpedroni`, `xtwest`, `xtscc`, `eststo`, `esttab`, `outreg2`, and `coefplot`.
 
 ## Exact 770-Token Breakdown (Audit Verified)
 - **Core Commands & Routines**: 310
@@ -47,6 +53,7 @@
 - Token Audit JSON: https://bahirabstats.software/commands_audit.json
 - Open vs. Save Matrix: https://bahirabstats.software/#formats
 - Capacity & Scope: https://bahirabstats.software/#specs
+- Privacy & Telemetry Transparency: https://bahirabstats.software/#privacy
 - Pricing & International Payments: https://bahirabstats.software/#access
 - Contact / Feedback Form: https://bahirabstats.software/#contact (uses `/api/messages/send`)
 - Official Telegram Channel: https://t.me/BahirabStats
