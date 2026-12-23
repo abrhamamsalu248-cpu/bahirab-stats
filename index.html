@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta id="vpMeta" name="viewport" content="width=1160, maximum-scale=5.0, user-scalable=yes" />
   <title>Bahirab Stats — Statistical & Econometric Workstation for Android</title>
   <meta name="description" content="Bahirab Stats is an independent, offline Stata-compatible statistical and econometric workstation for Android developed by Abraham Amsalu Goshu (Bahirab)." />
   <meta name="keywords" content="Bahirab Stats, Stata for Android, Econometrics Android App, Offline Statistics App, Abraham Amsalu Goshu, Bahirab, Regression on Phone, Panel Data Android" />
@@ -17,7 +17,11 @@
       "@type": "WebSite",
       "name": "Bahirab Stats",
       "url": "https://bahirabstats.software/",
-      "description": "Official documentation, live pricing, command help (403 topics), and APK checksum portal for Bahirab Stats."
+      "description": "Official documentation, live pricing, command help (403 topics), and APK checksum portal for Bahirab Stats.",
+      "sameAs": [
+        "https://t.me/BahirabStats",
+        "https://t.me/Bahirab19"
+      ]
     },
     {
       "@type": "Person",
@@ -30,7 +34,8 @@
       "url": "https://bahirabstats.software/#about",
       "sameAs": [
         "https://t.me/Bahirab19",
-        "https://github.com/abrhamamsalu248-cpu/bahirab-stats"
+        "https://github.com/abrhamamsalu248-cpu/bahirab-stats",
+        "https://t.me/BahirabStats"
       ]
     },
     {
@@ -55,14 +60,15 @@
         "name": "Abraham Amsalu Goshu",
         "alternateName": "Bahirab"
       },
-      "description": "Independent, offline Stata-compatible statistical and econometric workstation for Android (18 Kotlin files, 66,445 lines). Supports 770 tokens, 403 full help docs, multi-format import, tables, and plots. Not affiliated with StataCorp LLC or any university.",
+      "description": "Independent, offline Stata-compatible statistical and econometric workstation for Android (18 Kotlin files, 66,445 lines). Recognizes 770 unique tokens (310 commands, 144 abbreviations/aliases, 128 math/date/string/stat functions, 64 graph colors/styles/sizes, 119 subcommands/options/keywords, 5 built-in datasets) with 403 complete built-in help entries (360 topic sheets + 43 return codes). Not affiliated with StataCorp LLC or any university.",
       "featureList": [
-        "770 Stata-compatible command, subcommand, and alias tokens",
-        "403 complete in-app help topics (syntax, menu paths, return codes, examples, stored results)",
-        "Native offline Kotlin engine (no Python, R, or Termux required)",
-        "Imports .dta, .xlsx, .xls, .csv, .tsv, .sav, .sas7bdat, .rds, .json, and archives",
-        "OLS, IV/2SLS/GMM, panel (xtreg, reghdfe, xtabond2, xtscc), DiD/RDD/Synth, time series (ARDL, VAR, VECM, ARIMA, GARCH), SEM, survival, survey",
-        "3-day free trial; Telebirr & CBE payments with optional FT auto-unlock"
+        "770 unique tokens: 310 commands, 144 aliases, 128 functions, 64 graph styles, 119 options/subcommands & 5 sample datasets",
+        "403 complete built-in help entries (360 topics + 43 return codes)",
+        "Native offline Kotlin engine (18 files, 66,445 lines; no Python, R, or Termux required)",
+        "Direct import of .dta, .xlsx, .xls, .csv, .tsv, .sav, .sas7bdat, .rds, .json, and compressed archives",
+        "Verified to 7 significant digits on NIST Longley (1967) OLS, VIF, Durbin-Watson & Breusch-Godfrey",
+        "Export to .dta, .pdf, .xlsx, .tex, and .png plus publication tables (eststo, esttab, outreg2)",
+        "3-day free trial; Telebirr & CBE payments with optional FT auto-unlock and direct @Bahirab19 / @BahirabStats support"
       ],
       "offers": {
         "@type": "AggregateOffer",
@@ -72,7 +78,10 @@
         "offerCount": 8,
         "availability": "https://schema.org/InStock",
         "url": "https://bahirabstats.software/#access"
-      }
+      },
+      "sameAs": [
+        "https://t.me/BahirabStats"
+      ]
     },
     {
       "@type": "FAQPage",
@@ -395,6 +404,54 @@
     .btn-ghost{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:8px;border:1px solid var(--teal);color:var(--teal-dark);font-weight:700;font-size:.88rem;text-decoration:none}
     .btn-ghost:hover{background:#F0FDFA}
 
+  
+    /* === BAHIRAB V4 FIX & UPGRADE CSS === */
+    .hero-grid { grid-template-columns: minmax(0, 1.0fr) minmax(0, 1.0fr) !important; gap: 24px !important; }
+    .hero-grid > *, .terminal { min-width: 0 !important; max-width: 100% !important; }
+    .term-body { overflow-x: auto !important; font-size: 0.71rem !important; line-height: 1.46 !important; white-space: pre !important; padding: 14px 14px !important; }
+    #features .about-card { display: grid !important; grid-template-columns: 78px minmax(0, 1fr) !important; gap: 18px !important; align-items: center !important; padding: 20px 24px !important; }
+    #features .about-card img { width: 68px !important; height: 68px !important; border-radius: 14px; }
+    .spec-card { background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .spec-card h3 { margin: 0 0 10px; font-size: 1.02rem; color: #0F294A; }
+    .spec-card ul { padding-left: 18px; margin: 0; font-size: 0.89rem; color: #334155; line-height: 1.58; display: flex; flex-direction: column; gap: 7px; }
+    .vp-toggle { background: rgba(255,255,255,0.14); color: #F8FAFC; border: 1px solid rgba(255,255,255,0.3); border-radius: 7px; padding: 5px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .vp-toggle:hover { background: rgba(255,255,255,0.24); }
+    .tb-wrap { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(15,41,74,.05); }
+    .tb-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 18px; background: #0F294A; color: #fff; font-size: 0.94rem; }
+    .tb-head span { color: #99F6E4; font-size: 0.86rem; font-weight: 600; }
+    .tb-intro { margin: 0; padding: 13px 18px; font-size: 0.9rem; color: #334155; background: #F8FAFC; border-bottom: 1px solid var(--border); line-height: 1.55; }
+    .tb-scroll { overflow-x: auto; }
+    .tb-table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 0.89rem; }
+    .tb-table th, .tb-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .tb-table th { background: #EFF6FF; color: #0F294A; font-weight: 800; font-size: 0.82rem; }
+    .tb-table td.tb-num { font-weight: 800; color: #0F766E; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+    .tb-table td.tb-ex code { font-size: 0.79rem; color: #0F294A; background: #F1F5F9; padding: 2px 6px; border-radius: 5px; display: inline-block; }
+    .tb-table tr.tb-total td { background: #F0FDFA; color: #0F294A; border-bottom: none; font-weight: 700; }
+    .contact-fast-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; background: #EFF6FF; border: 1px solid #93C5FD; border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; font-size: 0.92rem; color: #1E3A8A; }
+    .cfb-btns { display: flex; gap: 9px; flex-wrap: wrap; }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr); gap: 20px; align-items: start; }
+    .contact-form { position: relative; background: #F8FAFC; border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .contact-form label { display: flex; flex-direction: column; gap: 5px; font-size: 0.86rem; font-weight: 700; color: #0F294A; }
+    .contact-form input, .contact-form select, .contact-form textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #CBD5E1; border-radius: 9px; font: inherit; font-weight: 400; font-size: 0.92rem; background: #fff; color: #0F172A; }
+    .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,148,136,0.14); }
+    .cf-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .cf-count { font-size: 0.8rem; color: #64748B; font-variant-numeric: tabular-nums; }
+    .cf-actions { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+    .cf-status { font-size: 0.88rem; font-weight: 600; min-height: 1.2em; }
+    .cf-status.ok { color: #0F5132; background: #ECFDF5; border: 1px solid #6EE7B7; padding: 9px 12px; border-radius: 8px; }
+    .cf-status.err { color: #991B1B; background: #FEF2F2; border: 1px solid #FCA5A5; padding: 9px 12px; border-radius: 8px; }
+    .cf-note { margin: 0; font-size: 0.8rem; color: #64748B; line-height: 1.45; }
+    .contact-side { display: flex; flex-direction: column; gap: 14px; }
+    .cs-card { background: #F8FAFC; border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .cs-card h3 { margin: 0 0 10px; font-size: 1rem; color: #0F294A; }
+    .cs-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.89rem; color: #334155; }
+    .cs-list a { color: #0F766E; font-weight: 700; text-decoration: none; }
+    .cs-list a:hover { text-decoration: underline; }
+    @media (max-width: 760px) {
+      .contact-grid, .cf-row { grid-template-columns: 1fr; }
+    }
+
   </style>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Bahirab Stats">
@@ -419,11 +476,13 @@
       <span>Bahirab Stats</span>
     </a>
     <nav class="nav-links">
-      <a href="#comparison" class="hide-sm">Stata Comparison</a>
+      <a href="#comparison" class="hide-sm">Verification</a>
       <a href="commands.html" class="hide-sm">Help &amp; Commands (403)</a>
-      <a href="#specs" class="hide-sm">Specs &amp; Limits</a>
+      <a href="#specs" class="hide-sm">Specs &amp; Scope</a>
       <a href="#access" class="hide-sm">Access Plans</a>
-      <a href="#legal">Terms &amp; Privacy</a>
+      <a href="#contact">Contact</a>
+      <a href="#legal" class="hide-sm">Terms</a>
+      <button type="button" id="viewToggleBtn" class="vp-toggle" title="Switch between Desktop View and Mobile Reading View">Mobile View</button>
       <a href="https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases/latest/download/Bahirab.Stats.apk" target="_blank" class="nav-cta">Download APK</a>
     </nav>
   </div>
@@ -440,7 +499,7 @@
         <h1>Run Full Econometric & Statistical Analysis on Your Android Phone.</h1>
         <p class="hero-tagline">Your Research. Your Data. Your Econometrics Lab — Anywhere on Android.</p>
         <p>
-          Developed by Abraham Amsalu Goshu (Bahirab). Open .dta, Excel, CSV, SPSS, JSON, and compressed archives (.zip, .rar, .7z) directly from Telegram or File Manager, run 700+ Stata-compatible commands, abbreviations, subcommands & math functions offline, generate publication tables, and export .dta, .pdf, .xlsx, .tex & .png files.
+          Developed by Abraham Amsalu Goshu (Bahirab). Open .dta, Excel, CSV, SPSS, JSON, and compressed archives (.zip, .rar, .7z) directly from Telegram or File Manager, run 770 Stata-compatible command, alias, function, option &amp; graph-style tokens offline (403 full help docs), generate publication tables, and export .dta, .pdf, .xlsx, .tex & .png files.
         </p>
         <div class="cta-row">
           <a href="https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases/latest/download/Bahirab.Stats.apk" target="_blank" class="btn btn-primary">Download Android APK</a>
@@ -474,7 +533,7 @@
           }
         </script>
         <div class="ref-link-row">
-          <a href="commands.html">Browse Online Command Reference (700+ Tokens) &rarr;</a> &nbsp;&middot;&nbsp; <a href="#specs">Specs &amp; Limitations</a>
+          <a href="commands.html">Help, 770 Token Breakdown &amp; 403 Docs &rarr;</a> &nbsp;&middot;&nbsp; <a href="#specs">Specs &amp; Scope</a> &nbsp;&middot;&nbsp; <a href="#contact" style="color:inherit;text-decoration:underline;">Send Message / Feedback</a> &nbsp;&middot;&nbsp; <a href="https://t.me/BahirabStats" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Channel (@BahirabStats)</a>
         </div>
         <div class="disclaimer-mini">
           Independent academic & research software; not affiliated with or endorsed by StataCorp LLC.
@@ -485,7 +544,7 @@
     <span class="badge-playstore">Google Play Store Release Coming Soon</span>
   </div>
   <div class="apk-meta-line">
-    <strong>Security &amp; Privacy Guarantee:</strong> 100% offline local computation • Zero ads or trackers • Directly signed by Abraham Amsalu Goshu (Android 5.0–15).
+    <strong>Security &amp; Privacy Guarantee:</strong> Offline local computation for all statistical analysis • Zero ads or trackers • Directly signed by Abraham Amsalu Goshu (Android 5.0+ (minSdk 21, targetSdk 34)).
   </div>
 </div>
 
@@ -521,8 +580,8 @@
         <div class="stat-lbl">Local Computation Engine</div>
       </div>
       <div>
-        <div class="stat-num"><a href="commands.html" style="color:inherit;text-decoration:none;">700+</a></div>
-        <div class="stat-lbl">Commands, Aliases & Functions</div>
+        <div class="stat-num"><a href="commands.html" style="color:inherit;text-decoration:none;">770</a></div>
+        <div class="stat-lbl">Tokens (Tokens (Commands, Aliases &amp; Functions))</div>
       </div>
       <div>
         <div class="stat-num">.dta</div>
@@ -631,7 +690,43 @@
     </div>
   </section>
 
-  <section id="install">
+    <section id="token-breakdown" style="background:#F8FAFC; border-top:1px solid var(--border); padding:44px 0;">
+    <div class="container">
+      <div class="sec-head">
+        <h2>770 Recognized Tokens — Explained Clearly</h2>
+        <p>Transparent breakdown of every single token counted in our engine audit, matching <code>commands_audit.json</code> and <code>help_docs.json</code>.</p>
+      </div>
+      <div class="tb-wrap">
+  <div class="tb-head">
+    <strong>What Do the 770 Tokens Include? (Exact Audit Breakdown)</strong>
+    <span>310 + 144 + 128 + 64 + 119 + 5 = <strong>770 unique tokens</strong></span>
+  </div>
+  <p class="tb-intro">
+    A parser token is any unique command name, Stata-style abbreviation, expression function, graph style keyword, option modifier, or sample dataset recognized by the Bahirab Stats engine (verified from <code>commands_audit.json</code>). Publishing the exact breakdown ensures students and reviewers see clearly what is counted — alongside <strong>403 full in-app help entries</strong> (360 topic sheets + 43 <code>r(...)</code> return codes).
+  </p>
+  <div class="tb-scroll">
+    <table class="tb-table" aria-label="Exact breakdown of 770 recognized tokens">
+      <thead><tr><th>Category</th><th>Count</th><th>Examples</th><th>Role in the Engine</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Core Commands &amp; Routines</strong></td><td class="tb-num">310</td><td class="tb-ex"><code>regress, xtreg, reghdfe, csdid, rdrobust, ardl, var, esttab, twoway, svyset, stcox, sem…</code></td><td>Primary statistical, econometric, data-management, panel, time-series, graphics &amp; script commands.</td></tr>
+<tr><td><strong>Abbreviations &amp; Aliases</strong></td><td class="tb-num">144</td><td class="tb-ex"><code>reg, su, di, gen, ren, tab, li, des, bys, cap, qui, bs, jknife, marg…</code></td><td>Stata-style shorthand names mapped to the same underlying command handlers.</td></tr>
+<tr><td><strong>Math, Date, String &amp; Stat Functions</strong></td><td class="tb-num">128</td><td class="tb-ex"><code>normal(), invnormal(), chi2tail(), ln(), mdy(), substr(), regexm(), rnormal(), rowmean()…</code></td><td>Functions used inside generate, replace, egen, display, and matrix expressions.</td></tr>
+<tr><td><strong>Graph Colors, Line Patterns &amp; Sizes</strong></td><td class="tb-num">64</td><td class="tb-ex"><code>navy, teal, crimson, dash, dotted, circle_hollow, diamond, medium, thick, gs8…</code></td><td>Styling tokens accepted inside scatter, line, bar, box, pie, histogram &amp; twoway plots.</td></tr>
+<tr><td><strong>Subcommands, Options &amp; Keywords</strong></td><td class="tb-num">119</td><td class="tb-ex"><code>fe, re, fd, robust, fweight, pweight, dydx, residuals, using, endogenous, firststage…</code></td><td>Clause keywords, postestimation subcommands, weights, VCE types, and matrix/option flags.</td></tr>
+<tr><td><strong>Built-in Sample Datasets</strong></td><td class="tb-num">5</td><td class="tb-ex"><code>addis_retail, credit_default, eth_macro, eth_wages, firm_panel</code></td><td>Offline practice datasets bundled inside the app for immediate testing &amp; coursework.</td></tr>
+        <tr class="tb-total"><td><strong>Total Unique Recognized Tokens</strong></td><td class="tb-num">770</td><td colspan="2">Every recognized token accounted for in <code>commands_audit.json</code> (plus 403 help entries in <code>help_docs.json</code>)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+      <div style="margin-top:14px;text-align:center;">
+        <a href="commands.html" class="btn-ghost">Open Full Interactive Help Viewer (403 Topics) →</a>
+        <a href="commands_audit.json" class="btn-ghost" style="margin-left:8px;">Inspect Raw Audit JSON →</a>
+      </div>
+    </div>
+  </section>
+
+<section id="install">
     <div class="container">
       <div class="sec-head">
         <h2>How to Install & Get Started (3 Easy Steps)</h2>
@@ -910,47 +1005,118 @@
     </div>
   </section>
 
-  <section id="specs">
+  <section id="specs" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
     <div class="container">
       <div class="sec-head">
-        <h2>System Requirements, Known Limitations &amp; Changelog</h2>
-        <p>
-          Transparent technical details so you know what to expect on mobile hardware before starting a thesis or fieldwork analysis.
-        </p>
+        <h2>System Requirements, Technical Scope &amp; Changelog</h2>
+        <p>Verified specs from the actual v1.0.0 Kotlin codebase — clear about what runs natively on your phone and what to expect on mobile hardware.</p>
       </div>
       <div class="grid-3">
-                <div class="card">
-          <h3>Requirements &amp; Compatibility</h3>
-          <ul style="margin:10px 0 0 18px; line-height:1.65;">
-            <li><strong>Android OS:</strong> Android 5.0 Lollipop (API 21) through Android 15 (API 35) on smartphones &amp; tablets.</li>
-            <li><strong>Self-Contained Engine:</strong> Native Kotlin statistical &amp; matrix workstation (17 modules, 50,400+ lines of code) &mdash; requires zero external Python, R, or Termux setup.</li>
-            <li><strong>Execution &amp; Privacy:</strong> 100% offline local computation; requests <code>INTERNET</code> permission solely for license verification &amp; support inbox, with Storage Access Framework file picking.</li>
-            <li><strong>Benchmarks &amp; Bundled Data:</strong> Verified to 7 significant digits on NIST Longley (1967) plus 5 built-in offline datasets (<code>eth_wages</code>, <code>credit_default</code>, <code>eth_macro</code>, <code>firm_panel</code>, <code>addis_retail</code>).</li>
+        <div class="spec-card">
+          <h3>Requirements &amp; Engine</h3>
+          <ul>
+            <li><strong>Android OS:</strong> Android 5.0+ (<code>minSdk 21</code>, <code>targetSdk 34</code>) on smartphones &amp; tablets.</li>
+            <li><strong>Self-Contained Native Engine:</strong> 18 Kotlin source files (66,445 lines of code) — no Python, R, or Termux setup required.</li>
+            <li><strong>Offline Analysis:</strong> Statistical computation, graphing, data editing, and <code>.do</code> scripts run locally. Internet is used for license checks, live pricing sync, optional FT/receipt verification, and support messages.</li>
+            <li><strong>Verified Accuracy &amp; Data:</strong> Matches Official Stata to 7 significant digits on NIST Longley (1967) plus 5 bundled practice datasets (<code>addis_retail</code>, <code>credit_default</code>, <code>eth_macro</code>, <code>eth_wages</code>, <code>firm_panel</code>).</li>
           </ul>
         </div>
-
-        <div class="card">
-          <h3>Known Limitations (Honest Scope)</h3>
-          <ul style="margin:10px 0 0 18px; line-height:1.65;">
-            <li><strong>Mobile Hardware Scale:</strong> Massive multi-million-row datasets or high-replication bootstrap/Monte Carlo loops are bounded by phone RAM and CPU speed compared to desktop workstations.</li>
-            <li><strong>Community Packages &amp; Mata:</strong> While flagship community estimators (<code>reghdfe</code>, <code>ivreghdfe</code>, <code>xtabond2</code>, <code>csdid</code>, <code>rdrobust</code>, <code>synth</code>, <code>esttab</code>, <code>outreg2</code>, <code>coefplot</code>) are built in natively, arbitrary external <code>.ado</code> files with compiled Mata binaries are not executed.</li>
-            <li><strong>Ongoing Parity Expansion:</strong> Specialized sub-options are continuously expanded; report any edge case directly via in-app support or <a href="https://t.me/Bahirab19" target="_blank" rel="noopener">@Bahirab19</a>.</li>
+        <div class="spec-card">
+          <h3>Platform Scope (What to Know)</h3>
+          <ul>
+            <li><strong>Built for Phone/Tablet Scale:</strong> Coursework, theses, survey datasets, panel/time-series models, and fieldwork checks run smoothly on-device. Multi-million-row matrices or huge Monte Carlo loops naturally depend on available phone RAM and CPU.</li>
+            <li><strong>Built-in Community Estimators vs. External Mata:</strong> Popular estimators (<code>reghdfe</code>, <code>ivreghdfe</code>, <code>xtabond2</code>, <code>csdid</code>, <code>did_imputation</code>, <code>eventdd</code>, <code>rdrobust</code>, <code>synth</code>, <code>psmatch2</code>, <code>boottest</code>, <code>esttab</code>, <code>outreg2</code>, <code>coefplot</code>) are built in natively. Third-party external <code>.ado</code> plugins with compiled Mata binaries are not executed.</li>
+            <li><strong>Active Expansion:</strong> Core commands, <code>if/else/capture/quietly</code>, <code>foreach/forvalues/program</code>, <code>svyset</code>, <code>margins</code>, and exports (<code>.dta</code>, <code>.pdf</code>, <code>.xlsx</code>, <code>.tex</code>, <code>.png</code>) run offline; niche sub-options continue expanding based on user feedback.</li>
           </ul>
         </div>
-
-        <div class="card">
+        <div class="spec-card">
           <h3>Version History / Changelog</h3>
-          <ul style="margin:10px 0 0 18px; line-height:1.65;">
-            <li><strong>v1.0.0 (Current Release):</strong> Full 700+ token command, subcommand, alias &amp; math-function engine with full numlist lag parsing (<code>lags(1/2)</code>, <code>lags(1(1)3)</code>).</li>
-            <li><strong>PhD Causal &amp; Panel Suite:</strong> Native <code>csdid</code>, <code>did_imputation</code>, <code>eventdd</code>, <code>rdrobust</code>, <code>synth</code>, <code>psmatch2</code>, <code>reghdfe</code>, <code>ivreghdfe</code>, <code>xtabond2</code>, <code>xtscc</code>, <code>xtpedroni</code>, <code>xtwest</code>, and <code>boottest</code>.</li>
-            <li><strong>Macro-Finance, SEM &amp; I/O:</strong> <code>mgarch</code>, <code>mswitch</code>, <code>ardl</code>, <code>var/vec</code>, <code>sem/gsem</code>, <code>simulate</code>, <code>esttab</code>, and archive-aware import (<code>.dta</code>, <code>.xlsx</code>, <code>.sav</code>, <code>.sas7bdat</code>, <code>.rds</code>, <code>.json</code>, <code>.zip</code>, <code>.rar</code>, <code>.7z</code>).</li>
+          <ul>
+            <li><strong>v1.0.0 (Current):</strong> 770 recognized tokens (310 commands, 144 aliases, 128 functions, 64 graph styles, 119 options/subcommands &amp; 5 datasets) plus 403 complete help sheets (360 topics + 43 return codes).</li>
+            <li><strong>Causal &amp; Panel Suite:</strong> Native <code>csdid</code>, <code>did_imputation</code>, <code>eventdd</code>, <code>rdrobust</code>, <code>rdbwselect</code>, <code>synth</code>, <code>psmatch2</code>, <code>reghdfe</code>, <code>ivreghdfe</code>, <code>xtabond2</code>, <code>xtscc</code>, <code>xtpedroni</code>, <code>xtwest</code>, and <code>boottest</code>.</li>
+            <li><strong>Payments &amp; Live Sync:</strong> Geo-aware Telebirr &amp; CBE support with optional <code>FT...</code> auto-verify and instant unlock, plus screenshot fallback and live-synced website pricing.</li>
           </ul>
+        </div>
+      </div>
+      <div style="margin-top:22px;text-align:center;">
+        <a href="#token-breakdown" class="btn-ghost">See Exact 770-Token Breakdown ↓</a>
+        <a href="commands.html" class="btn-ghost" style="margin-left:8px;">Search All 403 Help Sheets →</a>
+      </div>
+    </div>
+  </section>
+
+      <section id="contact" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:46px 0;">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Contact, Questions &amp; Feedback</h2>
+        <p>Send a message straight to the <strong>Bahirab Stats Admin Inbox &amp; Telegram bot</strong> — or reach us directly on Telegram for the fastest reply.</p>
+      </div>
+
+      <div class="contact-fast-banner">
+        <div>
+          <strong>Need a fast reply right away?</strong> Message us directly on Telegram at <a href="https://t.me/Bahirab19" target="_blank" rel="noopener"><strong>@Bahirab19</strong></a> first, and join the official <a href="https://t.me/BahirabStats" target="_blank" rel="noopener"><strong>@BahirabStats</strong></a> channel for updates, APK releases, guides, and tips.
+        </div>
+        <div class="cfb-btns">
+          <a href="https://t.me/Bahirab19" target="_blank" rel="noopener" class="btn btn-primary" style="padding:8px 14px;font-size:0.86rem;">Message @Bahirab19</a>
+          <a href="https://t.me/BahirabStats" target="_blank" rel="noopener" class="btn-ghost" style="margin-top:0;padding:8px 14px;font-size:0.86rem;">Join @BahirabStats</a>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <form id="bsFeedbackForm" class="contact-form" novalidate>
+          <div class="cf-row">
+            <label>Your Name (optional)
+              <input id="cfName" type="text" maxlength="70" placeholder="e.g., Abebe Kebede" />
+            </label>
+            <label>Message Type
+              <select id="cfType">
+                <option value="Question">Question</option>
+                <option value="Feedback">Feedback / Suggestion</option>
+                <option value="Payment / Access">Payment / Access Help</option>
+                <option value="Bug Report">Bug / Command Report</option>
+              </select>
+            </label>
+          </div>
+          <label>How can we reply to you? (Telegram @username, Email, or Phone — recommended)
+            <input id="cfContact" type="text" maxlength="100" placeholder="e.g., @yourtelegram or you@gmail.com" />
+          </label>
+          <label>Message / Question / Feedback <span style="color:#DC2626;">*</span>
+            <textarea id="cfMessage" rows="5" maxlength="860" required placeholder="Write your question, command issue, payment inquiry, or suggestion here..."></textarea>
+          </label>
+          <input id="cfWebsite" type="text" name="website_url" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" aria-hidden="true" />
+          <div class="cf-foot">
+            <span id="cfCount" class="cf-count">0 / 860</span>
+            <div class="cf-actions">
+              <button type="submit" id="cfSubmit" class="btn btn-primary" style="cursor:pointer;border:none;padding:10px 18px;font-size:0.92rem;">Send to Admin Inbox</button>
+              <a href="https://t.me/Bahirab19" target="_blank" rel="noopener" class="btn-ghost" style="margin-top:0;padding:9px 14px;font-size:0.86rem;">Open Telegram Instead</a>
+            </div>
+          </div>
+          <div id="cfStatus" class="cf-status" role="status" aria-live="polite"></div>
+          <p class="cf-note">Uses the exact same <code>/api/messages/send</code> inbox used inside the Bahirab Stats Android app. Text-only here — for payment screenshots, attach inside the app or send to <a href="https://t.me/Bahirab19" target="_blank" rel="noopener">@Bahirab19</a>.</p>
+        </form>
+
+        <div class="contact-side">
+          <div class="cs-card">
+            <h3>Official Channels &amp; Links</h3>
+            <ul class="cs-list">
+              <li><strong>Fastest Support (DM):</strong> <a href="https://t.me/Bahirab19" target="_blank" rel="noopener">@Bahirab19</a></li>
+              <li><strong>Official Telegram Channel:</strong> <a href="https://t.me/BahirabStats" target="_blank" rel="noopener">t.me/BahirabStats</a></li>
+              <li><strong>Email:</strong> <a href="mailto:abrahamamsalu211@gmail.com">abrahamamsalu211@gmail.com</a></li>
+              <li><strong>APK Releases:</strong> <a href="https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases/latest" target="_blank" rel="noopener">GitHub Releases</a></li>
+            </ul>
+          </div>
+          <div class="cs-card" style="background:#F0FDFA;border-color:#99F6E4;">
+            <h3>When Reporting a Command Issue</h3>
+            <p style="margin:0;font-size:0.88rem;color:#115E59;line-height:1.55;">
+              Include the exact command you ran, any <code>r(...)</code> error code shown (see <a href="commands.html#help-r-198">return code docs</a>), and your Android version. This helps us fix edge cases quickly in upcoming builds.
+            </p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-    <section id="about" style="background:#F8FAFC; border-top:1px solid var(--border); padding-top:44px; padding-bottom:44px;">
+<section id="about" style="background:#F8FAFC; border-top:1px solid var(--border); padding-top:44px; padding-bottom:44px;">
     <div class="container">
       <div class="sec-head">
         <h2>About Bahirab Stats &amp; Developer</h2>
@@ -974,7 +1140,7 @@
             <li><strong>Not affiliated with StataCorp LLC:</strong> Independent software supporting Stata-style syntax.</li>
             <li><strong>Not affiliated with any university:</strong> No official connection to, sponsorship from, or endorsement by <strong>Bahir Dar University</strong> or any other institution.</li>
             <li><strong>Verify every APK:</strong> Match the SHA-256 hash on this page before installing any release from GitHub.</li>
-            <li><strong>Support:</strong> <a href="https://t.me/Bahirab19" target="_blank" rel="noopener">@Bahirab19</a> · <a href="mailto:abrahamamsalu211@gmail.com">abrahamamsalu211@gmail.com</a></li>
+            <li><strong>Support:</strong> <a href="https://t.me/Bahirab19" target="_blank" rel="noopener">@Bahirab19</a> · Channel: <a href="https://t.me/BahirabStats" target="_blank" rel="noopener">@BahirabStats</a> · <a href="mailto:abrahamamsalu211@gmail.com">abrahamamsalu211@gmail.com</a></li>
           </ul>
         </div>
       </div>
@@ -1026,7 +1192,7 @@
 
         <h3>3. Permissions Used</h3>
         <ul>
-          <li><strong>INTERNET:</strong> Used exclusively for license activation verification, checking admin replies in the support inbox, and opening external support links. Core statistical computations run offline.</li>
+          <li><strong>INTERNET:</strong> Used for license activation verification, live pricing &amp; payment-config sync, optional CBE FT / receipt submission, support messages (in-app and website contact form), and opening external links. Core statistical computations run offline.</li>
           <li><strong>File Access (Storage Access Framework):</strong> Used only when you explicitly select or open a dataset or script file.</li>
         </ul>
 
@@ -1052,7 +1218,8 @@
     </div>
     <div class="footer-links">
       <div>Email: <a href="mailto:abrahamamsalu211@gmail.com">abrahamamsalu211@gmail.com</a></div>
-      <div>Telegram: <a href="https://t.me/Bahirab19" target="_blank">@Bahirab19</a></div>
+      <div>Support DM: <a href="https://t.me/Bahirab19" target="_blank" rel="noopener">@Bahirab19</a></div>
+      <div>Channel: <a href="https://t.me/BahirabStats" target="_blank" rel="noopener">t.me/BahirabStats</a></div>
       <div>Releases: <a href="https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases/latest/download/Bahirab.Stats.apk" target="_blank">GitHub APK Downloads</a></div>
     </div>
   </div>
@@ -1210,6 +1377,122 @@ document.querySelectorAll('#comparison img').forEach(function(im) {
           }
         }
       }).catch(function(){if(tm)clearTimeout(tm);var b=document.getElementById("livePriceBadge");if(b)b.textContent="Server Snapshot (2026-12-23)";});
+  })();
+  </script>
+
+
+  <script>
+  /* === BAHIRAB V4 INTERACTIVE JS === */
+  (function () {
+    var vpMeta = document.getElementById("vpMeta");
+    var vpBtn = document.getElementById("viewToggleBtn");
+    var DESK_VP = "width=1160, maximum-scale=5.0, user-scalable=yes";
+    var MOB_VP = "width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes";
+    function applyMode(mode) {
+      if (!vpMeta) return;
+      vpMeta.setAttribute("content", mode === "mobile" ? MOB_VP : DESK_VP);
+      if (vpBtn) vpBtn.textContent = mode === "mobile" ? "Desktop View" : "Mobile View";
+    }
+    var savedMode = "desktop";
+    try { savedMode = localStorage.getItem("bahirab_view_mode") || "desktop"; } catch (e) {}
+    applyMode(savedMode);
+    if (vpBtn) {
+      vpBtn.addEventListener("click", function () {
+        savedMode = (savedMode === "desktop") ? "mobile" : "desktop";
+        try { localStorage.setItem("bahirab_view_mode", savedMode); } catch (e) {}
+        applyMode(savedMode);
+      });
+    }
+
+    var form = document.getElementById("bsFeedbackForm");
+    if (!form) return;
+    var msgEl = document.getElementById("cfMessage");
+    var nameEl = document.getElementById("cfName");
+    var typeEl = document.getElementById("cfType");
+    var contactEl = document.getElementById("cfContact");
+    var hpEl = document.getElementById("cfWebsite");
+    var countEl = document.getElementById("cfCount");
+    var btnEl = document.getElementById("cfSubmit");
+    var statusEl = document.getElementById("cfStatus");
+
+    function setStatus(kind, text) {
+      statusEl.className = "cf-status " + (kind || "");
+      statusEl.textContent = text || "";
+    }
+    function updateCount() {
+      countEl.textContent = (msgEl.value || "").length + " / 860";
+    }
+    msgEl.addEventListener("input", updateCount);
+    updateCount();
+
+    function getWebSenderId() {
+      try {
+        var id = localStorage.getItem("bahirab_web_sender_id");
+        if (!id || id.length < 8) {
+          var rnd = Math.random().toString(16).slice(2, 10).toUpperCase();
+          id = "WEB-" + Date.now().toString(36).toUpperCase() + "-" + rnd;
+          localStorage.setItem("bahirab_web_sender_id", id);
+        }
+        return id.slice(0, 75);
+      } catch (e) {
+        return "WEB-" + Date.now().toString(36).toUpperCase();
+      }
+    }
+
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (hpEl && hpEl.value) return;
+      var rawMsg = (msgEl.value || "").trim();
+      if (!rawMsg) {
+        setStatus("err", "Please write your message, question, or feedback first.");
+        msgEl.focus();
+        return;
+      }
+      try {
+        var lastTs = Number(localStorage.getItem("bahirab_last_msg_ts") || 0);
+        if (Date.now() - lastTs < 20000) {
+          setStatus("err", "Please wait a few seconds before sending another message.");
+          return;
+        }
+      } catch (e) {}
+
+      var sName = ((nameEl.value || "").trim() || "Website Visitor").slice(0, 80);
+      var mType = ((typeEl && typeEl.value) || "Question").trim();
+      var contact = (contactEl.value || "").trim().slice(0, 100);
+      var composed = "[Web · " + mType + "]" + (contact ? (" | Reply via: " + contact) : "") + "\n" + rawMsg;
+      composed = composed.slice(0, 1000);
+
+      btnEl.disabled = true;
+      btnEl.textContent = "Sending…";
+      setStatus("", "");
+
+      fetch("https://bahirab-license-server.abrhamamsalu248.workers.dev/api/messages/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          device_id: getWebSenderId(),
+          student_name: sName,
+          device_model: ("Website · " + mType).slice(0, 80),
+          message: composed
+        })
+      }).then(function (r) {
+        return r.json().then(function (d) { return { status: r.status, data: d }; });
+      }).then(function (res) {
+        if (res.status >= 200 && res.status < 300 && res.data && res.data.ok) {
+          try { localStorage.setItem("bahirab_last_msg_ts", String(Date.now())); } catch (e) {}
+          msgEl.value = "";
+          updateCount();
+          setStatus("ok", "Message sent to the Admin Inbox! For the fastest reply, message @Bahirab19 on Telegram.");
+        } else {
+          setStatus("err", (res.data && res.data.message) || "Could not send right now. Please message @Bahirab19 on Telegram.");
+        }
+      }).catch(function () {
+        setStatus("err", "Network error while sending. Please message @Bahirab19 on Telegram.");
+      }).finally(function () {
+        btnEl.disabled = false;
+        btnEl.textContent = "Send to Admin Inbox";
+      });
+    });
   })();
   </script>
 

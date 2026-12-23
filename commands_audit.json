@@ -5979,5 +5979,22 @@
     }
   ],
   "help_docs_url": "https://bahirabstats.software/help_docs.json",
-  "generated_date": "2026-12-23"
+  "generated_date": "2026-12-23",
+  "token_breakdown": {
+    "total_unique_tokens": 770,
+    "commands_and_routines": 310,
+    "abbreviations_and_aliases": 144,
+    "math_date_string_stat_functions": 128,
+    "graph_colors_styles_sizes": 64,
+    "subcommands_options_keywords": 119,
+    "built_in_sample_datasets": 5,
+    "built_in_datasets_list": [
+      "addis_retail",
+      "credit_default",
+      "eth_macro",
+      "eth_wages",
+      "firm_panel"
+    ],
+    "note": "Exact disjoint partition of all_tokens so counts add up to total_unique_tokens."
+  }
 }

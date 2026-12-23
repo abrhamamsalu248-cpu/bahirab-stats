@@ -8,6 +8,15 @@
 - **Offline Multi-Format Engine**: Stata (`.dta`), Excel (`.xlsx`, `.xls`, `.xlsm`, `.xlsb`), OpenDocument (`.ods`), CSV/TSV/text (`.csv`, `.tsv`, `.txt`, `.dat`), SPSS (`.sav`, `.zsav`), SAS (`.sas7bdat`, `.xpt`), R (`.rds`, `.rdata`), JSON/NDJSON/XML, and compressed archives (`.zip`, `.rar`, `.7z`, `.tar`, `.gz`, `.bz2`, `.xz`) via Android "Open with".
 - **Graphs & Exports**: `scatter`, `line`, `connected`, `tsline`, `lfit`, `qfit`, `bar`, `box`, `hist`/`histogram`, `dot`, `area`, `spike`, `pie`, `twoway`, and publication tables (`eststo`, `esttab`, `outreg2`).
 
+## Exact 770-Token Breakdown (Audit Verified)
+- **Core Commands & Routines**: 310
+- **Abbreviations & Aliases**: 144
+- **Math, Date, String & Stat Functions**: 128
+- **Graph Colors, Line Patterns & Sizes**: 64
+- **Subcommands, Options & Keywords**: 119
+- **Built-in Sample Datasets**: 5 (`addis_retail, credit_default, eth_macro, eth_wages, firm_panel`)
+- **Total Unique Tokens**: 770 (plus 403 complete built-in help entries: 360 topic sheets + 43 `r(...)` return codes)
+
 ## Live Pricing, Trial & Payments
 - **3-Day Free Trial**: Full offline testing prior to activation.
 - **Live Pricing Endpoint**: `POST https://bahirab-license-server.abrhamamsalu248.workers.dev/api/client/sync` (website syncs dynamically with the Android app).
@@ -25,7 +34,9 @@
 - About & Independence: https://bahirabstats.software/#about
 - Terms & Privacy: https://bahirabstats.software/#legal and https://bahirabstats.software/#privacy
 - APK Releases: https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases/latest/download/Bahirab.Stats.apk
-- Support: https://t.me/Bahirab19 | abrahamamsalu211@gmail.com
+- Official Telegram Channel: https://t.me/BahirabStats
+- Direct Support (Fastest Reply): https://t.me/Bahirab19 | abrahamamsalu211@gmail.com
+- Web Feedback / Question Form: https://bahirabstats.software/#contact (posts directly to the app's `/api/messages/send` support inbox)
 
 ## Independence & Non-Affiliation Disclaimer
 Bahirab Stats is developed independently by Abraham Amsalu Goshu (Bahirab). It is NOT affiliated with, sponsored by, operated by, or endorsed by **StataCorp LLC**, **Bahir Dar University**, or any other university or institution.
