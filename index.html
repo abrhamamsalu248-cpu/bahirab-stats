@@ -69,7 +69,7 @@
         "Native save/export: .dta (118 & 114/saveold), .xlsx (export excel), .csv, .tsv, formatted esttab/outreg2 (.tex, .rtf/.doc, .html, .csv, .tsv, .txt), .png, .pdf, .gph, Results .txt, .log/.smcl & .do",
         "Canvas-rendered Data Editor (starts 1,000x50 in Edit mode, auto-expands +500 rows / +25 cols) with no hard-coded small row cap",
         "Built-in community estimators run without ssc install (reghdfe, ivreghdfe, xtabond2, csdid, rdrobust, synth, esttab, outreg2, coefplot)",
-        "3-day free trial; Telebirr & CBE (optional FT auto-verify) in Ethiopia; geo-aware international options (TRC20/BEP20 server hooks; direct arrangement via @Bahirab19)"
+        "3-day free trial; local payments (Telebirr & CBE) and international payments (USDT TRC20/BEP20 & Binance Pay, shown by region)"
       ],
       "offers": {
         "@type": "AggregateOffer",
@@ -129,10 +129,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can international users outside Ethiopia pay for Bahirab Stats?",
+          "name": "Can international users pay for Bahirab Stats?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The license server includes geo-aware international payment routing with USDT (TRC20/BEP20) verification hooks. When USD plans or international methods are active on the server they appear automatically inside the app for users outside Ethiopia. Users can also contact @Bahirab19 on Telegram or abrahamamsalu211@gmail.com for direct international payment instructions and current USD pricing."
+            "text": "Yes. International users can pay with USDT (TRC20 or BEP20) or Binance Pay — these options appear automatically inside the app based on region, while local users only see regional mobile/bank options. For current USD rates or alternative arrangements, contact @Bahirab19 on Telegram or abrahamamsalu211@gmail.com."
           }
         },
         {
@@ -939,20 +939,20 @@
       <div class="live-note"><strong>Current in-app payment note:</strong> <span id="liveNoteText">Send payment via Telebirr or CBE and attach your receipt screenshot. Entering the FT / Transaction Ref is optional — for CBE, entering FT... unlocks automatically right away!</span></div>
       <!-- BAHIRAB INTL START --><div class="intl-always" id="intlPricingBox">
         <div class="intl-head">
-          <strong>International Users (Outside Ethiopia) — Payment &amp; Access</strong>
+          <strong>International Payments — Global Access</strong>
           <span class="intl-pill" id="intlStatusPill">Available via Direct Request</span>
         </div>
         <p style="margin:6px 0 8px;font-size:0.9rem;color:#1E3A8A;line-height:1.55;">
-          Bahirab Stats uses geo-aware licensing: users connecting from outside Ethiopia automatically see international payment options inside the app (the license server already includes <strong>USDT TRC20 / BEP20</strong> verification hooks alongside manual review). Wallet addresses and payment accounts stay inside the official app or direct support so users receive current verified details.
+          Global users automatically see international payment options — <strong>USDT (TRC20 / BEP20)</strong> and <strong>Binance Pay</strong> — directly inside the app based on region (hidden for local mobile/bank users). Exact deposit addresses and IDs stay inside the official app or direct support to keep details current and verified.
         </p>
         <div class="intl-meta">
           <span><strong>Current USD Rates:</strong> <span id="intlUsdText">Quoted directly on request (displayed dynamically here once USD tiers are published on the live server).</span></span>
-          <span id="intlMethodsLine"><strong>How to activate from abroad:</strong> Open the app outside Ethiopia to view active methods, or message <a href="https://t.me/Bahirab19" target="_blank" rel="noopener"><strong>@Bahirab19</strong></a> / <a href="mailto:abrahamamsalu211@gmail.com"><strong>abrahamamsalu211@gmail.com</strong></a> for Binance / USDT or direct international arrangements.</span>
+          <span id="intlMethodsLine"><strong>How to activate globally:</strong> Open the License screen inside the app to view region-matched options, or contact <a href="https://t.me/Bahirab19" target="_blank" rel="noopener"><strong>@Bahirab19</strong></a> / <a href="mailto:abrahamamsalu211@gmail.com"><strong>abrahamamsalu211@gmail.com</strong></a> for current USD rates and activation support.</span>
         </div>
       </div><!-- BAHIRAB INTL END -->
 
       <div class="pay-grid">
-        <div class="pay-step"><span class="ps-num">1</span><h3>Choose Plan &amp; Pay In-App</h3><p>Open the License screen in <strong>Bahirab Stats</strong>, select a plan, and transfer to the active account displayed inside the app (<strong>Telebirr</strong> or <strong>CBE</strong> for Ethiopian users; additional options appear automatically outside Ethiopia).</p></div>
+        <div class="pay-step"><span class="ps-num">1</span><h3>Choose Plan &amp; Pay In-App</h3><p>Open the License screen in <strong>Bahirab Stats</strong>, select a plan, and transfer to the active method displayed for your region (<strong>Telebirr / CBE</strong> locally; <strong>USDT TRC20 / BEP20</strong> or <strong>Binance Pay</strong> internationally).</p></div>
         <div class="pay-step"><span class="ps-num">2</span><h3>Optional FT / Transaction Ref</h3><p>For <strong>CBE</strong>, entering the <code>FT...</code> reference from your receipt or SMS lets the server verify the transfer and <strong>unlock automatically right away</strong> when confirmed. Leaving it blank is fine.</p></div>
         <div class="pay-step"><span class="ps-num">3</span><h3>Screenshot &amp; Admin Review</h3><p>For <strong>Telebirr</strong> transfers, CBE submissions without an FT code, or if auto-verification cannot confirm a receipt, attach a clear screenshot. Manual submissions activate after admin review; reach <a href="https://t.me/Bahirab19" target="_blank" rel="noopener">@Bahirab19</a> for follow-up.</p></div>
         <div class="pay-step"><span class="ps-num">4</span><h3>Offline Use &amp; Grace Period</h3><p>All statistical calculations run fully offline on your phone. Activated licenses keep working offline between periodic sync checks with a <strong id="liveGraceDays2">7</strong>-day offline grace window.</p></div>
@@ -989,7 +989,7 @@
       </div>
     
         <!-- BAHIRAB V3 FAQ -->
-        <details class="faq-item"><summary>How do I pay and how fast does my license unlock?</summary><p>In Ethiopia, pay via <strong>Telebirr</strong> or <strong>CBE</strong> inside the app. Entering the <code>FT / Transaction Ref</code> is optional: for <strong>CBE</strong>, entering <code>FT...</code> enables automatic server verification and immediate unlock when confirmed. For <strong>Telebirr</strong> or CBE without an FT code, attach a receipt screenshot for manual admin review (<a href="https://t.me/Bahirab19" target="_blank" rel="noopener">@Bahirab19</a> for follow-up). Users outside Ethiopia automatically see international options in-app.</p></details>
+        <details class="faq-item"><summary>How do I pay and how fast does my license unlock?</summary><p>Open the License screen inside the app to see methods for your region. <strong>Local (Ethiopia):</strong> <strong>Telebirr</strong> or <strong>CBE</strong> (entering a CBE <code>FT...</code> reference enables instant automated verification; Telebirr or screenshot-only submissions go to manual review). <strong>International:</strong> <strong>USDT (TRC20 / BEP20)</strong> or <strong>Binance Pay</strong> (contact <a href="https://t.me/Bahirab19" target="_blank" rel="noopener">@Bahirab19</a> for direct assistance).</p></details>
         <details class="faq-item"><summary>Do website prices match the app?</summary><p>Yes — the pricing table pulls live from the same license server used by the Android app. As of 2026-12-23, standard rates are 70 ETB (30d), 200 ETB (120d), 350 ETB (365d), and 1,000 ETB (lifetime).</p></details>
         <details class="faq-item"><summary>Is Bahirab Stats affiliated with Bahir Dar University or StataCorp LLC?</summary><p>No. Bahirab Stats is developed independently by Abraham Amsalu Goshu (Bahirab). It is <strong>not affiliated with, sponsored by, operated by, or endorsed by Bahir Dar University</strong> (or any other university) or <strong>StataCorp LLC</strong>.</p></details>
         <details class="faq-item"><summary>Where can I read full syntax and help docs before installing?</summary><p>All 403 built-in help sheets (syntax, menu paths, descriptions, options, return codes, examples, stored results, and cross-references) are searchable at <a href="commands.html">commands.html</a> and available as JSON at <a href="help_docs.json">help_docs.json</a>.</p></details>

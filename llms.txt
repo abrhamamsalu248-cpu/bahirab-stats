@@ -43,8 +43,8 @@
 - **Live Pricing Endpoint**: `POST https://bahirab-license-server.abrhamamsalu248.workers.dev/api/client/sync` (website syncs dynamically with the Android app).
 - **Snapshot (2026-12-23) — Standard ETB Plans**: 30d 50 ETB | 120d 200 ETB | 365d 350 ETB | Lifetime 1,000 ETB.
 - **Snapshot (2026-12-23) — Independent Cohort Discount** (listed: Bahir Dar University — Department of Economics): 30d 40 ETB | 120d 150 ETB | 365d 280 ETB | Lifetime 400 ETB.
-- **Ethiopia Methods**: Telebirr, Commercial Bank of Ethiopia (CBE). Entering `FT / Transaction Ref` is optional: CBE `FT...` enables automatic server verification and immediate unlock when confirmed; Telebirr or screenshot-only submissions go to manual admin review.
-- **International Users (Outside Ethiopia)**: The license server includes geo-aware routing and USDT (`TRC20`/`BEP20`) verification hooks. Live USD rates: Not yet published as fixed live values on the server; quoted on request via @Bahirab19 or abrahamamsalu211@gmail.com. For direct international activation or payment instructions, contact `@Bahirab19` or `abrahamamsalu211@gmail.com`.
+- **Local Methods (Ethiopia)**: Telebirr, Commercial Bank of Ethiopia (CBE). Entering `FT / Transaction Ref` is optional: CBE `FT...` enables automatic server verification and immediate unlock when confirmed; Telebirr or screenshot-only submissions go to manual admin review.
+- **International Methods (Shown In-App by Region, Hidden for Local ET Users)**: USDT (`TRC20` / `BEP20`) and Binance Pay. Exact deposit addresses remain inside the official app and direct support. Live USD rates: quoted on request until fixed server rates are published — contact `@Bahirab19` or `abrahamamsalu211@gmail.com`.
 - **Offline Grace Window**: 7 days between periodic license sync checks.
 
 ## Official Links
