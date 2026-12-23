@@ -8,6 +8,7 @@
 - **Offline Execution**: Statistical computation, graphing, data editing, and `.do` scripts run locally on-device with no Python, R, or Termux required. Internet is used for license checks, live pricing sync, optional CBE FT / receipt verification, and support messages.
 - **First-Party Web Analytics Transparency**: The website logs minimal first-party visit metrics (`POST https://bahirab-license-server.abrhamamsalu248.workers.dev/api/web/visit`, crawlers excluded). Links opened from inside the app pass `?uid=` for aggregate app-to-web visit counts; the website stores it locally and immediately strips `?uid=` from the address bar via `history.replaceState`.
 - **Benchmark**: Verified to 7 significant digits on NIST Longley (1967) (`regress`, `estat vif`, `estat dwatson`, `estat bgodfrey, lags(1/2)`).
+- **Suggested Citation**: Goshu, A. A. (2026). Bahirab Stats (Version 1.0.0) [Android software]. Independent release. https://bahirabstats.software/
 
 ## Verified Import vs. Save / Export Formats
 - **Native Import / Open**: Stata `.dta` (classic & modern), Excel `.xlsx` & `.xls` (BIFF8, SpreadsheetML XML, HTML-table XLS), OpenDocument `.ods`, delimited text `.csv`/`.tsv`/`.txt`, SPSS `.sav`/`.zsav` (streaming reader), `.json`/`.jsonl`/`.ndjson`, `.xml`, `.do` scripts (portrait & landscape `-> .do` History export), and archives `.zip`, `.rar` (RAR4/RAR5), `.7z`, `.tar`, `.gz`/`.gzip`/`.tgz`, `.bz2`/`.tbz2`, `.xz`/`.txz` (nested up to depth 4).
@@ -53,9 +54,9 @@
 - Token Audit JSON: https://bahirabstats.software/commands_audit.json
 - Open vs. Save Matrix: https://bahirabstats.software/#formats
 - Capacity & Scope: https://bahirabstats.software/#specs
-- Privacy & Telemetry Transparency: https://bahirabstats.software/#privacy
+- Privacy, Telemetry & Citation: https://bahirabstats.software/#privacy
 - Pricing & International Payments: https://bahirabstats.software/#access
-- Contact / Feedback Form: https://bahirabstats.software/#contact (uses `/api/messages/send`)
+- Feature Requests, Improvements & Support: https://bahirabstats.software/#contact (uses `/api/messages/send`)
 - Official Telegram Channel: https://t.me/BahirabStats
 - Direct Support (Fastest Reply): https://t.me/Bahirab19 | abrahamamsalu211@gmail.com
 - APK Releases: https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases/latest/download/Bahirab.Stats.apk

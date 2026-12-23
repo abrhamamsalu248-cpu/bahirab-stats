@@ -142,6 +142,14 @@
             "@type": "Answer",
             "text": "There is no small hard-coded row cap in StataDataset.kt or StataFileIO.kt; android:largeHeap=true is enabled, SPSS .sav/.zsav uses streaming reads, and the Canvas Data Editor starts at 1,000x50 in Edit mode and expands automatically (+500 rows / +25 cols beyond loaded data). Practical capacity depends on device RAM, column count, string lengths, and estimator complexity. Native import covers .dta, .xlsx, .xls, .ods, .csv, .tsv, .txt, .sav/.zsav, .json/.jsonl/.ndjson, .xml, .do, and archives (.zip, .rar, .7z, .tar, .gz, .bz2, .xz). Native save/export covers .dta (118 and 114/saveold), .xlsx (export excel), .csv, .tsv, formatted esttab/outreg2 regression tables (.tex, .rtf/.doc, .html, .csv, .tsv, .txt), graphs (.png, vector .pdf, .gph), Results .txt, .log/.smcl, and .do scripts."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "How can users request new commands, export formats, or improvements?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Users can submit feature requests, new command or file-format suggestions, UI improvements, or bug reports directly through the feedback and support box at https://bahirabstats.software/#contact (no login required) or message @Bahirab19 on Telegram."
+          }
         }
       ]
     }
@@ -504,6 +512,21 @@
       .io-grid { grid-template-columns: 1fr; }
     }
 
+    
+    /* === BAHIRAB V7 FEEDBACK & CITE CSS === */
+    .fb-suggest-wrap { max-width: 960px; margin: 0 auto 16px; background: #F0FDFA; border: 1px solid #99F6E4; border-left: 4px solid #0D9488; border-radius: 12px; padding: 14px 16px; }
+    .fb-suggest-title { font-size: 0.94rem; font-weight: 800; color: #0F294A; margin: 0 0 4px; }
+    .fb-suggest-sub { font-size: 0.83rem; color: #334155; margin: 0 0 10px; line-height: 1.5; }
+    .fb-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .fb-chip { background: #fff; color: #0F294A; border: 1px solid #94A3B8; border-radius: 999px; padding: 5px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+    .fb-chip:hover { border-color: #0D9488; color: #0F766E; }
+    .fb-chip.active { background: #0F294A; color: #fff; border-color: #0F294A; }
+    .cite-box { margin-top: 14px; padding: 12px 14px; background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .cite-box code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.78rem; color: #0F172A; background: transparent; flex: 1; min-width: 240px; line-height: 1.5; }
+    .cite-btn { background: #0F294A; color: #fff; border: none; border-radius: 7px; padding: 6px 12px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .cite-btn:hover { background: #1E3A5F; }
+    .req-link { color: #0F766E; font-weight: 700; text-decoration: underline; }
+
     /* === BAHIRAB V5 TOP LAYOUT RESTORE === */
     header .nav { gap: 14px !important; flex-wrap: nowrap !important; }
     header .brand { white-space: nowrap !important; flex-shrink: 0 !important; }
@@ -746,7 +769,7 @@
             <li><strong>Scripts &amp; Logs:</strong> <code>.do</code> script execution in the Do-file Editor (with portrait &amp; landscape <code>&rarr; .do</code> History export).</li>
           </ul>
           <p class="io-note">
-            <strong>Transparency note on Android intent filters:</strong> <code>AndroidManifest.xml</code> registers 36 file extensions for Android "Open with" routing. Extensions such as <code>.sas7bdat</code>, <code>.xpt</code>, <code>.rds</code>, <code>.rdata</code>, <code>.por</code>, <code>.xlsm</code>, <code>.xlsb</code>, <code>.dat</code>, <code>.raw</code>, and <code>.ado</code> do <em>not</em> yet have dedicated binary parsers — convert SAS/R/macro-Excel files to <code>.dta</code>, <code>.csv</code>, or <code>.xlsx</code> before opening.
+            <strong>Transparency note on Android intent filters:</strong> <code>AndroidManifest.xml</code> registers 36 file extensions for Android "Open with" routing. Extensions such as <code>.sas7bdat</code>, <code>.xpt</code>, <code>.rds</code>, <code>.rdata</code>, <code>.por</code>, <code>.xlsm</code>, <code>.xlsb</code>, <code>.dat</code>, <code>.raw</code>, and <code>.ado</code> do <em>not</em> yet have dedicated binary parsers — convert SAS/R/macro-Excel files to <code>.dta</code>, <code>.csv</code>, or <code>.xlsx</code> before opening. <a class="req-link" href="#contact">Need one prioritized? Suggest it &rarr;</a>
           </p>
         </div>
 
@@ -763,7 +786,7 @@
             <li><strong>Results, Logs &amp; Scripts:</strong> full Results output (<code>.txt</code>), session logs (<code>.log</code> / <code>.smcl</code> via <code>log using</code>), and <code>.do</code> scripts from the Do-file Editor.</li>
           </ul>
           <p class="io-note io-road">
-            <strong>Built-in Guide &amp; Remaining Roadmap:</strong> Type <code>help save</code> or <code>help export</code> (or open <em>File &rarr; Export &rarr; Save &amp; Export Guide</em>) inside the app for copy-ready syntax examples. Not yet native: direct <code>.docx</code>/<code>putdocx</code>/<code>putpdf</code>/<code>putexcel</code> commands and SPSS <code>.sav</code> export &mdash; use <code>.rtf</code> (opens directly in Word) for regression tables and <code>.xlsx</code>/<code>.csv</code>/<code>.dta</code> for datasets.
+            <strong>Built-in Guide &amp; Remaining Roadmap:</strong> Type <code>help save</code> or <code>help export</code> (or open <em>File &rarr; Export &rarr; Save &amp; Export Guide</em>) inside the app for copy-ready syntax examples. Not yet native: direct <code>.docx</code>/<code>putdocx</code>/<code>putpdf</code>/<code>putexcel</code> commands and SPSS <code>.sav</code> export &mdash; use <code>.rtf</code> (opens directly in Word) for regression tables and <code>.xlsx</code>/<code>.csv</code>/<code>.dta</code> for datasets. <a class="req-link" href="#contact">Request an export format &rarr;</a>
           </p>
         </div>
       </div>
@@ -1135,7 +1158,7 @@
             <li><strong>Engine &amp; OS:</strong> 18 Kotlin source files (66,883 lines); <code>minSdk 21</code>, <code>targetSdk 34</code>. No Python, R, or Termux setup required.</li>
             <li><strong>Latest Release Highlights (2026-12-23):</strong> Native <code>.xlsx</code> (<code>export excel</code>) &amp; <code>.tsv</code> exports; formatted <code>esttab</code>/<code>outreg2</code> (<code>.tex</code>, <code>.rtf</code>, <code>.html</code>, <code>.csv</code>, <code>.tsv</code>); Results <code>.txt</code> export; expanded <code>1,000&times;50</code> auto-growing Edit grid; landscape <code>&rarr; .do</code> History button; updated <code>help save</code>/<code>export</code>/<code>open</code>/<code>abraham</code> guides.</li>
             <li><strong>Bundled Data &amp; Benchmark:</strong> 7-significant-digit NIST Longley (1967) verification plus 5 offline sample datasets (<code>addis_retail</code>, <code>credit_default</code>, <code>eth_macro</code>, <code>eth_wages</code>, <code>firm_panel</code>).</li>
-            <li><strong>Next on Roadmap:</strong> Direct <code>.docx</code>/<code>putdocx</code>/<code>putpdf</code>/<code>putexcel</code>, SPSS <code>.sav</code> export, expanded binary parsers for SAS/R files, and Google Play release.</li>
+            <li><strong>Next on Roadmap:</strong> Direct <code>.docx</code>/<code>putdocx</code>/<code>putpdf</code>/<code>putexcel</code>, SPSS <code>.sav</code> export, expanded binary parsers for SAS/R files, and Google Play release. <a class="req-link" href="#contact">Suggest what comes next &rarr;</a></li>
           </ul>
         </div>
       </div>
@@ -1165,7 +1188,21 @@
       </div>
 
       <div class="contact-grid">
-        <form id="bsFeedbackForm" class="contact-form" novalidate>
+        
+      <!-- BAHIRAB V7 FB CHIPS START --><div class="fb-suggest-wrap">
+        <p class="fb-suggest-title">Suggest Features, Improvements &amp; Future Updates</p>
+        <p class="fb-suggest-sub">
+          Want a new econometric estimator, file parser (e.g., <code>.sas7bdat</code>, <code>.rds</code>), export format (e.g., <code>.docx</code>, <code>.sav</code>), graph style, or bug fix? Pick a category below — your message is sent directly to the developer&rsquo;s Inbox and Telegram. No login required.
+        </p>
+        <div class="fb-chips" role="group" aria-label="Feedback category">
+          <button type="button" class="fb-chip" data-tag="[Feature Request]" data-ph="Describe the command, estimator, or feature you would like added in a future release...">New Feature / Command</button>
+          <button type="button" class="fb-chip" data-tag="[File Format / Export]" data-ph="Which import or export format do you need (e.g., .sas7bdat, .rds, .docx, .sav)?">File Format / Export</button>
+          <button type="button" class="fb-chip" data-tag="[Improvement]" data-ph="What should be improved (speed, layout, tables, Data Editor, Help docs)?">Improvement Idea</button>
+          <button type="button" class="fb-chip" data-tag="[Bug Report]" data-ph="Please include the command you ran, any r(...) error code, and your Android phone model.">Bug Report</button>
+          <button type="button" class="fb-chip" data-tag="[Payment / Support]" data-ph="Share your question about activation, trial, pricing, or international payment.">Payment / Support</button>
+        </div>
+      </div><!-- BAHIRAB V7 FB CHIPS END -->
+      <form id="bsFeedbackForm" class="contact-form" novalidate>
           <div class="cf-row">
             <label>Your Name (optional)
               <input id="cfName" type="text" maxlength="70" placeholder="e.g., Abebe Kebede" />
@@ -1319,8 +1356,12 @@
           <li><strong>Your Datasets Stay on Your Device:</strong> All statistical analysis, graphing, data editing, <code>.do</code> scripts, and file exports run locally inside the Android app. No third-party ad networks or analytics SDKs are bundled (6 core Gradle dependencies).</li>
           <li><strong>First-Party Website Visit Counts:</strong> This site records minimal first-party visit metrics (page path, approximate country from Cloudflare, device type, and referrer) to understand documentation usage. Automated search/AI crawlers are excluded.</li>
           <li><strong>In-App Help Links (<code>?uid=</code>):</strong> When you tap <em>Online Help &amp; Docs</em> or <em>Official Website</em> from inside Bahirab Stats, the link includes your app device ID (<code>?uid=</code>) so aggregate app-to-web visits appear in the developer&rsquo;s admin panel. The parameter is immediately stripped from the address bar via <code>history.replaceState</code> so copying or sharing the clean URL does not include that ID.</li>
-          <li><strong>Network-Dependent Features Only:</strong> Internet access is used strictly for license checks, live pricing sync, optional CBE FT / receipt verification, in-app support messages, and feedback submitted via the contact form.</li>
+          <li><strong>Network-Dependent Features Only:</strong> Internet access is used strictly for license checks, live pricing sync, optional CBE FT / receipt verification, in-app support messages, and feedback submitted via the <a class="req-link" href="#contact">contact form</a>.</li>
         </ul>
+        <div class="cite-box">
+          <code id="citeText">Goshu, A. A. (2026). Bahirab Stats (Version 1.0.0) [Android software]. Independent release. https://bahirabstats.software/</code>
+          <button type="button" id="copyCiteBtn" class="cite-btn">Copy Citation</button>
+        </div>
       </div>
     </div>
   </section><!-- BAHIRAB V7 PRIVACY END -->
@@ -1623,6 +1664,43 @@ document.querySelectorAll('#comparison img').forEach(function(im) {
       keepalive:true,
       body:JSON.stringify({device_id:did.slice(0,80),page:pg.slice(0,120),referrer:(document.referrer||"").slice(0,160)})
     }).catch(function(){});
+  }catch(e){}
+})();</script>
+<script>/* BAHIRAB_V7_FB_TAGS */(function(){
+  try{
+    var btns=document.querySelectorAll(".fb-chip");
+    function getTa(){
+      var c=document.getElementById("contact");
+      if(c){var t=c.querySelector("textarea");if(t)return t;}
+      return document.querySelector("textarea");
+    }
+    btns.forEach(function(b){
+      b.addEventListener("click",function(){
+        btns.forEach(function(x){x.classList.remove("active");});
+        b.classList.add("active");
+        var tag=b.getAttribute("data-tag")||"";
+        var ph=b.getAttribute("data-ph")||"";
+        var ta=getTa();
+        if(!ta)return;
+        if(ph)ta.setAttribute("placeholder",ph);
+        var val=(ta.value||"").replace(/^\[(?:Feature Request|Improvement|File Format \/ Export|Bug Report|Payment \/ Support)\]\s*/i,"");
+        ta.value=(tag?tag+" ":"")+val;
+        ta.focus();
+        try{ta.setSelectionRange(ta.value.length,ta.value.length);}catch(e){}
+      });
+    });
+    var citeBtn=document.getElementById("copyCiteBtn");
+    if(citeBtn){
+      citeBtn.addEventListener("click",function(){
+        var ct=document.getElementById("citeText");
+        if(!ct||!navigator.clipboard)return;
+        navigator.clipboard.writeText(ct.textContent.trim()).then(function(){
+          var old=citeBtn.textContent;
+          citeBtn.textContent="Copied!";
+          setTimeout(function(){citeBtn.textContent=old;},1800);
+        }).catch(function(){});
+      });
+    }
   }catch(e){}
 })();</script>
 </body>
