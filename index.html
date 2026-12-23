@@ -406,7 +406,7 @@
 
   
     /* === BAHIRAB V4 FIX & UPGRADE CSS === */
-    .hero-grid { grid-template-columns: minmax(0, 1.0fr) minmax(0, 1.0fr) !important; gap: 24px !important; }
+    .hero-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr) !important; gap: 30px !important; }
     .hero-grid > *, .terminal { min-width: 0 !important; max-width: 100% !important; }
     .term-body { overflow-x: auto !important; font-size: 0.71rem !important; line-height: 1.46 !important; white-space: pre !important; padding: 14px 14px !important; }
     #features .about-card { display: grid !important; grid-template-columns: 78px minmax(0, 1fr) !important; gap: 18px !important; align-items: center !important; padding: 20px 24px !important; }
@@ -452,6 +452,28 @@
       .contact-grid, .cf-row { grid-template-columns: 1fr; }
     }
 
+  
+    /* === BAHIRAB V5 TOP LAYOUT RESTORE === */
+    header .nav { gap: 14px !important; flex-wrap: nowrap !important; }
+    header .brand { white-space: nowrap !important; flex-shrink: 0 !important; }
+    header .nav-links { gap: 13px !important; flex-wrap: nowrap !important; align-items: center !important; }
+    header .nav-links a { white-space: nowrap !important; font-size: 0.85rem !important; }
+    header .nav-cta { white-space: nowrap !important; padding: 7px 13px !important; font-size: 0.84rem !important; flex-shrink: 0 !important; }
+    .vp-toggle { padding: 4px 9px !important; font-size: 0.74rem !important; flex-shrink: 0 !important; }
+    .hero-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr) !important; gap: 30px !important; align-items: center !important; }
+    .hero-grid > *, .terminal { min-width: 0 !important; max-width: 100% !important; }
+    .term-tabs { display: flex !important; flex-wrap: wrap !important; gap: 6px !important; }
+    .term-body { font-size: 8.9px !important; line-height: 1.46 !important; padding: 12px 12px !important; overflow-x: auto !important; white-space: pre !important; }
+    .term-body pre { margin: 0 !important; font-size: inherit !important; }
+    .cta-row { display: flex !important; flex-wrap: nowrap !important; gap: 11px !important; align-items: center !important; }
+    .cta-row > a, .cta-row .btn { white-space: nowrap !important; }
+    @media (max-width: 760px) {
+      .hero-grid { grid-template-columns: 1fr !important; gap: 22px !important; }
+      header .nav-links { flex-wrap: wrap !important; }
+      .term-body { font-size: 0.68rem !important; }
+      .cta-row { flex-wrap: wrap !important; }
+    }
+    /* === END BAHIRAB V5 === */
   </style>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Bahirab Stats">
@@ -477,9 +499,9 @@
     </a>
     <nav class="nav-links">
       <a href="#comparison" class="hide-sm">Verification</a>
-      <a href="commands.html" class="hide-sm">Help &amp; Commands (403)</a>
-      <a href="#specs" class="hide-sm">Specs &amp; Scope</a>
-      <a href="#access" class="hide-sm">Access Plans</a>
+      <a href="commands.html" class="hide-sm">Help (403)</a>
+      <a href="#specs" class="hide-sm">Scope</a>
+      <a href="#access" class="hide-sm">Pricing</a>
       <a href="#contact">Contact</a>
       <a href="#legal" class="hide-sm">Terms</a>
       <button type="button" id="viewToggleBtn" class="vp-toggle" title="Switch between Desktop View and Mobile Reading View">Mobile View</button>
@@ -533,7 +555,7 @@
           }
         </script>
         <div class="ref-link-row">
-          <a href="commands.html">Help, 770 Token Breakdown &amp; 403 Docs &rarr;</a> &nbsp;&middot;&nbsp; <a href="#specs">Specs &amp; Scope</a> &nbsp;&middot;&nbsp; <a href="#contact" style="color:inherit;text-decoration:underline;">Send Message / Feedback</a> &nbsp;&middot;&nbsp; <a href="https://t.me/BahirabStats" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Channel (@BahirabStats)</a>
+          <a href="commands.html">770 Tokens &amp; 403 Docs &rarr;</a> &nbsp;&middot;&nbsp; <a href="#specs">Specs &amp; Scope</a> &nbsp;&middot;&nbsp; <a href="#contact" style="color:inherit;text-decoration:underline;">Feedback</a> &nbsp;&middot;&nbsp; <a href="https://t.me/BahirabStats" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">@BahirabStats</a>
         </div>
         <div class="disclaimer-mini">
           Independent academic & research software; not affiliated with or endorsed by StataCorp LLC.
@@ -581,7 +603,7 @@
       </div>
       <div>
         <div class="stat-num"><a href="commands.html" style="color:inherit;text-decoration:none;">770</a></div>
-        <div class="stat-lbl">Tokens (Tokens (Commands, Aliases &amp; Functions))</div>
+        <div class="stat-lbl">Unique Engine Tokens</div>
       </div>
       <div>
         <div class="stat-num">.dta</div>
