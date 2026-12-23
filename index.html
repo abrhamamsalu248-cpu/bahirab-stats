@@ -60,15 +60,16 @@
         "name": "Abraham Amsalu Goshu",
         "alternateName": "Bahirab"
       },
-      "description": "Independent, offline Stata-compatible statistical and econometric workstation for Android (18 Kotlin files, 66,445 lines). Recognizes 770 unique tokens (310 commands, 144 abbreviations/aliases, 128 math/date/string/stat functions, 64 graph colors/styles/sizes, 119 subcommands/options/keywords, 5 built-in datasets) with 403 complete built-in help entries (360 topic sheets + 43 return codes). Not affiliated with StataCorp LLC or any university.",
+      "description": "Independent, offline Stata-compatible statistical and econometric workstation for Android (18 Kotlin files, 66,445 lines, 6 dependencies, no ad/tracker SDKs). Recognizes 770 unique tokens (310 commands, 144 aliases, 128 functions, 64 graph styles, 119 options/subcommands, 5 sample datasets) and 403 built-in help entries (360 topic sheets + 43 return codes). Native import: .dta, .xlsx, .xls, .ods, .csv, .tsv, .txt, .sav/.zsav, .json/.jsonl/.ndjson, .xml, .do & archives (.zip, .rar, .7z, .tar, .gz, .bz2, .xz). Native save/export: .dta (118 & 114/saveold), .csv, .png, .pdf, .gph, esttab text tables, .log/.smcl & .do. Not affiliated with StataCorp LLC or any university.",
       "featureList": [
-        "770 unique tokens: 310 commands, 144 aliases, 128 functions, 64 graph styles, 119 options/subcommands & 5 sample datasets",
+        "770 unique engine tokens (310 commands, 144 aliases, 128 functions, 64 graph styles, 119 options, 5 sample datasets)",
         "403 complete built-in help entries (360 topics + 43 return codes)",
-        "Native offline Kotlin engine (18 files, 66,445 lines; no Python, R, or Termux required)",
-        "Direct import of .dta, .xlsx, .xls, .csv, .tsv, .sav, .sas7bdat, .rds, .json, and compressed archives",
-        "Verified to 7 significant digits on NIST Longley (1967) OLS, VIF, Durbin-Watson & Breusch-Godfrey",
-        "Export to .dta, .pdf, .xlsx, .tex, and .png plus publication tables (eststo, esttab, outreg2)",
-        "3-day free trial; Telebirr & CBE payments with optional FT auto-unlock and direct @Bahirab19 / @BahirabStats support"
+        "Native offline Kotlin engine (18 files, 66,445 lines, 6 Gradle dependencies, no ad/tracker SDKs)",
+        "Native import: .dta, .xlsx, .xls, .ods, .csv, .tsv, .txt, .sav/.zsav, .json/.jsonl/.ndjson, .xml, .do, .zip, .rar, .7z, .tar, .gz, .bz2, .xz",
+        "Native save/export: .dta (format 118 & 114/saveold), .csv, .png, .pdf, .gph, UTF-8 esttab tables, .log/.smcl & .do",
+        "No hard-coded small row cap (android:largeHeap=true + chunked/streaming readers; practical scale depends on device RAM, columns & command)",
+        "Built-in community estimators run without ssc install (reghdfe, ivreghdfe, xtabond2, csdid, rdrobust, synth, esttab, outreg2, coefplot)",
+        "3-day free trial; Telebirr & CBE (optional FT auto-verify) in Ethiopia; geo-aware international options (TRC20/BEP20 server hooks; direct arrangement via @Bahirab19)"
       ],
       "offers": {
         "@type": "AggregateOffer",
@@ -124,6 +125,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "All 403 help entries are published at https://bahirabstats.software/commands.html and https://bahirabstats.software/help_docs.json."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can international users outside Ethiopia pay for Bahirab Stats?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The license server includes geo-aware international payment routing with USDT (TRC20/BEP20) verification hooks. When USD plans or international methods are active on the server they appear automatically inside the app for users outside Ethiopia. Users can also contact @Bahirab19 on Telegram or abrahamamsalu211@gmail.com for direct international payment instructions and current USD pricing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many observations can Bahirab Stats load and which file formats can it open vs. export?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no small hard-coded row cap in StataDataset.kt or StataFileIO.kt; the app enables android:largeHeap=true and uses chunked/streaming readers (including streaming SPSS .sav/.zsav input). Practical capacity depends on device RAM, variable count, string lengths, and estimator complexity (typically thousands to tens of thousands—and on higher-RAM devices, low hundreds of thousands—of rows comfortably). Native import covers .dta, .xlsx, .xls, .ods, .csv, .tsv, .txt, .sav/.zsav, .json/.jsonl/.ndjson, .xml, .do, and archives (.zip, .rar, .7z, .tar, .gz, .bz2, .xz). Native save/export covers .dta (format 118 and 114/saveold), .csv, .png, .pdf, .gph, UTF-8 esttab tables, .log/.smcl, and .do."
           }
         }
       ]
@@ -453,6 +470,40 @@
     }
 
   
+    
+    /* === BAHIRAB V6 TRUST, IO, COMMANDS & INTL CSS === */
+    .io-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .io-card { background: #F8FAFC; border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .io-open { border-top: 4px solid #0D9488; }
+    .io-save { border-top: 4px solid #0F294A; }
+    .io-badge { display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 999px; background: #CCFBF1; color: #115E59; margin-bottom: 8px; }
+    .io-badge-save { background: #DBEAFE; color: #1E3A8A; }
+    .io-card h3 { margin: 0 0 10px; font-size: 1.08rem; color: #0F294A; }
+    .io-list { margin: 0; padding-left: 18px; font-size: 0.89rem; color: #334155; line-height: 1.6; display: flex; flex-direction: column; gap: 6px; }
+    .io-note { margin: 14px 0 0; padding: 10px 12px; border-radius: 9px; background: #FEFCE8; border: 1px solid #FDE68A; font-size: 0.82rem; color: #713F12; line-height: 1.5; }
+    .io-note.io-road { background: #EFF6FF; border-color: #BFDBFE; color: #1E3A8A; }
+    .dom-wrap { margin-top: 22px; background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(15,41,74,.04); }
+    .dom-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 13px 18px; background: #0F294A; color: #fff; font-size: 0.93rem; }
+    .dom-head span { color: #99F6E4; font-size: 0.82rem; }
+    .dom-head code { color: #fff; background: rgba(255,255,255,0.14); padding: 1px 5px; border-radius: 4px; }
+    .dom-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; padding: 16px; }
+    .dom-card { background: #F8FAFC; border: 1px solid var(--border); border-radius: 11px; padding: 14px; }
+    .dom-card h3 { margin: 0 0 9px; font-size: 0.94rem; color: #0F294A; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .dom-cnt { font-size: 0.72rem; background: #DBEAFE; color: #1E3A8A; padding: 2px 7px; border-radius: 999px; font-weight: 800; }
+    .dom-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .cmd-pill-link, .cmd-pill-plain { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.74rem; padding: 2px 7px; border-radius: 5px; text-decoration: none; }
+    .cmd-pill-link { background: #F0FDFA; color: #0F766E; border: 1px solid #99F6E4; font-weight: 600; }
+    .cmd-pill-link:hover { background: #CCFBF1; }
+    .cmd-pill-plain { background: #F1F5F9; color: #475569; border: 1px solid #E2E8F0; }
+    .intl-always { display: block !important; margin-top: 14px; padding: 15px 17px; background: #EFF6FF; border: 1px solid #93C5FD; border-radius: 12px; color: #1E3A8A; }
+    .intl-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.94rem; }
+    .intl-pill { font-size: 0.73rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #1E40AF; color: #fff; }
+    .intl-meta { display: flex; flex-direction: column; gap: 5px; font-size: 0.87rem; color: #1E3A8A; padding-top: 6px; border-top: 1px solid #BFDBFE; }
+    .intl-meta a { color: #0F294A; }
+    @media (max-width: 760px) {
+      .io-grid { grid-template-columns: 1fr; }
+    }
+
     /* === BAHIRAB V5 TOP LAYOUT RESTORE === */
     header .nav { gap: 14px !important; flex-wrap: nowrap !important; }
     header .brand { white-space: nowrap !important; flex-shrink: 0 !important; }
@@ -479,14 +530,14 @@
   <meta property="og:site_name" content="Bahirab Stats">
   <meta property="og:url" content="https://bahirabstats.software/">
   <meta property="og:title" content="Bahirab Stats — Full Econometric & Statistical Lab on Android">
-  <meta property="og:description" content="Open .dta, Excel, CSV & SPSS files from Telegram, run 700+ Stata commands offline, and export publication-ready esttab tables & graphs on your phone.">
+  <meta property="og:description" content="Open .dta, Excel, CSV & SPSS files from Telegram, run 770 Stata-compatible tokens (403 help docs) offline, and export publication-ready esttab tables & graphs on your phone.">
   <meta property="og:image" content="https://bahirabstats.software/screenshots/longley_landscape.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Bahirab Stats — Offline Econometrics Workstation for Android">
-  <meta name="twitter:description" content="Run 700+ Stata-compatible commands, panel/IV regressions & .do scripts offline on Android. Verified to 7 digits against Official Stata.">
+  <meta name="twitter:description" content="Run 770 Stata-compatible tokens (403 help docs), panel/IV regressions & .do scripts offline on Android. Verified to 7 digits against Official Stata.">
   <meta name="twitter:image" content="https://bahirabstats.software/screenshots/longley_landscape.jpg">
 </head>
 <body>
@@ -566,7 +617,7 @@
     <span class="badge-playstore">Google Play Store Release Coming Soon</span>
   </div>
   <div class="apk-meta-line">
-    <strong>Security &amp; Privacy Guarantee:</strong> Offline local computation for all statistical analysis • Zero ads or trackers • Directly signed by Abraham Amsalu Goshu (Android 5.0+ (minSdk 21, targetSdk 34)).
+    <strong>Verified Build &amp; Privacy:</strong> On-device analysis • No ad/tracker SDKs (6 core deps) • Signed by Abraham Amsalu Goshu (Android 5.0+ (minSdk 21, targetSdk 34)).
   </div>
 </div>
 
@@ -610,8 +661,8 @@
         <div class="stat-lbl">Native Read & Export Engine</div>
       </div>
       <div>
-        <div class="stat-num">36+</div>
-        <div class="stat-lbl">Direct 'Open With' Extensions</div>
+        <div class="stat-num">36</div>
+        <div class="stat-lbl">Android 'Open With' Extensions</div>
       </div>
     </div>
   </div>
@@ -678,35 +729,43 @@
   <section id="formats" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
     <div class="container">
       <div class="sec-head">
-        <h2>Seamless Multi-Format Data Engine</h2>
-        <p>
-          Tap any dataset in Telegram, WhatsApp, or your File Manager and choose "Open with Bahirab Stats".
-        </p>
+        <h2>Supported Files: What You Can Open vs. Save / Export</h2>
+        <p>Verified directly against <code>StataFileIO.kt</code>, <code>StataGraphView.kt</code>, <code>StataCommandProcessor.kt</code>, and <code>MainActivity.kt</code> — clear about what is native in v1.0.0 and what is planned next.</p>
       </div>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Stata & Scripts</h3>
-          <p>Binary and XML parser for classic and modern Stata datasets plus .do script execution.</p>
-          <div class="tag-list">
-            <span class="tag">.dta</span><span class="tag">.do</span><span class="tag">.ado</span>
-          </div>
+
+      <div class="io-grid">
+        <div class="io-card io-open">
+          <div class="io-badge">NATIVE IMPORT / OPEN (VERIFIED IN CODE)</div>
+          <h3>Datasets, Spreadsheets &amp; Archives You Can Open</h3>
+          <ul class="io-list">
+            <li><strong>Stata Datasets:</strong> Classic &amp; modern <code>.dta</code> (direct binary parser) via <code>use</code> or "Open with".</li>
+            <li><strong>Spreadsheets:</strong> Excel <code>.xlsx</code> (OOXML), legacy <code>.xls</code> (BIFF8, SpreadsheetML XML &amp; HTML-table XLS), and OpenDocument <code>.ods</code>.</li>
+            <li><strong>Delimited Text &amp; Structured Data:</strong> <code>.csv</code>, <code>.tsv</code>, <code>.txt</code>, <code>.json</code>, <code>.jsonl</code>, <code>.ndjson</code>, and <code>.xml</code>.</li>
+            <li><strong>SPSS Datasets:</strong> <code>.sav</code> and compressed <code>.zsav</code> (streaming reader designed for large files on disk).</li>
+            <li><strong>Compressed Archives (nested up to 4 levels):</strong> <code>.zip</code>, <code>.rar</code> (RAR4 &amp; RAR5), <code>.7z</code>, <code>.tar</code>, <code>.gz</code> / <code>.gzip</code> / <code>.tgz</code>, <code>.bz2</code> / <code>.tbz2</code>, and <code>.xz</code> / <code>.txz</code>.</li>
+            <li><strong>Scripts &amp; Logs:</strong> <code>.do</code> script execution in the Do-file Editor.</li>
+          </ul>
+          <p class="io-note">
+            <strong>Transparency note on Android intent filters:</strong> <code>AndroidManifest.xml</code> registers 36 file extensions for Android "Open with" routing. Extensions such as <code>.sas7bdat</code>, <code>.xpt</code>, <code>.rds</code>, <code>.rdata</code>, <code>.por</code>, <code>.xlsm</code>, <code>.xlsb</code>, <code>.dat</code>, <code>.raw</code>, and <code>.ado</code> do <em>not</em> yet have dedicated binary parsers in v1.0.0 — convert SAS/R/macro-Excel files to <code>.dta</code>, <code>.csv</code>, or <code>.xlsx</code> before opening.
+          </p>
         </div>
-        <div class="card">
-          <h3>Spreadsheets & Text</h3>
-          <p>Automatic header detection, variable sanitization, and string/numeric type inference.</p>
-          <div class="tag-list">
-            <span class="tag">.xlsx</span><span class="tag">.xls</span><span class="tag">.ods</span>
-            <span class="tag">.csv</span><span class="tag">.tsv</span><span class="tag">.txt</span><span class="tag">.dat</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>SPSS, SAS, R & Archives</h3>
-          <p>Direct extraction and conversion from statistical packages and compressed archives.</p>
-          <div class="tag-list">
-            <span class="tag">.sav / .zsav</span><span class="tag">.sas7bdat / .xpt</span>
-            <span class="tag">.rds / .rdata</span><span class="tag">.json / .xml</span>
-            <span class="tag">.zip / .rar / .7z / .gz</span>
-          </div>
+
+        <div class="io-card io-save">
+          <div class="io-badge io-badge-save">NATIVE SAVE / EXPORT (VERIFIED IN CODE)</div>
+          <h3>What You Can Save &amp; Export Today (v1.0.0)</h3>
+          <ul class="io-list">
+            <li><strong>Stata 18 Dataset (<code>.dta</code> format 118):</strong> via <code>save</code> or <em>File → Save Dataset As</em>.</li>
+            <li><strong>Stata 11–13 Dataset (<code>.dta</code> format 114):</strong> via <code>saveold</code> or <em>Save Dataset As</em> for older Stata compatibility.</li>
+            <li><strong>CSV Spreadsheet (<code>.csv</code>):</strong> via <code>export delimited</code>, <code>outsheet</code>, or <em>Save Dataset As</em>.</li>
+            <li><strong>Graphs as PNG (<code>.png</code>):</strong> Save As separate file or Quick Save directly to your Gallery.</li>
+            <li><strong>Graphs as Vector PDF (<code>.pdf</code>):</strong> Save As separate document via the Graph viewer.</li>
+            <li><strong>Stata Graph Metadata (<code>.gph</code>):</strong> Save As graph metadata file.</li>
+            <li><strong>Regression Tables (UTF-8 text):</strong> <code>esttab ... using &lt;filename&gt;</code> writes the formatted table to your working folder (e.g., <code>.txt</code>, <code>.csv</code>, or <code>.tex</code> text).</li>
+            <li><strong>Session Logs &amp; Scripts:</strong> <code>log using session.log</code> (<code>.log</code> / <code>.smcl</code>) and <code>.do</code> script saving from the Do-file Editor.</li>
+          </ul>
+          <p class="io-note io-road">
+            <strong>Planned Save/Export Additions (not yet native in v1.0.0):</strong> Direct Excel dataset export (<code>export excel</code> / <code>.xlsx</code>), tab-delimited (<code>.tsv</code>) picker option, native <code>.docx</code>/<code>.rtf</code>/<code>.pdf</code> table writers (<code>putexcel</code> / <code>putdocx</code> / <code>putpdf</code>), and SPSS <code>.sav</code> export. Until added, save to <code>.csv</code> or <code>.dta</code> (format 118/114) and open directly in Excel, Stata, R, or SPSS.
+          </p>
         </div>
       </div>
     </div>
@@ -741,6 +800,15 @@
     </table>
   </div>
 </div>
+      
+      <!-- BAHIRAB V6 COMMAND HIGHLIGHTS -->
+      <div class="dom-wrap"><div class="dom-head"><strong>Flagship Commands Already Built Into Bahirab Stats</strong><span>Click any highlighted command to open its exact in-app help sheet (no <code>ssc install</code> required)</span></div><div class="dom-grid"><div class="dom-card"><h3>Regression, IV &amp; Limited Dependent <span class="dom-cnt">32</span></h3><div class="dom-pills"><a class="cmd-pill-link" href="commands.html#help-regress">regress</a><a class="cmd-pill-link" href="commands.html#help-ivregress">ivregress</a><a class="cmd-pill-link" href="commands.html#help-areg">areg</a><a class="cmd-pill-link" href="commands.html#help-qreg">qreg</a><a class="cmd-pill-link" href="commands.html#help-iqreg">iqreg</a><a class="cmd-pill-link" href="commands.html#help-sqreg">sqreg</a><a class="cmd-pill-link" href="commands.html#help-rreg">rreg</a><a class="cmd-pill-link" href="commands.html#help-logit">logit</a><a class="cmd-pill-link" href="commands.html#help-logistic">logistic</a><a class="cmd-pill-link" href="commands.html#help-probit">probit</a><a class="cmd-pill-link" href="commands.html#help-ologit">ologit</a><a class="cmd-pill-link" href="commands.html#help-oprobit">oprobit</a><a class="cmd-pill-link" href="commands.html#help-mlogit">mlogit</a><a class="cmd-pill-link" href="commands.html#help-clogit">clogit</a><a class="cmd-pill-link" href="commands.html#help-biprobit">biprobit</a><a class="cmd-pill-link" href="commands.html#help-ivprobit">ivprobit</a><a class="cmd-pill-link" href="commands.html#help-tobit">tobit</a><a class="cmd-pill-link" href="commands.html#help-ivtobit">ivtobit</a><a class="cmd-pill-link" href="commands.html#help-poisson">poisson</a><a class="cmd-pill-link" href="commands.html#help-nbreg">nbreg</a><a class="cmd-pill-link" href="commands.html#help-zip">zip</a><a class="cmd-pill-link" href="commands.html#help-zinb">zinb</a><a class="cmd-pill-link" href="commands.html#help-glm">glm</a><a class="cmd-pill-link" href="commands.html#help-fracreg">fracreg</a><a class="cmd-pill-link" href="commands.html#help-heckman">heckman</a><a class="cmd-pill-link" href="commands.html#help-nl">nl</a><a class="cmd-pill-link" href="commands.html#help-sureg">sureg</a><a class="cmd-pill-link" href="commands.html#help-reg3">reg3</a><a class="cmd-pill-link" href="commands.html#help-margins">margins</a><a class="cmd-pill-link" href="commands.html#help-lincom">lincom</a><a class="cmd-pill-link" href="commands.html#help-nlcom">nlcom</a><a class="cmd-pill-link" href="commands.html#help-test">test</a></div></div>
+<div class="dom-card"><h3>Causal Inference &amp; Policy Evaluation <span class="dom-cnt">14</span></h3><div class="dom-pills"><a class="cmd-pill-link" href="commands.html#help-csdid">csdid</a><a class="cmd-pill-link" href="commands.html#help-did_imputation">did_imputation</a><a class="cmd-pill-link" href="commands.html#help-eventdd">eventdd</a><a class="cmd-pill-link" href="commands.html#help-didregress">didregress</a><a class="cmd-pill-link" href="commands.html#help-xtdidregress">xtdidregress</a><a class="cmd-pill-link" href="commands.html#help-rdrobust">rdrobust</a><a class="cmd-pill-link" href="commands.html#help-rdbwselect">rdbwselect</a><a class="cmd-pill-link" href="commands.html#help-synth">synth</a><a class="cmd-pill-link" href="commands.html#help-teffects">teffects</a><a class="cmd-pill-link" href="commands.html#help-psmatch2">psmatch2</a><a class="cmd-pill-link" href="commands.html#help-psmatch">psmatch</a><a class="cmd-pill-link" href="commands.html#help-etregress">etregress</a><a class="cmd-pill-link" href="commands.html#help-boottest">boottest</a><a class="cmd-pill-link" href="commands.html#help-boottest">wildbootstrap</a></div></div>
+<div class="dom-card"><h3>Panel Data &amp; Dynamic GMM <span class="dom-cnt">29</span></h3><div class="dom-pills"><a class="cmd-pill-link" href="commands.html#help-xtset">xtset</a><a class="cmd-pill-link" href="commands.html#help-xtreg">xtreg</a><a class="cmd-pill-link" href="commands.html#help-reghdfe">reghdfe</a><a class="cmd-pill-link" href="commands.html#help-ivreghdfe">ivreghdfe</a><a class="cmd-pill-link" href="commands.html#help-xtabond">xtabond</a><a class="cmd-pill-link" href="commands.html#help-xtabond2">xtabond2</a><a class="cmd-pill-link" href="commands.html#help-xtdpdsys">xtdpdsys</a><a class="cmd-pill-link" href="commands.html#help-xtscc">xtscc</a><a class="cmd-pill-link" href="commands.html#help-xtpcse">xtpcse</a><a class="cmd-pill-link" href="commands.html#help-xtgee">xtgee</a><a class="cmd-pill-link" href="commands.html#help-xtivreg">xtivreg</a><a class="cmd-pill-link" href="commands.html#help-xtregar">xtregar</a><a class="cmd-pill-link" href="commands.html#help-xtmixed">xtmixed</a><a class="cmd-pill-link" href="commands.html#help-mixed">mixed</a><a class="cmd-pill-link" href="commands.html#help-xtlogit">xtlogit</a><a class="cmd-pill-link" href="commands.html#help-xtprobit">xtprobit</a><a class="cmd-pill-link" href="commands.html#help-xtpoisson">xtpoisson</a><a class="cmd-pill-link" href="commands.html#help-xtnbreg">xtnbreg</a><a class="cmd-pill-link" href="commands.html#help-xttobit">xttobit</a><a class="cmd-pill-link" href="commands.html#help-xtpedroni">xtpedroni</a><a class="cmd-pill-link" href="commands.html#help-xtwest">xtwest</a><a class="cmd-pill-link" href="commands.html#help-xtunitroot">xtunitroot</a><a class="cmd-pill-link" href="commands.html#help-xtcsd">xtcsd</a><a class="cmd-pill-link" href="commands.html#help-xtserial">xtserial</a><a class="cmd-pill-link" href="commands.html#help-xttest0">xttest0</a><a class="cmd-pill-link" href="commands.html#help-xttest3">xttest3</a><a class="cmd-pill-link" href="commands.html#help-xtdes">xtdes</a><a class="cmd-pill-link" href="commands.html#help-xtsum">xtsum</a><a class="cmd-pill-link" href="commands.html#help-xttab">xttab</a></div></div>
+<div class="dom-card"><h3>Time Series &amp; Macro-Finance <span class="dom-cnt">31</span></h3><div class="dom-pills"><a class="cmd-pill-link" href="commands.html#help-tsset">tsset</a><a class="cmd-pill-link" href="commands.html#help-tsreport">tsreport</a><a class="cmd-pill-link" href="commands.html#help-tsfilter">tsfilter</a><a class="cmd-pill-link" href="commands.html#help-ardl">ardl</a><a class="cmd-pill-link" href="commands.html#help-ectest">ectest</a><a class="cmd-pill-link" href="commands.html#help-var">var</a><a class="cmd-pill-link" href="commands.html#help-vec">vec</a><a class="cmd-pill-link" href="commands.html#help-vecrank">vecrank</a><a class="cmd-pill-link" href="commands.html#help-fevd">fevd</a><a class="cmd-pill-link" href="commands.html#help-irf">irf</a><a class="cmd-pill-link" href="commands.html#help-vargranger">vargranger</a><a class="cmd-pill-link" href="commands.html#help-varsoc">varsoc</a><a class="cmd-pill-link" href="commands.html#help-varlmar">varlmar</a><a class="cmd-pill-link" href="commands.html#help-varnorm">varnorm</a><a class="cmd-pill-link" href="commands.html#help-varstable">varstable</a><a class="cmd-pill-link" href="commands.html#help-veclmar">veclmar</a><a class="cmd-pill-link" href="commands.html#help-vecnorm">vecnorm</a><a class="cmd-pill-link" href="commands.html#help-vecstable">vecstable</a><a class="cmd-pill-link" href="commands.html#help-arima">arima</a><a class="cmd-pill-link" href="commands.html#help-arch">arch</a><a class="cmd-pill-link" href="commands.html#help-mgarch">mgarch</a><a class="cmd-pill-link" href="commands.html#help-mswitch">mswitch</a><a class="cmd-pill-link" href="commands.html#help-newey">newey</a><a class="cmd-pill-link" href="commands.html#help-prais">prais</a><a class="cmd-pill-link" href="commands.html#help-dfuller">dfuller</a><a class="cmd-pill-link" href="commands.html#help-dfgls">dfgls</a><a class="cmd-pill-link" href="commands.html#help-pperron">pperron</a><a class="cmd-pill-link" href="commands.html#help-kpss">kpss</a><a class="cmd-pill-link" href="commands.html#help-wntestq">wntestq</a><a class="cmd-pill-link" href="commands.html#help-corrgram">corrgram</a><a class="cmd-pill-link" href="commands.html#help-fcast">fcast</a></div></div>
+<div class="dom-card"><h3>Diagnostics &amp; Postestimation <span class="dom-cnt">22</span></h3><div class="dom-pills"><a class="cmd-pill-link" href="commands.html#help-predict">predict</a><a class="cmd-pill-link" href="commands.html#help-estat">estat</a><a class="cmd-pill-link" href="commands.html#help-hettest">hettest</a><a class="cmd-pill-link" href="commands.html#help-imtest">imtest</a><a class="cmd-pill-link" href="commands.html#help-whitetst">whitetst</a><a class="cmd-pill-link" href="commands.html#help-ovtest">ovtest</a><a class="cmd-pill-link" href="commands.html#help-linktest">linktest</a><a class="cmd-pill-link" href="commands.html#help-bgodfrey">bgodfrey</a><a class="cmd-pill-link" href="commands.html#help-dwatson">dwatson</a><a class="cmd-pill-link" href="commands.html#help-durbinalt">durbinalt</a><a class="cmd-pill-link" href="commands.html#help-archlm">archlm</a><a class="cmd-pill-link" href="commands.html#help-hausman">hausman</a><a class="cmd-pill-link" href="commands.html#help-suest">suest</a><a class="cmd-pill-link" href="commands.html#help-lstat">lstat</a><a class="cmd-pill-link" href="commands.html#help-lroc">lroc</a><a class="cmd-pill-link" href="commands.html#help-roctab">roctab</a><a class="cmd-pill-link" href="commands.html#help-roccomp">roccomp</a><a class="cmd-pill-link" href="commands.html#help-sktest">sktest</a><a class="cmd-pill-link" href="commands.html#help-swilk">swilk</a><a class="cmd-pill-link" href="commands.html#help-sfrancia">sfrancia</a><a class="cmd-pill-link" href="commands.html#help-sargan">sargan</a><a class="cmd-pill-link" href="commands.html#help-abond">abond</a></div></div>
+<div class="dom-card"><h3>Data Management, Survey, SEM &amp; Simulation <span class="dom-cnt">52</span></h3><div class="dom-pills"><a class="cmd-pill-link" href="commands.html#help-use">use</a><a class="cmd-pill-link" href="commands.html#help-import">import</a><a class="cmd-pill-link" href="commands.html#help-save">save</a><a class="cmd-pill-link" href="commands.html#help-save">saveold</a><a class="cmd-pill-link" href="commands.html#help-export">export</a><a class="cmd-pill-link" href="commands.html#help-append">append</a><a class="cmd-pill-link" href="commands.html#help-merge">merge</a><a class="cmd-pill-link" href="commands.html#help-reshape">reshape</a><a class="cmd-pill-link" href="commands.html#help-collapse">collapse</a><a class="cmd-pill-link" href="commands.html#help-generate">gen</a><a class="cmd-pill-link" href="commands.html#help-egen">egen</a><a class="cmd-pill-link" href="commands.html#help-replace">replace</a><a class="cmd-pill-link" href="commands.html#help-recode">recode</a><a class="cmd-pill-link" href="commands.html#help-destring">destring</a><a class="cmd-pill-link" href="commands.html#help-tostring">tostring</a><a class="cmd-pill-link" href="commands.html#help-encode">encode</a><a class="cmd-pill-link" href="commands.html#help-decode">decode</a><a class="cmd-pill-link" href="commands.html#help-drop">drop</a><a class="cmd-pill-link" href="commands.html#help-keep">keep</a><a class="cmd-pill-link" href="commands.html#help-sort">sort</a><a class="cmd-pill-link" href="commands.html#help-gsort">gsort</a><a class="cmd-pill-link" href="commands.html#help-duplicates">duplicates</a><a class="cmd-pill-link" href="commands.html#help-isid">isid</a><a class="cmd-pill-link" href="commands.html#help-describe">describe</a><a class="cmd-pill-link" href="commands.html#help-codebook">codebook</a><a class="cmd-pill-link" href="commands.html#help-summarize">summarize</a><a class="cmd-pill-link" href="commands.html#help-tabulate">tabulate</a><a class="cmd-pill-link" href="commands.html#help-tabstat">tabstat</a><a class="cmd-pill-link" href="commands.html#help-pwcorr">pwcorr</a><a class="cmd-pill-link" href="commands.html#help-ttest">ttest</a><a class="cmd-pill-link" href="commands.html#help-anova">anova</a><a class="cmd-pill-link" href="commands.html#help-oneway">oneway</a><a class="cmd-pill-link" href="commands.html#help-svyset">svyset</a><span class="cmd-pill-plain">svy</span><a class="cmd-pill-link" href="commands.html#help-stset">stset</a><a class="cmd-pill-link" href="commands.html#help-stcox">stcox</a><a class="cmd-pill-link" href="commands.html#help-streg">streg</a><a class="cmd-pill-link" href="commands.html#help-stcrreg">stcrreg</a><a class="cmd-pill-link" href="commands.html#help-sem">sem</a><a class="cmd-pill-link" href="commands.html#help-gsem">gsem</a><a class="cmd-pill-link" href="commands.html#help-pca">pca</a><a class="cmd-pill-link" href="commands.html#help-factor">factor</a><a class="cmd-pill-link" href="commands.html#help-rotate">rotate</a><a class="cmd-pill-link" href="commands.html#help-manova">manova</a><a class="cmd-pill-link" href="commands.html#help-discrim">discrim</a><a class="cmd-pill-link" href="commands.html#help-mds">mds</a><a class="cmd-pill-link" href="commands.html#help-alpha">alpha</a><a class="cmd-pill-link" href="commands.html#help-power">power</a><a class="cmd-pill-link" href="commands.html#help-bootstrap">bootstrap</a><a class="cmd-pill-link" href="commands.html#help-jackknife">jackknife</a><a class="cmd-pill-link" href="commands.html#help-permute">permute</a><a class="cmd-pill-link" href="commands.html#help-simulate">simulate</a></div></div>
+<div class="dom-card"><h3>Graphics, Tables &amp; Scripting <span class="dom-cnt">41</span></h3><div class="dom-pills"><a class="cmd-pill-link" href="commands.html#help-twoway">twoway</a><a class="cmd-pill-link" href="commands.html#help-scatter">scatter</a><a class="cmd-pill-link" href="commands.html#help-line">line</a><a class="cmd-pill-link" href="commands.html#help-connected">connected</a><a class="cmd-pill-link" href="commands.html#help-tsline">tsline</a><a class="cmd-pill-link" href="commands.html#help-xtline">xtline</a><a class="cmd-pill-link" href="commands.html#help-lfit">lfit</a><a class="cmd-pill-link" href="commands.html#help-qfit">qfit</a><a class="cmd-pill-link" href="commands.html#help-histogram">histogram</a><a class="cmd-pill-link" href="commands.html#help-kdensity">kdensity</a><a class="cmd-pill-link" href="commands.html#help-bar">bar</a><span class="cmd-pill-plain">box</span><a class="cmd-pill-link" href="commands.html#help-dotplot">dotplot</a><a class="cmd-pill-link" href="commands.html#help-area">area</a><a class="cmd-pill-link" href="commands.html#help-spike">spike</a><span class="cmd-pill-plain">pie</span><a class="cmd-pill-link" href="commands.html#help-rvfplot">rvfplot</a><a class="cmd-pill-link" href="commands.html#help-avplot">avplot</a><a class="cmd-pill-link" href="commands.html#help-cprplot">cprplot</a><a class="cmd-pill-link" href="commands.html#help-lvr2plot">lvr2plot</a><a class="cmd-pill-link" href="commands.html#help-marginsplot">marginsplot</a><a class="cmd-pill-link" href="commands.html#help-coefplot">coefplot</a><a class="cmd-pill-link" href="commands.html#help-ac">ac</a><a class="cmd-pill-link" href="commands.html#help-pac">pac</a><a class="cmd-pill-link" href="commands.html#help-eststo">eststo</a><a class="cmd-pill-link" href="commands.html#help-esttab">esttab</a><a class="cmd-pill-link" href="commands.html#help-estout">estout</a><a class="cmd-pill-link" href="commands.html#help-outreg2">outreg2</a><a class="cmd-pill-link" href="commands.html#help-estimates">estimates</a><a class="cmd-pill-link" href="commands.html#help-foreach">foreach</a><a class="cmd-pill-link" href="commands.html#help-forvalues">forvalues</a><a class="cmd-pill-link" href="commands.html#help-while">while</a><a class="cmd-pill-link" href="commands.html#help-if">if</a><a class="cmd-pill-link" href="commands.html#help-else">else</a><a class="cmd-pill-link" href="commands.html#help-capture">capture</a><a class="cmd-pill-link" href="commands.html#help-quietly">quietly</a><a class="cmd-pill-link" href="commands.html#help-noisily">noisily</a><a class="cmd-pill-link" href="commands.html#help-program">program</a><a class="cmd-pill-link" href="commands.html#help-matrix">matrix</a><a class="cmd-pill-link" href="commands.html#help-return">return</a><a class="cmd-pill-link" href="commands.html#help-ereturn">ereturn</a></div></div></div></div>
       <div style="margin-top:14px;text-align:center;">
         <a href="commands.html" class="btn-ghost">Open Full Interactive Help Viewer (403 Topics) →</a>
         <a href="commands_audit.json" class="btn-ghost" style="margin-left:8px;">Inspect Raw Audit JSON →</a>
@@ -847,7 +915,19 @@
       </div>
 
       <div class="live-note"><strong>Current in-app payment note:</strong> <span id="liveNoteText">Send payment via Telebirr or CBE and attach your receipt screenshot. Entering the FT / Transaction Ref is optional — for CBE, entering FT... unlocks automatically right away!</span></div>
-      <div class="intl-box" id="intlPricingBox"><strong>International Payment Options (detected outside Ethiopia):</strong> <span id="intlMethodsText"></span></div>
+      <!-- BAHIRAB INTL START --><div class="intl-always" id="intlPricingBox">
+        <div class="intl-head">
+          <strong>International Users (Outside Ethiopia) — Payment &amp; Access</strong>
+          <span class="intl-pill" id="intlStatusPill">Available via Direct Request</span>
+        </div>
+        <p style="margin:6px 0 8px;font-size:0.9rem;color:#1E3A8A;line-height:1.55;">
+          Bahirab Stats uses geo-aware licensing: users connecting from outside Ethiopia automatically see international payment options inside the app (the license server already includes <strong>USDT TRC20 / BEP20</strong> verification hooks alongside manual review). Wallet addresses and payment accounts stay inside the official app or direct support so users receive current verified details.
+        </p>
+        <div class="intl-meta">
+          <span><strong>Current USD Rates:</strong> <span id="intlUsdText">Quoted directly on request (displayed dynamically here once USD tiers are published on the live server).</span></span>
+          <span id="intlMethodsLine"><strong>How to activate from abroad:</strong> Open the app outside Ethiopia to view active methods, or message <a href="https://t.me/Bahirab19" target="_blank" rel="noopener"><strong>@Bahirab19</strong></a> / <a href="mailto:abrahamamsalu211@gmail.com"><strong>abrahamamsalu211@gmail.com</strong></a> for Binance / USDT or direct international arrangements.</span>
+        </div>
+      </div><!-- BAHIRAB INTL END -->
 
       <div class="pay-grid">
         <div class="pay-step"><span class="ps-num">1</span><h3>Choose Plan &amp; Pay In-App</h3><p>Open the License screen in <strong>Bahirab Stats</strong>, select a plan, and transfer to the active account displayed inside the app (<strong>Telebirr</strong> or <strong>CBE</strong> for Ethiopian users; additional options appear automatically outside Ethiopia).</p></div>
@@ -931,7 +1011,7 @@
 
         <div class="card">
           <h3>Bahirab Stats Output (Android Offline Engine)</h3>
-          <p style="margin-bottom:10px;">Identical commands executed locally on Android (<code>longley_benchmark.csv</code>)</p>
+          <p style="margin-bottom:10px;">Same commands executed locally on Android (<code>longley_benchmark.csv</code>)</p>
           <div class="term-body" style="background:#0F172A; color:#E2E8F0; padding:14px; min-height:265px; border-radius:10px; font-size:0.75rem; line-height:1.45; overflow-x:auto; white-space:pre;">. regress TOTEMP GNPDEFL GNP UNEMP ARMED POP YEAR
 
   Number of obs =      16    F(6, 9)       =  330.29
@@ -979,7 +1059,7 @@
         <div class="card" data-cat="estimation" style="padding:14px;">
           <img src="screenshots/longley_summary_pwcorr.jpg" alt="Descriptive Statistics and Pairwise Correlation with Significance" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
           <h3>2. Summary Stats &amp; Pairwise Correlations</h3>
-          <p><code>summarize</code> and <code>pwcorr TOTEMP GNP UNEMP POP, sig</code> displaying exact means, standard deviations, and p-values.</p>
+          <p><code>summarize</code> and <code>pwcorr TOTEMP GNP UNEMP POP, sig</code> displaying means, standard deviations, and p-values.</p>
         </div>
 
         <div class="card" data-cat="estimation" style="padding:14px;">
@@ -1003,7 +1083,7 @@
         <div class="card" data-cat="graphs" style="padding:14px;">
           <img src="screenshots/export_scatter_lfit.png" alt="Exported PNG Twoway Scatter and Fitted OLS Line" onerror="this.style.display='none'" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;">
           <h3>6. Twoway Scatter &amp; OLS Fitted Line (.PNG Export)</h3>
-          <p>Generated with <code>twoway (scatter TOTEMP GNP) (lfit TOTEMP GNP)</code> and exported at full desktop resolution.</p>
+          <p>Generated with <code>twoway (scatter TOTEMP GNP) (lfit TOTEMP GNP)</code> and exported cleanly to PNG and vector PDF.</p>
         </div>
 
         <div class="card" data-cat="editors" style="padding:14px;">
@@ -1030,39 +1110,40 @@
   <section id="specs" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
     <div class="container">
       <div class="sec-head">
-        <h2>System Requirements, Technical Scope &amp; Changelog</h2>
-        <p>Verified specs from the actual v1.0.0 Kotlin codebase — clear about what runs natively on your phone and what to expect on mobile hardware.</p>
+        <h2>Dataset Capacity, Technical Scope &amp; Changelog</h2>
+        <p>Verified against the actual v1.0.0 Kotlin codebase (<code>com.bahirab.stats</code>) — clear, realistic specs with no guesswork.</p>
       </div>
       <div class="grid-3">
         <div class="spec-card">
-          <h3>Requirements &amp; Engine</h3>
+          <h3>How Many Observations Can It Load?</h3>
           <ul>
-            <li><strong>Android OS:</strong> Android 5.0+ (<code>minSdk 21</code>, <code>targetSdk 34</code>) on smartphones &amp; tablets.</li>
-            <li><strong>Self-Contained Native Engine:</strong> 18 Kotlin source files (66,445 lines of code) — no Python, R, or Termux setup required.</li>
-            <li><strong>Offline Analysis:</strong> Statistical computation, graphing, data editing, and <code>.do</code> scripts run locally. Internet is used for license checks, live pricing sync, optional FT/receipt verification, and support messages.</li>
-            <li><strong>Verified Accuracy &amp; Data:</strong> Matches Official Stata to 7 significant digits on NIST Longley (1967) plus 5 bundled practice datasets (<code>addis_retail</code>, <code>credit_default</code>, <code>eth_macro</code>, <code>eth_wages</code>, <code>firm_panel</code>).</li>
+            <li><strong>No Hard-Coded Row Cap:</strong> No small fixed row/variable ceiling is hard-coded in <code>StataDataset.kt</code>, <code>StataFileIO.kt</code>, or <code>StataCommandProcessor.kt</code>. The app enables <code>android:largeHeap="true"</code> and uses chunked/streaming reads (e.g., 256 KB tag scans; streaming <code>DataInputStream</code> for SPSS <code>.sav</code>/<code>.zsav</code>).</li>
+            <li><strong>Practical Mobile Range:</strong> Typical coursework, thesis, and survey files (hundreds up to tens of thousands—and on higher-RAM phones/tablets, often low hundreds of thousands—of rows) generally run comfortably depending on model complexity.</li>
+            <li><strong>What Determines the Limit:</strong> (1) Available device RAM (Android heap ceilings vary by OEM &amp; OS), (2) number of variables/columns, (3) numeric vs. long string columns, (4) command memory/CPU (OLS/summary vs. dense GMM/bootstrap/Monte Carlo loops), and (5) import format.</li>
           </ul>
         </div>
         <div class="spec-card">
-          <h3>Platform Scope (What to Know)</h3>
+          <h3>External Packages (<code>ssc</code> / <code>.ado</code> / Mata)</h3>
           <ul>
-            <li><strong>Built for Phone/Tablet Scale:</strong> Coursework, theses, survey datasets, panel/time-series models, and fieldwork checks run smoothly on-device. Multi-million-row matrices or huge Monte Carlo loops naturally depend on available phone RAM and CPU.</li>
-            <li><strong>Built-in Community Estimators vs. External Mata:</strong> Popular estimators (<code>reghdfe</code>, <code>ivreghdfe</code>, <code>xtabond2</code>, <code>csdid</code>, <code>did_imputation</code>, <code>eventdd</code>, <code>rdrobust</code>, <code>synth</code>, <code>psmatch2</code>, <code>boottest</code>, <code>esttab</code>, <code>outreg2</code>, <code>coefplot</code>) are built in natively. Third-party external <code>.ado</code> plugins with compiled Mata binaries are not executed.</li>
-            <li><strong>Active Expansion:</strong> Core commands, <code>if/else/capture/quietly</code>, <code>foreach/forvalues/program</code>, <code>svyset</code>, <code>margins</code>, and exports (<code>.dta</code>, <code>.pdf</code>, <code>.xlsx</code>, <code>.tex</code>, <code>.png</code>) run offline; niche sub-options continue expanding based on user feedback.</li>
+            <li><strong>Already Built In — No Download Needed:</strong> When you type <code>ssc install &lt;pkg&gt;</code> for any supported topic/alias (or <code>jb</code>), Bahirab Stats informs you it is already built in and ready to run offline right away. Flagship estimators include <code>reghdfe</code>, <code>ivreghdfe</code>, <code>xtabond2</code>, <code>csdid</code>, <code>did_imputation</code>, <code>eventdd</code>, <code>rdrobust</code>, <code>rdbwselect</code>, <code>synth</code>, <code>psmatch2</code>, <code>boottest</code>, <code>esttab</code>, <code>outreg2</code>, and <code>coefplot</code>.</li>
+            <li><strong>Offline Security &amp; External Code:</strong> To stay self-contained and offline, the app does not download arbitrary third-party packages from SSC or execute compiled external Mata binaries.</li>
+            <li><strong>Verified Clean Build:</strong> <code>app/build.gradle.kts</code> contains just <strong>6 dependencies</strong> (AndroidX/Material + archive libraries <code>junrar</code>, <code>xz</code>, <code>commons-compress</code>) — <strong>no ad SDKs and no analytics/tracker SDKs</strong>.</li>
           </ul>
         </div>
         <div class="spec-card">
-          <h3>Version History / Changelog</h3>
+          <h3>Requirements, Status &amp; Roadmap</h3>
           <ul>
-            <li><strong>v1.0.0 (Current):</strong> 770 recognized tokens (310 commands, 144 aliases, 128 functions, 64 graph styles, 119 options/subcommands &amp; 5 datasets) plus 403 complete help sheets (360 topics + 43 return codes).</li>
-            <li><strong>Causal &amp; Panel Suite:</strong> Native <code>csdid</code>, <code>did_imputation</code>, <code>eventdd</code>, <code>rdrobust</code>, <code>rdbwselect</code>, <code>synth</code>, <code>psmatch2</code>, <code>reghdfe</code>, <code>ivreghdfe</code>, <code>xtabond2</code>, <code>xtscc</code>, <code>xtpedroni</code>, <code>xtwest</code>, and <code>boottest</code>.</li>
-            <li><strong>Payments &amp; Live Sync:</strong> Geo-aware Telebirr &amp; CBE support with optional <code>FT...</code> auto-verify and instant unlock, plus screenshot fallback and live-synced website pricing.</li>
+            <li><strong>Engine &amp; OS:</strong> 18 Kotlin source files (66,445 lines); Android 5.0+ (<code>minSdk 21</code>, <code>targetSdk 34</code>). No Python, R, or Termux setup required.</li>
+            <li><strong>Offline vs. Online:</strong> All statistical analysis, graphing, data editing, and <code>.do</code> scripts run locally. Internet is used for license checks, live pricing sync, optional CBE FT/receipt submission, and support messages.</li>
+            <li><strong>Bundled Data &amp; Benchmark:</strong> 7-significant-digit NIST Longley (1967) verification plus 5 offline sample datasets (<code>addis_retail</code>, <code>credit_default</code>, <code>eth_macro</code>, <code>eth_wages</code>, <code>firm_panel</code>).</li>
+            <li><strong>Upcoming Roadmap:</strong> Direct <code>.xlsx</code> (<code>export excel</code>) &amp; <code>.tsv</code> exports, native <code>.docx</code>/<code>.rtf</code> table writers, <code>.sav</code> export, expanded binary parsers for SAS/R files, and Google Play release.</li>
           </ul>
         </div>
       </div>
-      <div style="margin-top:22px;text-align:center;">
-        <a href="#token-breakdown" class="btn-ghost">See Exact 770-Token Breakdown ↓</a>
-        <a href="commands.html" class="btn-ghost" style="margin-left:8px;">Search All 403 Help Sheets →</a>
+      <div style="margin-top:20px;text-align:center;">
+        <a href="#formats" class="btn-ghost">Open vs. Save Matrix ↑</a>
+        <a href="#token-breakdown" class="btn-ghost" style="margin-left:8px;">770-Token Breakdown ↑</a>
+        <a href="commands.html" class="btn-ghost" style="margin-left:8px;">Search 403 Help Sheets →</a>
       </div>
     </div>
   </section>
@@ -1392,11 +1473,7 @@ document.querySelectorAll('#comparison img').forEach(function(im) {
         if(Array.isArray(d.payment_methods)&&d.payment_methods.length){
           var ns=d.payment_methods.map(function(m){return m&&m.name?String(m.name):"";}).filter(Boolean);
           var mt=document.getElementById("liveMethodsText");if(mt&&ns.length)mt.textContent=ns.join(" · ");
-          if(d.show_intl_methods){
-            var ib=document.getElementById("intlPricingBox"),it=document.getElementById("intlMethodsText"),up=[];
-            ["price_usd_30d","price_usd_120d","price_usd_365d","price_usd_lifetime"].forEach(function(k,i){var lbl=["30d","120d","365d","Lifetime"][i];if(pc[k])up.push(lbl+": "+pc[k]);});
-            if(ib&&it){it.textContent=ns.join(" · ")+(up.length?" — USD: "+up.join(" | "):"");ib.style.display="block";}
-          }
+          if(pc.price_usd_30d||pc.price_usd_120d||pc.price_usd_365d||pc.price_usd_lifetime){var ut=document.getElementById("intlUsdText"),up=[],ipill=document.getElementById("intlStatusPill");["price_usd_30d","price_usd_120d","price_usd_365d","price_usd_lifetime"].forEach(function(k,i){var lb=["30d","120d","365d","Lifetime"][i];if(pc[k])up.push(lb+": "+pc[k]);});if(ut&&up.length)ut.textContent=up.join(" | ");if(ipill)ipill.textContent="Live USD Rates Active";}if(d.show_intl_methods){var il=document.getElementById("intlMethodsLine");if(il&&ns.length)il.textContent="Active methods detected for your region: "+ns.join(" · ")+" — open the License screen in-app for verified payment details.";}
         }
       }).catch(function(){if(tm)clearTimeout(tm);var b=document.getElementById("livePriceBadge");if(b)b.textContent="Server Snapshot (2026-12-23)";});
   })();
@@ -1415,16 +1492,7 @@ document.querySelectorAll('#comparison img').forEach(function(im) {
       vpMeta.setAttribute("content", mode === "mobile" ? MOB_VP : DESK_VP);
       if (vpBtn) vpBtn.textContent = mode === "mobile" ? "Desktop View" : "Mobile View";
     }
-    var savedMode = "desktop";
-    try { savedMode = localStorage.getItem("bahirab_view_mode") || "desktop"; } catch (e) {}
-    applyMode(savedMode);
-    if (vpBtn) {
-      vpBtn.addEventListener("click", function () {
-        savedMode = (savedMode === "desktop") ? "mobile" : "desktop";
-        try { localStorage.setItem("bahirab_view_mode", savedMode); } catch (e) {}
-        applyMode(savedMode);
-      });
-    }
+    var savedMode = "desktop"; applyMode("desktop"); if (vpBtn) { vpBtn.addEventListener("click", function () { savedMode = (savedMode === "desktop") ? "mobile" : "desktop"; applyMode(savedMode); }); }
 
     var form = document.getElementById("bsFeedbackForm");
     if (!form) return;
