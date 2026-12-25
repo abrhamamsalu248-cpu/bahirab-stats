@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <!-- BAHIRAB_V18_MOBILE_LIGHT_TEXTFIX -->
+  <meta name="color-scheme" content="only light" />
+  <meta name="supported-color-schemes" content="light" />
   <meta id="vpMeta" name="viewport" content="width=1160, maximum-scale=5.0, user-scalable=yes" />
   <title>Bahirab Stats — Statistical & Econometric Workstation for Android</title>
   <meta name="description" content="Bahirab Stats is an independent, offline Stata-compatible statistical and econometric workstation for Android developed by Abraham Amsalu Goshu (Bahirab)." />
@@ -582,7 +585,24 @@
       .cta-row { flex-wrap: wrap !important; }
     }
     /* === END BAHIRAB V5 === */
-  </style>
+  
+/* BAHIRAB_V18_MOBILE_LIGHT_TEXTFIX */
+:root, html, body {
+  color-scheme: only light !important;
+  -webkit-text-size-adjust: 100% !important;
+  -moz-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+}
+body { background-color: #F8FAFC; color: #0F172A; }
+p, li, td, th, details, summary, blockquote, .hero p, .live-note, .pay-step p, .sec-head p, .indep-box, .faq-item p {
+  max-height: 999999px;
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+}
+.hero h1 { color: #FFFFFF; }
+.hero .hero-tagline { color: #99F6E4; }
+.hero p { color: #E2E8F0; }
+</style>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Bahirab Stats">
   <meta property="og:url" content="https://bahirabstats.software/">
@@ -634,7 +654,7 @@
         <div class="cta-row">
           <a href="https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases/latest/download/Bahirab.Stats.apk" target="_blank" class="btn btn-primary">Download Android APK</a>
           <a href="commands.html" class="btn btn-cmds">Commands List (770)</a>
-          <a href="https://t.me/Bahirab19" target="_blank" class="btn btn-secondary">Get Access Code (@Bahirab19)</a>
+          <a href="#access" class="btn btn-secondary">Get License &amp; Pricing</a>
         </div>
         <div class="apk-verify-box" style="margin-top:14px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;max-width:560px;text-align:left;">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
@@ -1371,7 +1391,7 @@
 
         <h3>2. Information We Collect for Licensing & Support</h3>
         <ul>
-          <li><strong>Activation & Device Identifier:</strong> When you activate a license code or start a trial, the app generates a local device fingerprint and verifies your access code to prevent unauthorized code sharing.</li>
+          <li><strong>Activation & Device Identifier:</strong> When you activate a license code or start a trial, the app generates a local device fingerprint and verifies your license key to prevent unauthorized code sharing.</li>
           <li><strong>In-App Admin Support Messages:</strong> If you voluntarily send a message via the in-app "Message Admin / Inbox" feature to request an activation code, institutional access, or technical assistance, your name, device code, and message text are transmitted solely to respond to your support request.</li>
         </ul>
 
