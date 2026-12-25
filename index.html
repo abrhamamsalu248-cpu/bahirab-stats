@@ -1386,14 +1386,6 @@
           <li><strong>In-App Help Links (<code>?uid=</code>):</strong> When you tap <em>Online Help &amp; Docs</em> or <em>Official Website</em> from inside Bahirab Stats, the link includes your app device ID (<code>?uid=</code>) so aggregate app-to-web visits appear in the developer&rsquo;s admin panel. The parameter is immediately stripped from the address bar via <code>history.replaceState</code> so copying or sharing the clean URL does not include that ID.</li>
           <li><strong>Network-Dependent Features Only:</strong> Internet access is used strictly for license checks, live pricing sync, optional CBE FT / receipt verification, in-app support messages, and feedback submitted via the <a class="req-link" href="#contact">contact form</a>.</li>
         </ul>
-        <!-- BAHIRAB V8 LINK BOX START --><div style="margin-top:12px; padding:11px 13px; background:#F0FDFA; border:1px solid #99F6E4; border-radius:10px;">
-          <div style="font-size:0.84rem; font-weight:700; color:#0F294A; margin-bottom:4px;">Optional: Connect your website visits to your Bahirab Stats account</div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <input type="text" id="webLinkCodeInput" placeholder="e.g. BHST-XXXX-XXXX" autocomplete="off" style="flex:1; min-width:170px; padding:7px 10px; border:1px solid #94A3B8; border-radius:7px; font-family:ui-monospace,monospace; font-size:0.82rem;" />
-            <button type="button" id="webLinkCodeBtn" style="background:#0F294A; color:#fff; border:none; border-radius:7px; padding:7px 13px; font-size:0.78rem; font-weight:700; cursor:pointer;">Link Browser</button>
-          </div>
-          <div id="webLinkCodeMsg" style="font-size:0.78rem; color:#475569; margin-top:5px;">Does <strong>not</strong> merge, transfer, or share license codes. Stores only a random token (never your code) so support can verify visits from browsers like Telegram.</div>
-        </div><!-- BAHIRAB V8 LINK BOX END -->
         <div class="cite-box">
           <code id="citeText">Goshu, A. A. (2026). Bahirab Stats (Version 1.0.0) [Android software]. Independent release. https://bahirabstats.software/</code>
           <button type="button" id="copyCiteBtn" class="cite-btn">Copy Citation</button>
@@ -1773,37 +1765,6 @@ document.querySelectorAll('#comparison img').forEach(function(im) {
     if(q||src||!already){
       try{sessionStorage.setItem(sk,"1");}catch(e){}
       sendVisit(did,tok,src,pg);
-    }
-    var lb=document.getElementById("webLinkCodeBtn"),li=document.getElementById("webLinkCodeInput"),ls=document.getElementById("webLinkCodeMsg");
-    if(tok&&ls){ls.textContent="This browser is linked to your Bahirab Stats account.";ls.style.color="#0F766E";}
-    if(lb&&li&&ls){
-      lb.addEventListener("click",function(){
-        var code=(li.value||"").trim().toUpperCase();
-        if(!code){ls.textContent="Enter your BHST-... Access Code.";ls.style.color="#B45309";return;}
-        lb.disabled=true;ls.textContent="Verifying...";ls.style.color="#475569";
-        fetch("https://bahirab-license-server.abrhamamsalu248.workers.dev/api/web/link-code",{
-          method:"POST",
-          headers:{"Content-Type":"application/json"},
-          body:JSON.stringify({code:code})
-        }).then(function(r){return r.json();}).then(function(d){
-          lb.disabled=false;
-          if(d&&d.ok&&d.token){
-            try{localStorage.setItem(tk,d.token);}catch(e){}
-            setCk(tk,d.token);
-            li.value="";
-            ls.textContent="Linked ("+(d.code_masked||"verified")+"). Future visits in this browser stay recognized.";
-            ls.style.color="#0F766E";
-            sendVisit(did,d.token,src||"code_link",pg);
-          }else{
-            ls.textContent=(d&&d.message)||"Could not verify Access Code.";
-            ls.style.color="#B91C1C";
-          }
-        }).catch(function(){
-          lb.disabled=false;
-          ls.textContent="Network error. Try again.";
-          ls.style.color="#B91C1C";
-        });
-      });
     }
   }catch(e){}
 })();</script>
