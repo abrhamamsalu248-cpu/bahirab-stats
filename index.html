@@ -519,9 +519,18 @@
     .intl-tier .it-val { font-size: 1.15rem; font-weight: 800; color: #0F294A; margin-top: 2px; }
     .intl-pay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin: 10px 0 8px; }
     .intl-pay-card { background: #fff; border: 1px solid #CBD5E1; border-radius: 11px; padding: 12px 13px; display: flex; flex-direction: column; gap: 6px; }
-    .intl-pay-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    /* BAHIRAB_V17_INTL_TOP_LOCAL_CARDS */
+    .intl-pay-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+    .local-pay-wrap { margin-top: 14px; padding: 15px 17px; background: #F0FDFA; border: 1.5px solid #0D9488; border-radius: 13px; color: #0F294A; }
+    .local-pay-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .local-pay-pill { font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #0F766E; color: #fff; }
+    .local-pay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 8px; }
+    .local-pay-card { background: #fff; border: 1px solid #99F6E4; border-radius: 11px; padding: 12px 13px; display: flex; flex-direction: column; gap: 6px; }
+    .local-net-badge { font-size: 0.66rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #CCFBF1; color: #115E59; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .local-copy-btn { flex-shrink: 0; border: none; border-radius: 6px; background: #0F766E; color: #fff; font-size: 0.74rem; font-weight: 700; padding: 6px 11px; cursor: pointer; }
+    .local-copy-btn.copied { background: #059669; }
     .intl-pay-name { font-size: 0.92rem; font-weight: 800; color: #0F294A; }
-    .intl-net-badge { font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #DBEAFE; color: #1E40AF; white-space: nowrap; }
+    .intl-net-badge { font-size: 0.66rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #DBEAFE; color: #1E40AF; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
     .intl-pay-holder { font-size: 0.8rem; color: #475569; }
     .intl-addr-row { display: flex; align-items: center; gap: 8px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 7px 9px; }
     .intl-addr-row code { flex: 1; font-size: 0.78rem; color: #0F172A; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
@@ -904,6 +913,22 @@
         <h2>Access Plans, Live Pricing &amp; Payment Guide</h2>
         <p>Start with a <strong>3-day free trial</strong> on your own datasets. Prices below sync directly from the live Bahirab Stats license server so they match what you see inside the app.</p>
       </div>
+      <!-- BAHIRAB INTL START --><div class="intl-always" id="intlPricingBox">
+        <div class="intl-head" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <strong style="font-size:1.05rem;color:#0F294A;">International Payments (USD / USDT) — Priority Checkout</strong>
+          <span class="intl-pill" id="intlStatusPill">International Region</span>
+        </div>
+        <p style="margin:6px 0 8px;font-size:0.89rem;color:#1E3A8A;line-height:1.5;">
+          <strong>Instant Auto-Unlock:</strong> Send <strong>USDT (TRC20 or BEP20)</strong> and paste your 64-character Transaction Hash (TxID) inside the app (screenshot optional). <strong>Manual Review:</strong> For <strong>Binance Pay</strong> or off-chain transfers, attach a receipt screenshot inside the app. Local ETB options appear below if needed.
+        </p>
+        <div class="intl-tier-grid" id="intlUsdGrid" style="display:none;"></div>
+        <div id="intlUsdText" style="font-size:0.88rem;color:#1E3A8A;margin:4px 0 8px;"><strong>Current USD Rates:</strong> Quoted directly on request until USD tiers are saved on the server.</div>
+        <div class="intl-pay-grid" id="intlPayCards"></div>
+        <div class="intl-meta">
+          <span id="intlMethodsLine">Click <strong>Copy</strong> next to any wallet address or Pay ID to copy <em>only the number/address</em>. Open the License screen inside Bahirab Stats to submit your TxID or screenshot. Support: <a href="https://t.me/Bahirab19" target="_blank" rel="noopener"><strong>@Bahirab19</strong></a> / <a href="mailto:abrahamamsalu211@gmail.com"><strong>abrahamamsalu211@gmail.com</strong></a>.</span>
+        </div>
+      </div><!-- BAHIRAB INTL END -->
+
       <div class="pricing-grid">
         <div class="price-card">
           <div>
@@ -963,31 +988,24 @@
       </div>
 
       <div class="live-note"><strong>Current in-app payment note:</strong> <span id="liveNoteText">Send payment via Telebirr or CBE and attach your receipt screenshot. Entering the FT / Transaction Ref is optional — for CBE, entering FT... unlocks automatically right away!</span></div>
-      <!-- BAHIRAB INTL START --><div class="intl-always" id="intlPricingBox">
-        <div class="intl-head" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-          <strong style="font-size:1.05rem;color:#0F294A;">International Payments (USD / USDT) — Priority Checkout</strong>
-          <span class="intl-pill" id="intlStatusPill">International Region</span>
+      <div class="local-pay-wrap" id="localPayBox" style="display:none;">
+        <div class="local-pay-head">
+          <strong style="font-size:1rem;color:#0F294A;">Local Payment Accounts (Ethiopia — ETB)</strong>
+          <span class="local-pay-pill">Live from Server</span>
         </div>
-        <p style="margin:6px 0 8px;font-size:0.89rem;color:#1E3A8A;line-height:1.5;">
-          <strong>Instant Auto-Unlock:</strong> Send <strong>USDT (TRC20 or BEP20)</strong> and paste your 64-character Transaction Hash (TxID) inside the app (screenshot optional). <strong>Manual Review:</strong> For <strong>Binance Pay</strong> or off-chain transfers, attach a receipt screenshot inside the app. Local ETB options appear below if needed.
-        </p>
-        <div class="intl-tier-grid" id="intlUsdGrid" style="display:none;"></div>
-        <div id="intlUsdText" style="font-size:0.88rem;color:#1E3A8A;margin:4px 0 8px;"><strong>Current USD Rates:</strong> Quoted directly on request until USD tiers are saved on the server.</div>
-        <div class="intl-pay-grid" id="intlPayCards"></div>
-        <div class="intl-meta">
-          <span id="intlMethodsLine">Click <strong>Copy</strong> next to any wallet address or Pay ID to copy <em>only the number/address</em>. Open the License screen inside Bahirab Stats to submit your TxID or screenshot. Support: <a href="https://t.me/Bahirab19" target="_blank" rel="noopener"><strong>@Bahirab19</strong></a> / <a href="mailto:abrahamamsalu211@gmail.com"><strong>abrahamamsalu211@gmail.com</strong></a>.</span>
-        </div>
-      </div><!-- BAHIRAB INTL END -->
+        <p style="margin:0 0 4px;font-size:0.86rem;color:#334155;line-height:1.45;">Click <strong>Copy</strong> next to any account to copy <em>only the account number</em>, transfer the exact plan amount, then submit in the Bahirab Stats app.</p>
+        <div class="local-pay-grid" id="localPayCards"></div>
+      </div>
 
       <div class="pay-grid">
-        <div class="pay-step"><span class="ps-num">1</span><h3>Choose Plan &amp; Pay In-App</h3><p>Open the License screen in <strong>Bahirab Stats</strong>, select a plan, and transfer using the active method shown for your region (<strong>Telebirr / CBE</strong> locally; <strong>USDT TRC20 / BEP20</strong> or <strong>Binance Pay</strong> internationally). Enter the exact <strong>Transaction ID / FT / TxID</strong> (screenshot optional) for instant automatic verification, or attach a receipt screenshot and wait for manual approval.</p></div>
+        <div class="pay-step"><span class="ps-num">1</span><h3>Choose Plan &amp; Pay In-App</h3><p id="payStep1Text">Open the License screen in <strong>Bahirab Stats</strong>, choose a plan, and send payment using an active account shown above (<strong id="payStep1Methods">Telebirr or CBE</strong>). Enter your exact <code>FT...</code> reference for automatic CBE unlock (screenshot optional), or attach a receipt screenshot for manual review.</p></div>
         <div class="pay-step"><span class="ps-num">2</span><h3>Optional FT / Transaction Ref</h3><p>For <strong>CBE</strong>, entering the <code>FT...</code> reference from your receipt or SMS lets the server verify the transfer and <strong>unlock automatically right away</strong> when confirmed. Leaving it blank is fine.</p></div>
-        <div class="pay-step"><span class="ps-num">3</span><h3>Screenshot &amp; Admin Review</h3><p>For <strong>Telebirr</strong> transfers, CBE submissions without an FT code, or if auto-verification cannot confirm a receipt, attach a clear screenshot. Manual submissions activate after admin review; reach <a href="https://t.me/Bahirab19" target="_blank" rel="noopener">@Bahirab19</a> for follow-up.</p></div>
+        <div class="pay-step"><span class="ps-num">3</span><h3>Screenshot &amp; Admin Review</h3><p id="payStep3Text">For <strong id="payStep3Manual">Telebirr</strong> transfers, CBE submissions without an FT code, or if auto-verification cannot confirm a receipt, attach a clear screenshot. Manual submissions activate after admin review; reach <a href="https://t.me/Bahirab19" target="_blank" rel="noopener">@Bahirab19</a> for follow-up.</p></div>
         <div class="pay-step"><span class="ps-num">4</span><h3>Offline Use &amp; Grace Period</h3><p>All statistical calculations run fully offline on your phone. Activated licenses keep working offline between periodic sync checks with a <strong id="liveGraceDays2">7</strong>-day offline grace window.</p></div>
       </div>
 
       <div class="indep-box">
-        <strong>*Independence Notice on Cohort Discounts:</strong> Any discounted rate shown for <strong id="eligUniBox">Bahir Dar University — Department of Economics</strong> is an independent educational discount offered solely by the developer (Abraham Amsalu Goshu / Bahirab). <strong>Bahirab Stats is NOT affiliated with, sponsored by, operated by, or endorsed by Bahir Dar University or any other university</strong>, nor by StataCorp LLC. Payment account numbers are shown only inside the official app so users receive verified current details.
+        <strong>*Independence Notice on Cohort Discounts:</strong> Any discounted rate shown for <strong id="eligUniBox">Bahir Dar University — Department of Economics</strong> is an independent educational discount offered solely by the developer (Abraham Amsalu Goshu / Bahirab). Bahirab Stats is NOT affiliated with, sponsored by, operated by, or endorsed by Bahir Dar University or any other university, nor by StataCorp LLC. Active payment accounts displayed above sync live from the same server as the official app.
       </div>
     </div>
   </section>
@@ -1017,7 +1035,7 @@
       </div>
     
         <!-- BAHIRAB V3 FAQ -->
-        <details class="faq-item"><summary>How do I pay and how fast does my license unlock?</summary><p><strong>Fastest (Automatic Unlock):</strong> Enter your exact transaction reference — for <strong>CBE</strong>, enter your <code>FT...</code> reference (screenshot optional), or for <strong>USDT (TRC20 / BEP20 on-chain)</strong>, paste the <strong>64-character hex TX hash</strong> (with or without <code>0x</code>; screenshot optional) to unlock automatically once confirmed (TRC20 <code>SUCCESS</code> or BEP20 3+ confirmations). <strong>Manual Approval (Screenshot Only):</strong> For <strong>Telebirr</strong>, <strong>Binance Pay</strong> (off-chain), or any payment submitted without a TX/FT ID, just attach a clear receipt screenshot and wait for admin review (<a href="https://t.me/Bahirab19" target="_blank" rel="noopener">@Bahirab19</a> for follow-up). Do not enter generic words like <code>PAID</code>, <code>DONE</code>, or <code>USDT</code>; each transaction ID is valid for one device only.</p></details>
+        <details class="faq-item"><summary>How do I pay and how fast does my license unlock?</summary><p id="faqPayBody"><strong>Fastest (Automatic Unlock):</strong> For <strong>CBE</strong>, enter the exact <code>FT...</code> reference from your receipt or SMS (screenshot optional) to unlock automatically once verified. <strong>Manual Approval (Screenshot Only):</strong> For <strong id="faqManualMethods">Telebirr</strong> or any transfer without an FT reference, attach a clear receipt screenshot and wait for admin review (<a href="https://t.me/Bahirab19" target="_blank" rel="noopener">@Bahirab19</a> for follow-up). Do not enter placeholder words like <code>PAID</code> or <code>DONE</code>; each transaction ID works on one device only.</p></details>
         <details class="faq-item"><summary>Do website prices match the app?</summary><p>Yes — prices everywhere on this page sync live from the same server as the Android app (<span id="faqPriceSyncLbl">snapshot 2026-12-25</span>): standard rates are <strong data-p="price_30d">50 ETB</strong> (30d), <strong data-p="price_120d">200 ETB</strong> (120d), <strong data-p="price_365d">350 ETB</strong> (365d), and <strong data-p="price_lifetime">1,000 ETB</strong> (lifetime); independent cohort rates are <strong data-p="inst_price_30d">40 ETB</strong> / <strong data-p="inst_price_120d">150 ETB</strong> / <strong data-p="inst_price_365d">280 ETB</strong> / <strong data-p="inst_price_lifetime">400 ETB</strong>.</p></details>
         <details class="faq-item"><summary>Is Bahirab Stats affiliated with Bahir Dar University or StataCorp LLC?</summary><p>No. Bahirab Stats is developed independently by Abraham Amsalu Goshu (Bahirab). It is <strong>not affiliated with, sponsored by, operated by, or endorsed by Bahir Dar University</strong> (or any other university) or <strong>StataCorp LLC</strong>.</p></details>
         <details class="faq-item"><summary>Where can I read full syntax and help docs before installing?</summary><p>All 403 built-in help sheets (syntax, menu paths, descriptions, options, return codes, examples, stored results, and cross-references) are searchable at <a href="commands.html">commands.html</a> and available as JSON at <a href="help_docs.json">help_docs.json</a>.</p></details>
@@ -1227,7 +1245,7 @@
           <button type="button" class="fb-chip" data-tag="[File Format / Export]" data-ph="Which import or export format do you need (e.g., .sas7bdat, .rds, .docx, .sav)?">File Format / Export</button>
           <button type="button" class="fb-chip" data-tag="[Improvement]" data-ph="What should be improved (speed, layout, tables, Data Editor, Help docs)?">Improvement Idea</button>
           <button type="button" class="fb-chip" data-tag="[Bug Report]" data-ph="Please include the command you ran, any r(...) error code, and your Android phone model.">Bug Report</button>
-          <button type="button" class="fb-chip" data-tag="[Payment / Support]" data-ph="Share your question about activation, trial, pricing, or international payment.">Payment / Support</button>
+          <button type="button" class="fb-chip" data-tag="[Payment / Support]" id="fbPayChip" data-ph="Share your question about activation, trial, pricing, or payment.">Payment / Support</button>
         </div>
       </div><!-- BAHIRAB V7 FB CHIPS END -->
       <form id="bsFeedbackForm" class="contact-form" novalidate>
@@ -1548,10 +1566,42 @@ document.querySelectorAll('#comparison img').forEach(function(im) {
     function fp(v){var s=String(v||"").trim(),m=s.replace(/,/g,"").match(/^(\d+)(\s+[A-Za-z]+)$/);return(m&&m[1].length>=4)?Number(m[1]).toLocaleString("en-US")+m[2]:s;}
     function fUsd(v){var s=String(v||"").trim();if(!s)return"";return(/\$|USD|USDT/i.test(s))?s:"$"+s+" USD";}
     function isIntlM(m){var r=String((m&&m.region)||"").toLowerCase();if(r==="intl"||r==="international"||r==="global")return true;if(r==="local"||r==="et"||r==="domestic")return false;return/binance|bybit|usdt|trc\s*-?\s*20|bep\s*-?\s*20|crypto|international\s+payment/i.test(String((m&&m.name)||""));}
+    function isCbeM(m){return /\bcbe\b|commercial bank/i.test(String((m&&m.name)||""));}
+    function isOnChainM(m){return /trc\s*-?\s*20|tron|bep\s*-?\s*20|\bbsc\b|bnb\s*smart/i.test(String((m&&(m.name+" "+(m.network||"")))||""));}
+    function shortNet(net,isIntl){
+      var s=String(net||"").trim();
+      if(!s)return"";
+      if(isIntl){
+        if(/bep\s*-?\s*20|bnb\s*smart|\bbsc\b/i.test(s))return"BEP20 (BSC)";
+        if(/trc\s*-?\s*20|tron/i.test(s))return"TRC20 (Tron)";
+      }
+      return s;
+    }
     function copyOnly(txt,btn){
       function ok(){var old=btn.textContent;btn.textContent="Copied!";btn.classList.add("copied");setTimeout(function(){btn.textContent=old;btn.classList.remove("copied");},1800);}
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok).catch(function(){});return;}
       try{var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);ok();}catch(e){}
+    }
+    function renderCards(hostEl,list,isIntl){
+      if(!hostEl)return;
+      hostEl.innerHTML="";
+      list.forEach(function(m){
+        var num=String(m.account_number||m.account||"").trim();
+        var hName=String(m.account_name||"").trim();
+        var net=shortNet(m.network,isIntl);
+        if(!num&&!hName)return;
+        var card=document.createElement("div");
+        card.className=isIntl?"intl-pay-card":"local-pay-card";
+        var badgeCls=isIntl?"intl-net-badge":"local-net-badge";
+        var btnCls=isIntl?"intl-copy-btn":"local-copy-btn";
+        var htmlPart='<div class="intl-pay-top"><span class="intl-pay-name">'+esc(m.name)+'</span>'+(net?'<span class="'+badgeCls+'">'+esc(net)+'</span>':'')+'</div>';
+        if(hName){htmlPart+='<div class="intl-pay-holder">Name: <strong>'+esc(hName)+'</strong></div>';}
+        if(num){htmlPart+='<div class="intl-addr-row"><code>'+esc(num)+'</code><button type="button" class="'+btnCls+'">Copy</button></div>';}
+        card.innerHTML=htmlPart;
+        var cb=card.querySelector("."+btnCls);
+        if(cb&&num){cb.addEventListener("click",function(){copyOnly(num,cb);});}
+        hostEl.appendChild(card);
+      });
     }
     fetch(ep,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({device_id:readOwnerUid()}),signal:ctrl?ctrl.signal:undefined})
       .then(function(r){if(tm)clearTimeout(tm);if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
@@ -1571,12 +1621,31 @@ document.querySelectorAll('#comparison img').forEach(function(im) {
           ["eligUniShort","eligUniBox"].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent=ut;});
         }
         var pms=Array.isArray(d.payment_methods)?d.payment_methods:[];
-        var localNs=pms.filter(function(m){return!isIntlM(m);}).map(function(m){return m&&m.name?String(m.name):"";}).filter(Boolean);
+        var localPms=pms.filter(function(m){return m&&m.name&&!isIntlM(m);});
+        var intlPms=pms.filter(function(m){return m&&m.name&&isIntlM(m);});
+        var localNs=localPms.map(function(m){return String(m.name);});
+        var intlNs=intlPms.map(function(m){return String(m.name);});
+        var manualLocalNs=localPms.filter(function(m){return!isCbeM(m);}).map(function(m){return String(m.name);});
+        var manualIntlNs=intlPms.filter(function(m){return!isOnChainM(m);}).map(function(m){return String(m.name);});
+        var onChainIntlNs=intlPms.filter(isOnChainM).map(function(m){return String(m.name);});
+
         var mt=document.getElementById("liveMethodsText");if(mt&&localNs.length)mt.textContent=localNs.join(" · ");
+        var localBox=document.getElementById("localPayBox"),localCards=document.getElementById("localPayCards");
+        if(localBox&&localCards&&localPms.length){
+          renderCards(localCards,localPms,false);
+          if(localCards.children.length>0)localBox.style.display="block";
+        }
+        var s1m=document.getElementById("payStep1Methods");
+        if(s1m&&localNs.length)s1m.textContent=localNs.join(" · ");
+        var s3m=document.getElementById("payStep3Manual");
+        if(s3m&&manualLocalNs.length)s3m.textContent=manualLocalNs.join(" · ");
+        var faqMan=document.getElementById("faqManualMethods");
+        if(faqMan&&manualLocalNs.length)faqMan.textContent=manualLocalNs.join(" / ");
+
         var intlBox=document.getElementById("intlPricingBox");
         if(intlBox&&d.show_intl_methods===true){
           intlBox.classList.add("is-visible");
-          var pg=document.querySelector("#access .price-grid");
+          var pg=document.querySelector("#access .pricing-grid");
           if(pg&&pg.parentNode&&pg.previousElementSibling!==intlBox){pg.parentNode.insertBefore(intlBox,pg);}
           var ipill=document.getElementById("intlStatusPill");
           var uDefs=[["price_usd_30d","30 Days"],["price_usd_120d","120 Days"],["price_usd_365d","1 Year"],["price_usd_lifetime","Lifetime"]];
@@ -1588,23 +1657,29 @@ document.querySelectorAll('#comparison img').forEach(function(im) {
             if(uTxt)uTxt.style.display="none";
             if(ipill)ipill.textContent="Live USD Rates Active";
           }
-          var cardsEl=document.getElementById("intlPayCards");
-          var intlPms=pms.filter(isIntlM);
-          if(cardsEl&&intlPms.length){
-            cardsEl.innerHTML="";
-            intlPms.forEach(function(m){
-              var num=String(m.account_number||m.account||"").trim();
-              var hName=String(m.account_name||"").trim();
-              var net=String(m.network||"").trim();
-              var card=document.createElement("div");card.className="intl-pay-card";
-              card.innerHTML='<div class="intl-pay-top"><span class="intl-pay-name">'+esc(m.name)+'</span>'+(net?'<span class="intl-net-badge">'+esc(net)+'</span>':'')+'</div>'
-                +(hName?'<div class="intl-pay-holder">Name: <strong>'+esc(hName)+'</strong></div>':'')
-                +'<div class="intl-addr-row"><code>'+esc(num)+'</code><button type="button" class="intl-copy-btn">Copy</button></div>';
-              var cb=card.querySelector(".intl-copy-btn");
-              if(cb&&num){cb.addEventListener("click",function(){copyOnly(num,cb);});}
-              cardsEl.appendChild(card);
-            });
+          var intlCards=document.getElementById("intlPayCards");
+          if(intlCards&&intlPms.length){renderCards(intlCards,intlPms,true);}
+          var intlLead=intlBox.querySelector("p");
+          if(intlLead&&intlNs.length){
+            var parts=[];
+            if(onChainIntlNs.length)parts.push("<strong>Instant Auto-Unlock:</strong> Send <strong>"+esc(onChainIntlNs.join(" or "))+"</strong> and paste your 64-character Transaction Hash (TxID) inside the app (screenshot optional).");
+            if(manualIntlNs.length)parts.push("<strong>Manual Review:</strong> For <strong>"+esc(manualIntlNs.join(" or "))+"</strong> (or if you skip the TxID), attach a receipt screenshot inside the app.");
+            parts.push("Local ETB options appear below if needed.");
+            intlLead.innerHTML=parts.join(" ");
           }
+          var s1=document.getElementById("payStep1Text");
+          if(s1&&intlNs.length){
+            s1.innerHTML="Open the License screen in <strong>Bahirab Stats</strong>, select a plan, and transfer using an active method shown above (<strong>"+esc(intlNs.join(" · "))+"</strong> internationally; <strong>"+esc(localNs.join(" · "))+"</strong> locally). Enter your exact TX Hash / FT reference for instant auto-unlock, or attach a screenshot for manual review.";
+          }
+          var faqP=document.getElementById("faqPayBody");
+          if(faqP&&intlNs.length){
+            var autoPart="For <strong>CBE</strong>, enter your <code>FT...</code> reference (screenshot optional)"+(onChainIntlNs.length?"; for <strong>"+esc(onChainIntlNs.join(" / "))+"</strong>, paste your 64-character hex TX hash (with or without <code>0x</code>; screenshot optional)":"")+".";
+            var manList=manualLocalNs.concat(manualIntlNs);
+            var manPart="For <strong>"+esc(manList.length?manList.join(" / "):"manual methods")+"</strong> or any payment without a TX/FT ID, attach a clear receipt screenshot for admin review";
+            faqP.innerHTML="<strong>Fastest (Automatic Unlock):</strong> "+autoPart+" <strong>Manual Approval (Screenshot Only):</strong> "+manPart+' (<a href="https://t.me/Bahirab19" target="_blank" rel="noopener">@Bahirab19</a> for follow-up). Do not enter generic words like <code>PAID</code> or <code>DONE</code>; each transaction ID works on one device only.';
+          }
+          var fbChip=document.getElementById("fbPayChip");
+          if(fbChip)fbChip.setAttribute("data-ph","Share your question about activation, trial, pricing, or international payment.");
         } else if(intlBox){
           intlBox.classList.remove("is-visible");
         }
