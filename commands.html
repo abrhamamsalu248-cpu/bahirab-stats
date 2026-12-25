@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" />
-  <!-- BAHIRAB_V18_MOBILE_LIGHT_TEXTFIX -->
+  <!-- BAHIRAB_V18_MOBILE_LIGHT_TEXTFIX BAHIRAB_V19_READABLE_DESK -->
   <meta name="color-scheme" content="only light" />
-  <meta name="supported-color-schemes" content="light" /><meta id="vpMeta" name="viewport" content="width=1160, maximum-scale=5.0, user-scalable=yes" />
+  <meta name="supported-color-schemes" content="light" /><meta id="vpMeta" name="viewport" content="width=940, maximum-scale=5.0, user-scalable=yes" />
 <title>Help &amp; Command Reference (403 Topics, 770 Tokens) — Bahirab Stats</title>
 <meta name="description" content="Complete in-app help documentation for Bahirab Stats v1.0.0 on Android: 403 full help entries (commands and return codes) with syntax, menu paths, descriptions, options, return codes, examples, stored results, and cross-links, plus 770 verified tokens." />
 <meta name="author" content="Abraham Amsalu Goshu (Bahirab)" /><link rel="canonical" href="https://bahirabstats.software/commands.html" /><link rel="icon" type="image/svg+xml" href="/logo.svg" />
@@ -14,7 +14,11 @@
   "headline": "Bahirab Stats Help & Command Reference (403 Topics, 770 Tokens)",
   "description": "Full in-app help documentation (commands and r() return codes) extracted directly from Bahirab Stats v1.0.0 Kotlin source.",
   "url": "https://bahirabstats.software/commands.html",
-  "dateModified": "2026-12-23",
+  "dateModified": "2026-12-25",
+  "copyrightYear": 2026,
+  "copyrightHolder": {"@type": "Person", "name": "Abraham Amsalu Goshu", "alternateName": "Bahirab"},
+  "inLanguage": "en",
+  "isPartOf": {"@type": "WebSite", "name": "Bahirab Stats", "url": "https://bahirabstats.software/"},
   "author": {
     "@type": "Person",
     "name": "Abraham Amsalu Goshu",
@@ -5303,7 +5307,7 @@ document.getElementById('btnExpand').addEventListener('click',function(){var o=0
 document.getElementById('btnCollapse').addEventListener('click',function(){document.querySelectorAll('.help-card').forEach(function(c){c.open=false;});});
 document.addEventListener('click',function(e){var b=e.target.closest('.copy-mini');if(b){var t=b.getAttribute('data-copy')||'';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){var p=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=p;},1200);}).catch(function(){});}return;}var l=e.target.closest('.see-link,.tok-linked');if(l){var h=l.getAttribute('href')||'';if(h.indexOf('#help-')===0)oh(h);}});
 function oh(h){if(!h||h.length<2)return;var id=h.slice(1),el=document.getElementById(id)||document.getElementById('help-'+id.toLowerCase());if(el&&el.tagName==='DETAILS'){ac='all';s.value='';cs.forEach(function(x){x.classList.toggle('active',x.getAttribute('data-cat')==='all');});flt();el.open=true;setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});},40);}}
-window.addEventListener('hashchange',function(){oh(location.hash);});if(location.hash)oh(location.hash);})();</script><script>/* BAHIRAB CMD DESKTOP VP */(function(){var m=document.getElementById("vpMeta"),b=document.getElementById("cmdViewToggle"),d="desktop";if(b&&m){b.addEventListener("click",function(){d=(d==="desktop")?"mobile":"desktop";m.setAttribute("content",d==="mobile"?"width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes":"width=1160, maximum-scale=5.0, user-scalable=yes");b.textContent=d==="mobile"?"Desktop View":"Mobile View";});}})();</script><script>/* BAHIRAB_V7_WEB_VISIT */(function(){
+window.addEventListener('hashchange',function(){oh(location.hash);});if(location.hash)oh(location.hash);})();</script><script>/* BAHIRAB CMD DESKTOP VP */(function(){var m=document.getElementById("vpMeta"),b=document.getElementById("cmdViewToggle"),d="desktop";if(b&&m){b.addEventListener("click",function(){d=(d==="desktop")?"mobile":"desktop";m.setAttribute("content",d==="mobile"?"width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes":"width=940, maximum-scale=5.0, user-scalable=yes");b.textContent=d==="mobile"?"Desktop View":"Mobile View";});}})();</script><script>/* BAHIRAB_V7_WEB_VISIT */(function(){
   function getCk(n){
     var m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"));
     return m?decodeURIComponent(m[1]):"";

@@ -5,7 +5,7 @@
   <!-- BAHIRAB_V18_MOBILE_LIGHT_TEXTFIX -->
   <meta name="color-scheme" content="only light" />
   <meta name="supported-color-schemes" content="light" />
-  <meta id="vpMeta" name="viewport" content="width=1160, maximum-scale=5.0, user-scalable=yes" />
+  <meta id="vpMeta" name="viewport" content="width=940, maximum-scale=5.0, user-scalable=yes" />
   <title>Bahirab Stats — Statistical & Econometric Workstation for Android</title>
   <meta name="description" content="Bahirab Stats is an independent, offline Stata-compatible statistical and econometric workstation for Android developed by Abraham Amsalu Goshu (Bahirab)." />
   <meta name="keywords" content="Bahirab Stats, Stata for Android, Econometrics Android App, Offline Statistics App, Abraham Amsalu Goshu, Bahirab, Regression on Phone, Panel Data Android" />
@@ -91,7 +91,8 @@
         "url": "https://bahirabstats.software/#access"
       },
       "sameAs": [
-        "https://t.me/BahirabStats"
+        "https://t.me/BahirabStats",
+        "https://github.com/abrhamamsalu248-cpu/bahirab-stats"
       ]
     },
     {
@@ -602,6 +603,19 @@ p, li, td, th, details, summary, blockquote, .hero p, .live-note, .pay-step p, .
 .hero h1 { color: #FFFFFF; }
 .hero .hero-tagline { color: #99F6E4; }
 .hero p { color: #E2E8F0; }
+
+/* BAHIRAB_V19_READABLE_DESK */
+.container { max-width: 1080px; padding: 0 16px; }
+.hero { padding: 42px 0 48px !important; }
+.hero p { font-size: 1.04rem !important; line-height: 1.56; }
+.cta-row { flex-wrap: wrap !important; gap: 9px !important; }
+.cta-row > a, .cta-row .btn { padding: 10px 14px !important; font-size: 0.88rem !important; }
+.dom-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important; gap: 12px !important; }
+@media (max-width: 980px) {
+  .hero-grid { gap: 22px !important; }
+  .nav-links { gap: 12px !important; font-size: 0.85rem !important; }
+  .stat-num { font-size: 1.55rem; }
+}
 </style>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Bahirab Stats">
@@ -1222,7 +1236,7 @@ p, li, td, th, details, summary, blockquote, .hero p, .live-note, .pay-step p, .
           <h3>Requirements, Status &amp; Latest Updates</h3>
           <ul>
             <li><strong>Engine &amp; OS:</strong> 18 Kotlin source files (66,883 lines); <code>minSdk 21</code>, <code>targetSdk 34</code>. No Python, R, or Termux setup required.</li>
-            <li><strong>Latest Release Highlights (2026-12-23):</strong> Native <code>.xlsx</code> (<code>export excel</code>) &amp; <code>.tsv</code> exports; formatted <code>esttab</code>/<code>outreg2</code> (<code>.tex</code>, <code>.rtf</code>, <code>.html</code>, <code>.csv</code>, <code>.tsv</code>); Results <code>.txt</code> export; expanded <code>1,000&times;50</code> auto-growing Edit grid; landscape <code>&rarr; .do</code> History button; updated <code>help save</code>/<code>export</code>/<code>open</code>/<code>abraham</code> guides.</li>
+            <li><strong>Latest Release Highlights (2026-12-25):</strong> Native <code>.xlsx</code> (<code>export excel</code>) &amp; <code>.tsv</code> exports; formatted <code>esttab</code>/<code>outreg2</code> (<code>.tex</code>, <code>.rtf</code>, <code>.html</code>, <code>.csv</code>, <code>.tsv</code>); Results <code>.txt</code> export; expanded <code>1,000&times;50</code> auto-growing Edit grid; landscape <code>&rarr; .do</code> History button; updated <code>help save</code>/<code>export</code>/<code>open</code>/<code>abraham</code> guides.</li>
             <li><strong>Bundled Data &amp; Benchmark:</strong> 7-significant-digit NIST Longley (1967) verification plus 5 offline sample datasets (<code>addis_retail</code>, <code>credit_default</code>, <code>eth_macro</code>, <code>eth_wages</code>, <code>firm_panel</code>).</li>
             <li><strong>Next on Roadmap:</strong> Direct <code>.docx</code>/<code>putdocx</code>/<code>putpdf</code>/<code>putexcel</code>, SPSS <code>.sav</code> export, expanded binary parsers for SAS/R files, and Google Play release. <a class="req-link" href="#contact">Suggest what comes next &rarr;</a></li>
           </ul>
@@ -1713,7 +1727,7 @@ document.querySelectorAll('#comparison img').forEach(function(im) {
   (function () {
     var vpMeta = document.getElementById("vpMeta");
     var vpBtn = document.getElementById("viewToggleBtn");
-    var DESK_VP = "width=1160, maximum-scale=5.0, user-scalable=yes";
+    var DESK_VP = "width=940, maximum-scale=5.0, user-scalable=yes";
     var MOB_VP = "width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes";
     function applyMode(mode) {
       if (!vpMeta) return;
