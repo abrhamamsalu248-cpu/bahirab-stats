@@ -1066,12 +1066,12 @@ p, li, td, th, details, summary, blockquote, .hero p, .live-note, .pay-step p, .
 
       <div class="docx-paper-card" onclick="openDocxViewer()" title="Click to open full sample Word document">
         <div class="docx-paper-head">
-          <h4>Individual Assignment</h4>
-          <p>Name: Abraham Amsalu &middot; Course: Section A<br>Bahirab Stats - Analysis Results</p>
+          <h4>Applied Econometrics — Returns to Education</h4>
+          <p>Name: Abraham Amsalu &middot; ID: BDU-ECON-2026 &middot; Course: Econometrics Lab<br>Bahirab Stats - Analysis Results</p>
         </div>
-        <img src="samples/docx_preview/img4.png" alt="Sample exported regress food_exp income table in Word document" loading="lazy" />
-        <img src="samples/docx_preview/img7.png" alt="Sample exported histogram graph in Word document" loading="lazy" style="max-height:175px; object-fit:contain; background:#F1F5F9;" />
-        <div class="docx-paper-hint">Tap to open &amp; read the full exported Word document &rarr;</div>
+        <img src="samples/docx_preview/img7.png" alt="Sample exported robust OLS regression table in Word document" loading="lazy" />
+        <img src="samples/docx_preview/img10.png" alt="Sample exported twoway scatter and linear fit graph in Word document" loading="lazy" style="max-height:175px; object-fit:contain; background:#F1F5F9;" />
+        <div class="docx-paper-hint">Tap to open &amp; read the full 4-graph exported Word document &rarr;</div>
       </div>
     </div>
   </div>
@@ -1824,42 +1824,61 @@ Standard errors in parentheses
       </div>
     </div>
     <div class="docx-page">
-      <div class="docx-doc-title">Individual Assignment</div>
-      <div class="docx-doc-meta">Name: Abraham Amsalu<br>Course: Section A</div>
+      <div class="docx-doc-title">Applied Econometrics — Returns to Education</div>
+      <div class="docx-doc-meta">Name: Abraham Amsalu<br>ID: BDU-ECON-2026<br>Course: Econometrics Lab</div>
       <div class="docx-doc-sub">Bahirab Stats - Analysis Results</div>
 
-      <div class="docx-out-lbl">Output 1: use food</div>
-      <img src="samples/docx_preview/img1.png" alt="Output 1: use food" loading="lazy" />
+      <div class="docx-out-lbl">Output 1: sysuse eth_wages, clear</div>
+      <img src="samples/docx_preview/img1.png" alt="Output 1: sysuse eth_wages, clear" loading="lazy" />
       <div class="docx-interp-lbl">Interpretation:</div>
       <div class="docx-interp-ph">Write your interpretation here...</div>
-
       <div class="docx-out-lbl">Output 2: describe</div>
       <img src="samples/docx_preview/img2.png" alt="Output 2: describe" loading="lazy" />
       <div class="docx-interp-lbl">Interpretation:</div>
       <div class="docx-interp-ph">Write your interpretation here...</div>
-
-      <div class="docx-out-lbl">Output 3: summarize</div>
-      <img src="samples/docx_preview/img3.png" alt="Output 3: summarize" loading="lazy" />
+      <div class="docx-out-lbl">Output 3: summarize lwage wage educ exper, detail</div>
+      <img src="samples/docx_preview/img3.png" alt="Output 3: summarize lwage wage educ exper, detail" loading="lazy" />
+      <img src="samples/docx_preview/img4.png" alt="Output 3: summarize lwage wage educ exper, detail" loading="lazy" />
       <div class="docx-interp-lbl">Interpretation:</div>
       <div class="docx-interp-ph">Write your interpretation here...</div>
-
-      <div class="docx-out-lbl">Output 4: regress food_exp income</div>
-      <img src="samples/docx_preview/img4.png" alt="Output 4: regress food_exp income" loading="lazy" />
+      <div class="docx-out-lbl">Output 4: histogram lwage, bin(18) normal color(teal)</div>
+      <img src="samples/docx_preview/img5.png" alt="Output 4: histogram lwage, bin(18) normal color(teal)" loading="lazy" />
+      <div class="docx-out-lbl">Figure 1: histogram lwage, bin(18) normal color(teal)</div>
+      <img src="samples/docx_preview/img6.png" alt="Figure 1: histogram lwage, bin(18) normal color(teal)" loading="lazy" />
+      <div class="docx-interp-lbl">Interpretation:</div>
+      <div class="docx-interp-ph">Write your graph interpretation here...</div>
+      <div class="docx-out-lbl">Output 5: regress lwage educ exper expersq urban female, vce(robust)</div>
+      <img src="samples/docx_preview/img7.png" alt="Output 5: regress lwage educ exper expersq urban female, vce(robust)" loading="lazy" />
       <div class="docx-interp-lbl">Interpretation:</div>
       <div class="docx-interp-ph">Write your interpretation here...</div>
-
-      <div class="docx-out-lbl">Output 5: histogram food_exp</div>
-      <img src="samples/docx_preview/img5.png" alt="Output 5: histogram food_exp" loading="lazy" />
+      <div class="docx-out-lbl">Output 6: estat hettest</div>
+      <img src="samples/docx_preview/img8.png" alt="Output 6: estat hettest" loading="lazy" />
       <div class="docx-interp-lbl">Interpretation:</div>
       <div class="docx-interp-ph">Write your interpretation here...</div>
-
-      <div class="docx-out-lbl">Output 6: summarize, detail</div>
-      <img src="samples/docx_preview/img6.png" alt="Output 6: summarize, detail" loading="lazy" />
+      <div class="docx-out-lbl">Output 7: estat vif</div>
+      <img src="samples/docx_preview/img9.png" alt="Output 7: estat vif" loading="lazy" />
       <div class="docx-interp-lbl">Interpretation:</div>
       <div class="docx-interp-ph">Write your interpretation here...</div>
-
-      <div class="docx-out-lbl">Figure 1: Graph Output</div>
-      <img src="samples/docx_preview/img7.png" alt="Figure 1: Histogram of food_exp" loading="lazy" />
+      <div class="docx-out-lbl">Output 8: twoway (scatter lwage educ, mcolor(navy)) (lfit lwage educ, lcolor(crimson))</div>
+      <img src="samples/docx_preview/img10.png" alt="Output 8: twoway (scatter lwage educ, mcolor(navy)) (lfit lwage educ, lcolor(crimson))" loading="lazy" />
+      <div class="docx-out-lbl">Figure 2: twoway (scatter lwage educ, mcolor(navy)) (lfit lwage educ, lcolor(crims</div>
+      <img src="samples/docx_preview/img11.png" alt="Figure 2: twoway (scatter lwage educ, mcolor(navy)) (lfit lwage educ, lcolor(crims" loading="lazy" />
+      <div class="docx-interp-lbl">Interpretation:</div>
+      <div class="docx-interp-ph">Write your graph interpretation here...</div>
+      <div class="docx-out-lbl">Output 9: ivregress 2sls lwage exper expersq urban (educ = dist_uni fathereduc), vce(robust)</div>
+      <img src="samples/docx_preview/img12.png" alt="Output 9: ivregress 2sls lwage exper expersq urban (educ = dist_uni fathereduc), vce(robust)" loading="lazy" />
+      <div class="docx-interp-lbl">Interpretation:</div>
+      <div class="docx-interp-ph">Write your interpretation here...</div>
+      <div class="docx-out-lbl">Output 10: graph box lwage, over(urban)</div>
+      <img src="samples/docx_preview/img13.png" alt="Output 10: graph box lwage, over(urban)" loading="lazy" />
+      <div class="docx-out-lbl">Figure 3: graph box lwage, over(urban)</div>
+      <img src="samples/docx_preview/img14.png" alt="Figure 3: graph box lwage, over(urban)" loading="lazy" />
+      <div class="docx-interp-lbl">Interpretation:</div>
+      <div class="docx-interp-ph">Write your graph interpretation here...</div>
+      <div class="docx-out-lbl">Output 11: kdensity lwage, normal</div>
+      <img src="samples/docx_preview/img15.png" alt="Output 11: kdensity lwage, normal" loading="lazy" />
+      <div class="docx-out-lbl">Figure 4: kdensity lwage, normal</div>
+      <img src="samples/docx_preview/img16.png" alt="Figure 4: kdensity lwage, normal" loading="lazy" />
       <div class="docx-interp-lbl">Interpretation:</div>
       <div class="docx-interp-ph">Write your graph interpretation here...</div>
     </div>
