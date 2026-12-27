@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-25",
+  "generated": "2026-12-27",
   "app": "Bahirab Stats",
   "version": "1.0.0",
-  "total_topics": 403,
+  "total_topics": 404,
   "auto_parsed": 355,
-  "viewer_parsed": 267,
+  "viewer_parsed": 268,
   "topics": [
     {
       "topic": "append",
@@ -370,6 +370,37 @@
         "sysuse"
       ],
       "source": "merged"
+    },
+    {
+      "topic": "docx",
+      "aliases": [
+        "word",
+        "putdocx",
+        "assignment"
+      ],
+      "category": "[D] Data Management",
+      "title": "[D] docx — Export results & graphs to submission-ready Word (.docx)",
+      "syntax": "Toolbar: 📄 Word   |   Menu: File > Export > Results document (.docx)...",
+      "menu": "Toolbar > 📄 Word   or   File > Export > Results document (.docx)...",
+      "description": "Exports your Bahirab Stats analysis session directly into a clean, editable Microsoft Word (.docx) document designed for university assignments, lab reports, and research submissions. Every command output is rendered in extra-bold, full-width monospace clarity, an editable Interpretation block is placed under every output and figure, and selected graphs are embedded right beneath the exact command that produced them in chronological order.",
+      "options": "Assignment Title, Student Name, Student ID, Course / Section, and checkboxes to select session graphs in exact command order.",
+      "examples": [
+        "sysuse eth_wages, clear",
+        "describe",
+        "summarize lwage educ exper, detail",
+        "regress lwage educ exper expersq urban female, vce(robust)",
+        "histogram lwage, bin(20) normal",
+        "twoway (scatter lwage educ) (lfit lwage educ)"
+      ],
+      "storedResults": "Creates a standard .docx file compatible with Microsoft Word, WPS Office, LibreOffice, and Google Docs.",
+      "alsoSee": [
+        "export",
+        "esttab",
+        "outreg2",
+        "save",
+        "log"
+      ],
+      "source": "viewer"
     },
     {
       "topic": "drop",
@@ -3068,81 +3099,6 @@
       "source": "StataHelpViewer.kt"
     },
     {
-      "topic": "r(3)",
-      "aliases": [
-        "r3",
-        "rc 3"
-      ],
-      "category": "[P] Return Codes",
-      "title": "[P] r(3) — no dataset in memory",
-      "syntax": "help r(3)   |   tap blue r(3); link in Results",
-      "menu": "Help > Command... (type r(3))",
-      "description": "No dataset is currently loaded in memory.\n\nCommon messages in Bahirab Stats:\n  - no dataset in memory",
-      "options": "How to fix:\nLoad a dataset first with 'use filename.dta, clear', 'sysuse eth_wages, clear', or File > Open...",
-      "examples": [
-        "clear",
-        "summarize"
-      ],
-      "storedResults": "Return code _rc = 3",
-      "alsoSee": [
-        "contents",
-        "help"
-      ],
-      "source": "StataHelpDocsAuto.kt"
-    },
-    {
-      "topic": "r(4)",
-      "aliases": [
-        "r4",
-        "rc 4"
-      ],
-      "category": "[P] Return Codes",
-      "title": "[P] r(4) — no; data in memory would be lost",
-      "syntax": "no; data in memory would be lost",
-      "menu": "File > Open...",
-      "description": "The current dataset has unsaved changes and the command would replace or clear it.\n\nCommon messages in Bahirab Stats:\n  - no; data in memory would be lost",
-      "options": "Append ', clear' (e.g., 'sysuse eth_wages, clear' or 'use data.dta, clear') or save current work first with 'save'.",
-      "examples": [
-        "sysuse eth_wages, clear",
-        "save"
-      ],
-      "storedResults": "r(4)",
-      "alsoSee": [
-        "use",
-        "sysuse",
-        "clear",
-        "save",
-        "contents",
-        "help"
-      ],
-      "source": "merged"
-    },
-    {
-      "topic": "r(9)",
-      "aliases": [
-        "r9",
-        "rc 9"
-      ],
-      "category": "[P] Return Codes",
-      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 9",
-      "syntax": "assertion is false",
-      "menu": "Data > Data utilities > Assert",
-      "description": "One or more observations violated the logical condition specified in an assert statement.",
-      "options": "How to fix:\nInspect failing rows with 'list varlist if !(condition)' or check missing values.",
-      "examples": [
-        "help assert"
-      ],
-      "storedResults": "r(9)",
-      "alsoSee": [
-        "assert",
-        "count",
-        "list",
-        "contents",
-        "help"
-      ],
-      "source": "merged"
-    },
-    {
       "topic": "r(100)",
       "aliases": [
         "r100",
@@ -3537,6 +3493,82 @@
       "source": "merged"
     },
     {
+      "topic": "r(2000)",
+      "aliases": [
+        "r2000",
+        "rc 2000"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(2000) — no observations",
+      "syntax": "no observations",
+      "menu": "File > Open...",
+      "description": "Zero non-missing observations remain after applying missing-value checks and 'if'/'in' filters.\n\nCommon messages in Bahirab Stats:\n  - missing values found in breakvar <arg> within e(sample)\n  - no failures observed\n  - no non-missing values\n  - no observations",
+      "options": "How to fix:\nVerify your 'if' expression (e.g., date range yq(YYYY,Q) matches the data), check missing values with 'misstable summarize', and confirm data is loaded.",
+      "examples": [
+        "sysuse eth_wages, clear",
+        "count"
+      ],
+      "storedResults": "r(2000)",
+      "alsoSee": [
+        "use",
+        "sysuse",
+        "count",
+        "misstable",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(2001)",
+      "aliases": [
+        "r2001",
+        "rc 2001"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(2001) — insufficient observations",
+      "syntax": "insufficient observations",
+      "menu": "Statistics > Linear models and related > Linear regression",
+      "description": "Too few non-missing observations remain to fit the model or compute the test statistic (or perfect collinearity occurred).\n\nCommon messages in Bahirab Stats:\n  - estimation failed\n  - insufficient observations\n  - insufficient observations or perfect collinearity\n  - panel estimation failed",
+      "options": "Check sample size with count, inspect missing values with misstable summarize, or reduce the number of regressors.",
+      "examples": [
+        "count",
+        "misstable summarize"
+      ],
+      "storedResults": "r(2001)",
+      "alsoSee": [
+        "r(2000)",
+        "count",
+        "regress",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
+    },
+    {
+      "topic": "r(3)",
+      "aliases": [
+        "r3",
+        "rc 3"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(3) — no dataset in memory",
+      "syntax": "help r(3)   |   tap blue r(3); link in Results",
+      "menu": "Help > Command... (type r(3))",
+      "description": "No dataset is currently loaded in memory.\n\nCommon messages in Bahirab Stats:\n  - no dataset in memory",
+      "options": "How to fix:\nLoad a dataset first with 'use filename.dta, clear', 'sysuse eth_wages, clear', or File > Open...",
+      "examples": [
+        "clear",
+        "summarize"
+      ],
+      "storedResults": "Return code _rc = 3",
+      "alsoSee": [
+        "contents",
+        "help"
+      ],
+      "source": "StataHelpDocsAuto.kt"
+    },
+    {
       "topic": "r(301)",
       "aliases": [
         "r301",
@@ -3614,6 +3646,33 @@
         "help"
       ],
       "source": "StataHelpDocsAuto.kt"
+    },
+    {
+      "topic": "r(4)",
+      "aliases": [
+        "r4",
+        "rc 4"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(4) — no; data in memory would be lost",
+      "syntax": "no; data in memory would be lost",
+      "menu": "File > Open...",
+      "description": "The current dataset has unsaved changes and the command would replace or clear it.\n\nCommon messages in Bahirab Stats:\n  - no; data in memory would be lost",
+      "options": "Append ', clear' (e.g., 'sysuse eth_wages, clear' or 'use data.dta, clear') or save current work first with 'save'.",
+      "examples": [
+        "sysuse eth_wages, clear",
+        "save"
+      ],
+      "storedResults": "r(4)",
+      "alsoSee": [
+        "use",
+        "sysuse",
+        "clear",
+        "save",
+        "contents",
+        "help"
+      ],
+      "source": "merged"
     },
     {
       "topic": "r(416)",
@@ -4080,53 +4139,25 @@
       "source": "StataHelpDocsAuto.kt"
     },
     {
-      "topic": "r(2000)",
+      "topic": "r(9)",
       "aliases": [
-        "r2000",
-        "rc 2000"
+        "r9",
+        "rc 9"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(2000) — no observations",
-      "syntax": "no observations",
-      "menu": "File > Open...",
-      "description": "Zero non-missing observations remain after applying missing-value checks and 'if'/'in' filters.\n\nCommon messages in Bahirab Stats:\n  - missing values found in breakvar <arg> within e(sample)\n  - no failures observed\n  - no non-missing values\n  - no observations",
-      "options": "How to fix:\nVerify your 'if' expression (e.g., date range yq(YYYY,Q) matches the data), check missing values with 'misstable summarize', and confirm data is loaded.",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 9",
+      "syntax": "assertion is false",
+      "menu": "Data > Data utilities > Assert",
+      "description": "One or more observations violated the logical condition specified in an assert statement.",
+      "options": "How to fix:\nInspect failing rows with 'list varlist if !(condition)' or check missing values.",
       "examples": [
-        "sysuse eth_wages, clear",
-        "count"
+        "help assert"
       ],
-      "storedResults": "r(2000)",
+      "storedResults": "r(9)",
       "alsoSee": [
-        "use",
-        "sysuse",
+        "assert",
         "count",
-        "misstable",
-        "contents",
-        "help"
-      ],
-      "source": "merged"
-    },
-    {
-      "topic": "r(2001)",
-      "aliases": [
-        "r2001",
-        "rc 2001"
-      ],
-      "category": "[P] Return Codes",
-      "title": "[P] r(2001) — insufficient observations",
-      "syntax": "insufficient observations",
-      "menu": "Statistics > Linear models and related > Linear regression",
-      "description": "Too few non-missing observations remain to fit the model or compute the test statistic (or perfect collinearity occurred).\n\nCommon messages in Bahirab Stats:\n  - estimation failed\n  - insufficient observations\n  - insufficient observations or perfect collinearity\n  - panel estimation failed",
-      "options": "Check sample size with count, inspect missing values with misstable summarize, or reduce the number of regressors.",
-      "examples": [
-        "count",
-        "misstable summarize"
-      ],
-      "storedResults": "r(2001)",
-      "alsoSee": [
-        "r(2000)",
-        "count",
-        "regress",
+        "list",
         "contents",
         "help"
       ],

@@ -1,6 +1,6 @@
 {
   "total_tokens": 770,
-  "total_help_topics": 403,
+  "total_help_topics": 404,
   "by_file": {
     "MainActivity.kt": [
       "ac",
@@ -2067,6 +2067,19 @@
       "has_examples": true
     },
     {
+      "topic": "docx",
+      "aliases": [
+        "word",
+        "putdocx",
+        "assignment"
+      ],
+      "category": "[D] Data Management",
+      "title": "[D] docx — Export results & graphs to submission-ready Word (.docx)",
+      "syntax": "Toolbar: 📄 Word   |   Menu: File > Export > Results document (.docx)...",
+      "menu": "Toolbar > 📄 Word   or   File > Export > Results document (.docx)...",
+      "has_examples": true
+    },
+    {
       "topic": "drop",
       "aliases": [],
       "category": "[D] Data Management",
@@ -3243,42 +3256,6 @@
       "has_examples": true
     },
     {
-      "topic": "r(3)",
-      "aliases": [
-        "r3",
-        "rc 3"
-      ],
-      "category": "[P] Return Codes",
-      "title": "[P] r(3) — no dataset in memory",
-      "syntax": "help r(3)   |   tap blue r(3); link in Results",
-      "menu": "Help > Command... (type r(3))",
-      "has_examples": false
-    },
-    {
-      "topic": "r(4)",
-      "aliases": [
-        "r4",
-        "rc 4"
-      ],
-      "category": "[P] Return Codes",
-      "title": "[P] r(4) — no; data in memory would be lost",
-      "syntax": "no; data in memory would be lost",
-      "menu": "File > Open...",
-      "has_examples": true
-    },
-    {
-      "topic": "r(9)",
-      "aliases": [
-        "r9",
-        "rc 9"
-      ],
-      "category": "[P] Return Codes",
-      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 9",
-      "syntax": "assertion is false",
-      "menu": "Data > Data utilities > Assert",
-      "has_examples": true
-    },
-    {
       "topic": "r(100)",
       "aliases": [
         "r100",
@@ -3459,6 +3436,42 @@
       "has_examples": true
     },
     {
+      "topic": "r(2000)",
+      "aliases": [
+        "r2000",
+        "rc 2000"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(2000) — no observations",
+      "syntax": "no observations",
+      "menu": "File > Open...",
+      "has_examples": true
+    },
+    {
+      "topic": "r(2001)",
+      "aliases": [
+        "r2001",
+        "rc 2001"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(2001) — insufficient observations",
+      "syntax": "insufficient observations",
+      "menu": "Statistics > Linear models and related > Linear regression",
+      "has_examples": true
+    },
+    {
+      "topic": "r(3)",
+      "aliases": [
+        "r3",
+        "rc 3"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(3) — no dataset in memory",
+      "syntax": "help r(3)   |   tap blue r(3); link in Results",
+      "menu": "Help > Command... (type r(3))",
+      "has_examples": false
+    },
+    {
       "topic": "r(301)",
       "aliases": [
         "r301",
@@ -3493,6 +3506,18 @@
       "syntax": "help r(322)   |   tap blue r(322); link in Results",
       "menu": "Help > Command... (type r(322))",
       "has_examples": false
+    },
+    {
+      "topic": "r(4)",
+      "aliases": [
+        "r4",
+        "rc 4"
+      ],
+      "category": "[P] Return Codes",
+      "title": "[P] r(4) — no; data in memory would be lost",
+      "syntax": "no; data in memory would be lost",
+      "menu": "File > Open...",
+      "has_examples": true
     },
     {
       "topic": "r(416)",
@@ -3723,27 +3748,15 @@
       "has_examples": false
     },
     {
-      "topic": "r(2000)",
+      "topic": "r(9)",
       "aliases": [
-        "r2000",
-        "rc 2000"
+        "r9",
+        "rc 9"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(2000) — no observations",
-      "syntax": "no observations",
-      "menu": "File > Open...",
-      "has_examples": true
-    },
-    {
-      "topic": "r(2001)",
-      "aliases": [
-        "r2001",
-        "rc 2001"
-      ],
-      "category": "[P] Return Codes",
-      "title": "[P] r(2001) — insufficient observations",
-      "syntax": "insufficient observations",
-      "menu": "Statistics > Linear models and related > Linear regression",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 9",
+      "syntax": "assertion is false",
+      "menu": "Data > Data utilities > Assert",
       "has_examples": true
     },
     {
@@ -5979,7 +5992,7 @@
     }
   ],
   "help_docs_url": "https://bahirabstats.software/help_docs.json",
-  "generated_date": "2026-12-23",
+  "generated_date": "2026-12-27",
   "token_breakdown": {
     "total_unique_tokens": 770,
     "commands_and_routines": 310,
