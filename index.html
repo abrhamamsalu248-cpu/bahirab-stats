@@ -1056,7 +1056,7 @@ p, li, td, th, details, summary, blockquote, .hero p, .live-note, .pay-step p, .
           <li><strong>Editable Assignment Header:</strong> Title, Student Name, ID, and Course formatted cleanly at the top.</li>
           <li><strong>Extra-Bold, Edge-to-Edge Tables:</strong> High-resolution monospace rendering ensures Stata tables never wrap or misalign in Word, WPS, or Google Docs.</li>
           <li><strong>Per-Command Interpretation Blocks:</strong> Ready-to-edit <em>Interpretation:</em> sections automatically placed under every command and graph.</li>
-          <li><strong>Embedded Graphs:</strong> Automatically includes your active Graph window output as <em>Figure 1</em>.</li>
+          <li><strong>Multi-Graph Chronological Embedding:</strong> Select any or all session graphs and embed each one automatically right beneath the exact command that generated it.</li>
         </ul>
         <div class="docx-actions">
           <button type="button" class="btn btn-primary" style="border:none; cursor:pointer;" onclick="openDocxViewer()">Open &amp; View Sample Document</button>
@@ -1072,6 +1072,44 @@ p, li, td, th, details, summary, blockquote, .hero p, .live-note, .pay-step p, .
         <img src="samples/docx_preview/img4.png" alt="Sample exported regress food_exp income table in Word document" loading="lazy" />
         <img src="samples/docx_preview/img7.png" alt="Sample exported histogram graph in Word document" loading="lazy" style="max-height:175px; object-fit:contain; background:#F1F5F9;" />
         <div class="docx-paper-hint">Tap to open &amp; read the full exported Word document &rarr;</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="beyond-stata" style="background:#fff; border-top:1px solid var(--border); padding:46px 0;">
+  <div class="container">
+    <div style="text-align:center; max-width:740px; margin:0 auto 28px;">
+      <span class="docx-badge" style="display:inline-block; margin-bottom:10px;">BEYOND DESKTOP STATA</span>
+      <h2 style="margin:0 0 10px; color:var(--navy);">Workflow Advantages Built for Speed &amp; Reproducibility</h2>
+      <p style="margin:0; color:var(--muted); font-size:0.96rem;">
+        Bahirab Stats keeps familiar Stata syntax while removing repetitive manual steps that slow down students, researchers, and mobile analysts on traditional desktop workflows.
+      </p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px;">
+      <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:14px; padding:22px;">
+        <div style="font-size:0.78rem; font-weight:800; letter-spacing:.04em; color:#0F766E; text-transform:uppercase; margin-bottom:6px;">Reproducible Scripting</div>
+        <h3 style="margin:0 0 8px; font-size:1.06rem; color:var(--navy);">1-Tap History &rarr; <code>.do</code> Script (<code>&rarr; .do</code>)</h3>
+        <p style="margin:0; font-size:0.92rem; color:#334155; line-height:1.6;">
+          Instead of right-clicking history, selecting commands, and typing boilerplate manually, one tap sends your entire session into the Do-file Editor with a timestamped header, commented <code>clear all</code>, <code>set more off</code>, and <code>capture log close</code> ready to execute or share.
+        </p>
+      </div>
+
+      <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:14px; padding:22px;">
+        <div style="font-size:0.78rem; font-weight:800; letter-spacing:.04em; color:#1D4ED8; text-transform:uppercase; margin-bottom:6px;">Zero-Code Reporting</div>
+        <h3 style="margin:0 0 8px; font-size:1.06rem; color:var(--navy);">1-Tap Word (<code>.docx</code>) Without <code>putdocx</code></h3>
+        <p style="margin:0; font-size:0.92rem; color:#334155; line-height:1.6;">
+          Skip <code>putdocx</code> scripting, third-party add-ons, and misaligned copy-pasted tables. Export your full Results window, editable <em>Interpretation</em> blocks, and selected graphs in exact chronological order in seconds.
+        </p>
+      </div>
+
+      <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:14px; padding:22px;">
+        <div style="font-size:0.78rem; font-weight:800; letter-spacing:.04em; color:#7C3AED; text-transform:uppercase; margin-bottom:6px;">Zero-Setup Portability</div>
+        <h3 style="margin:0 0 8px; font-size:1.06rem; color:var(--navy);">100% Offline Native Mobile Engine</h3>
+        <p style="margin:0; font-size:0.92rem; color:#334155; line-height:1.6;">
+          Run regressions, diagnostics, panel estimators, time-series models, and publication-grade graphs directly on Android&mdash;no cloud server, no internet connection, and no Python, R, or terminal setup required.
+        </p>
       </div>
     </div>
   </div>
