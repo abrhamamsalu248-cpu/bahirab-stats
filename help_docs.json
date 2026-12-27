@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23",
+  "generated": "2026-12-25",
   "app": "Bahirab Stats",
   "version": "1.0.0",
   "total_topics": 403,
@@ -3079,7 +3079,10 @@
       "menu": "Help > Command... (type r(3))",
       "description": "No dataset is currently loaded in memory.\n\nCommon messages in Bahirab Stats:\n  - no dataset in memory",
       "options": "How to fix:\nLoad a dataset first with 'use filename.dta, clear', 'sysuse eth_wages, clear', or File > Open...",
-      "examples": [],
+      "examples": [
+        "clear",
+        "summarize"
+      ],
       "storedResults": "Return code _rc = 3",
       "alsoSee": [
         "contents",
@@ -3394,7 +3397,10 @@
       "menu": "Help > Command... (type r(119))",
       "description": "A survival-analysis command was run before declaring survival time and failure variables.\n\nCommon messages in Bahirab Stats:\n  - data not st (run stset first)\n  - data not st (run stset timevar, failure(failvar) first)\n  - data not stset; run stset timevar, failure(failvar) first\n  - failure variable required in stset",
       "options": "How to fix:\nRun 'stset timevar, failure(failvar)' first, then retry the survival command (e.g., stcox, streg, stcrreg, sts).",
-      "examples": [],
+      "examples": [
+        "sysuse eth_wages, clear",
+        "stcox educ exper"
+      ],
       "storedResults": "Return code _rc = 119",
       "alsoSee": [
         "contents",
@@ -3597,7 +3603,11 @@
       "menu": "Help > Command... (type r(322))",
       "description": "A variable or term referenced in a postestimation command is absent from the active model's covariate list.\n\nCommon messages in Bahirab Stats:\n  - <arg> not found in list of covariates",
       "options": "How to fix:\nCheck the exact variable names in the preceding estimation table.",
-      "examples": [],
+      "examples": [
+        "sysuse eth_wages, clear",
+        "regress wage educ exper",
+        "test nonexistent_var"
+      ],
       "storedResults": "Return code _rc = 322",
       "alsoSee": [
         "contents",
@@ -3617,7 +3627,11 @@
       "menu": "Help > Command... (type r(416))",
       "description": "Missing values were encountered in a series where the command (e.g., tsfilter) requires contiguous non-missing data.\n\nCommon messages in Bahirab Stats:\n  - missing values encountered in tsfilter",
       "options": "How to fix:\nRestrict the sample with 'if !missing(var)' or interpolate/fill missing values before running tsfilter.",
-      "examples": [],
+      "examples": [
+        "sysuse eth_wages, clear",
+        "replace exper = . in 1",
+        "mkmat exper, matrix(M)"
+      ],
       "storedResults": "Return code _rc = 416",
       "alsoSee": [
         "contents",
@@ -3637,7 +3651,15 @@
       "menu": "Help > Command... (type r(420))",
       "description": "A command expecting exactly 2 groups or at least 2 distinct groups (e.g., ranksum, kwallis, ttest) found the wrong count.\n\nCommon messages in Bahirab Stats:\n  - <arg> takes on <arg> values, not 2\n  - kwallis requires at least 2 groups\n  - more than 2 groups found, only 2 allowed in ttest, by()\n  - ranksum requires exactly 2 groups (found <arg>)",
       "options": "How to fix:\nCheck group counts with 'tabulate groupvar' and restrict to the intended groups with 'if'.",
-      "examples": [],
+      "examples": [
+        "clear",
+        "input byte grp double y",
+        "1 10",
+        "2 20",
+        "3 30",
+        "end",
+        "ttest y, by(grp)"
+      ],
       "storedResults": "Return code _rc = 420",
       "alsoSee": [
         "contents",
@@ -3683,7 +3705,10 @@
       "menu": "Help > Command... (type r(450))",
       "description": "A binary-outcome command expected a 0/1 variable but encountered other values.\n\nCommon messages in Bahirab Stats:\n  - <arg> is not a 0/1 variable",
       "options": "How to fix:\nInspect values with 'tabulate varname' and recode to 0 and 1 if appropriate.",
-      "examples": [],
+      "examples": [
+        "sysuse eth_wages, clear",
+        "logit educ wage"
+      ],
       "storedResults": "Return code _rc = 450",
       "alsoSee": [
         "contents",
@@ -3703,7 +3728,14 @@
       "menu": "Help > Command... (type r(451))",
       "description": "Duplicate time indices were found where unique time values are required (e.g., 'tsset').\n\nCommon messages in Bahirab Stats:\n  - repeated time values in sample; restrict to one panel with if or use tsset",
       "options": "How to fix:\nFor panel data, use 'xtset idvar timevar' instead of 'tsset', or restrict to one panel with 'if idvar == #'.",
-      "examples": [],
+      "examples": [
+        "clear",
+        "input int year double y",
+        "2024 10",
+        "2024 12",
+        "end",
+        "tsset year"
+      ],
       "storedResults": "Return code _rc = 451",
       "alsoSee": [
         "contents",
@@ -3751,7 +3783,10 @@
       "menu": "Help > Command... (type r(481))",
       "description": "An instrumental-variables (2SLS/xtivreg) model failed the order condition for identification.\n\nCommon messages in Bahirab Stats:\n  - 2SLS identification failed (order condition requires instruments >= endogenous)\n  - xtivreg fd identification failed\n  - xtivreg identification failed",
       "options": "How to fix:\nInclude at least as many excluded instruments as endogenous regressors.",
-      "examples": [],
+      "examples": [
+        "sysuse eth_wages, clear",
+        "ivregress 2sls wage (educ exper = urban)"
+      ],
       "storedResults": "Return code _rc = 481",
       "alsoSee": [
         "contents",
@@ -3771,7 +3806,12 @@
       "menu": "Help > Command... (type r(498))",
       "description": "Models being compared (e.g., Hausman test) have incompatible predictors or no common coefficients.\n\nCommon messages in Bahirab Stats:\n  - models have different predictors\n  - no common coefficients found between <arg> and <arg>",
       "options": "How to fix:\nEnsure both models include the same overlapping set of explanatory variables.",
-      "examples": [],
+      "examples": [
+        "sysuse eth_wages, clear",
+        "regress wage educ",
+        "estimates store m1",
+        "hausman m1 m2"
+      ],
       "storedResults": "Return code _rc = 498",
       "alsoSee": [
         "contents",
@@ -3791,7 +3831,14 @@
       "menu": "Help > Command... (type r(499))",
       "description": "At least 2 groups are required, but only 1 group was found in the active sample.\n\nCommon messages in Bahirab Stats:\n  - 1 group found, 2 or more required",
       "options": "How to fix:\nCheck 'tabulate groupvar if ...' and widen the sample filter so 2 or more groups remain.",
-      "examples": [],
+      "examples": [
+        "clear",
+        "input byte g double y",
+        "1 10",
+        "1 12",
+        "end",
+        "oneway y g"
+      ],
       "storedResults": "Return code _rc = 499",
       "alsoSee": [
         "contents",
@@ -3811,7 +3858,11 @@
       "menu": "Help > Command... (type r(503))",
       "description": "Matrix dimensions do not match for the requested matrix operation.\n\nCommon messages in Bahirab Stats:\n  - conformability error",
       "options": "How to fix:\nInspect matrix dimensions with 'matrix list' before multiplying, adding, or assigning.",
-      "examples": [],
+      "examples": [
+        "matrix A = (1, 2 \\ 3, 4)",
+        "matrix B = (1, 2, 3)",
+        "matrix C = A * B"
+      ],
       "storedResults": "Return code _rc = 503",
       "alsoSee": [
         "contents",
@@ -3831,7 +3882,10 @@
       "menu": "Help > Command... (type r(505))",
       "description": "The requested matrix operation (e.g., inverse or determinant) requires a square matrix.\n\nCommon messages in Bahirab Stats:\n  - matrix not square",
       "options": "How to fix:\nCheck rows and columns with 'matrix list'.",
-      "examples": [],
+      "examples": [
+        "matrix A = (1, 2, 3 \\ 4, 5, 6)",
+        "matrix B = inv(A)"
+      ],
       "storedResults": "Return code _rc = 505",
       "alsoSee": [
         "contents",
@@ -3851,7 +3905,10 @@
       "menu": "Help > Command... (type r(506))",
       "description": "A covariance matrix or V_b - V_B matrix is singular, contains missing values, or is not positive definite.\n\nCommon messages in Bahirab Stats:\n  - V_b - V_B is not positive definite\n  - matrix has missing values or is singular\n  - matrix not positive definite",
       "options": "How to fix:\nCheck for perfect collinearity among regressors, zero-variance variables, or small-sample issues.",
-      "examples": [],
+      "examples": [
+        "matrix A = (1, 2 \\ 2, 4)",
+        "matrix B = inv(A)"
+      ],
       "storedResults": "Return code _rc = 506",
       "alsoSee": [
         "contents",
@@ -3898,7 +3955,9 @@
       "menu": "Help > Command... (type r(603))",
       "description": "Saving or creating a file failed (permissions, invalid filename, or folder access error).\n\nCommon messages in Bahirab Stats:\n  - could not create <arg>\n  - could not create <arg> in folder\n  - export failed: <arg>\n  - save failed: <arg>",
       "options": "How to fix:\nUse the Save As picker to choose a writable folder and valid filename, and verify storage space.",
-      "examples": [],
+      "examples": [
+        "save \"/nonexistent_dir/test.dta\", replace"
+      ],
       "storedResults": "Return code _rc = 603",
       "alsoSee": [
         "contents",
@@ -3918,7 +3977,10 @@
       "menu": "Help > Command... (type r(604))",
       "description": "A log file is already active when 'log using' was called.\n\nCommon messages in Bahirab Stats:\n  - log file already open",
       "options": "How to fix:\nClose the active log first with 'log close' (or 'capture log close'), then open a new log.",
-      "examples": [],
+      "examples": [
+        "log using \"a.log\", replace",
+        "log using \"b.log\", replace"
+      ],
       "storedResults": "Return code _rc = 604",
       "alsoSee": [
         "contents",
@@ -3938,7 +4000,10 @@
       "menu": "Help > Command... (type r(606))",
       "description": "A 'log close' or 'log query' command was run with no open log file.\n\nCommon messages in Bahirab Stats:\n  - no log file open",
       "options": "How to fix:\nStart a log with 'log using session.log' first, or guard closing with 'capture log close'.",
-      "examples": [],
+      "examples": [
+        "capture log close",
+        "log close"
+      ],
       "storedResults": "Return code _rc = 606",
       "alsoSee": [
         "contents",
@@ -3958,7 +4023,9 @@
       "menu": "Help > Command... (type r(610))",
       "description": "The file could not be read as a valid .dta, .xlsx, or .csv dataset.\n\nCommon messages in Bahirab Stats:\n  - error reading <arg>: <arg>\n  - unable to read <arg>",
       "options": "How to fix:\nConfirm the file is not corrupted and matches its extension (.dta, .xlsx, or .csv).",
-      "examples": [],
+      "examples": [
+        "use \"not_a_valid_stata_file.txt\", clear"
+      ],
       "storedResults": "Return code _rc = 610",
       "alsoSee": [
         "contents",
@@ -3978,7 +4045,10 @@
       "menu": "Help > Command... (type r(612))",
       "description": "A '{' block (foreach, forvalues, while, if, capture, quietly) reached the end of the script without a matching '}'.\n\nCommon messages in Bahirab Stats:\n  - unexpected end of file (unclosed '{' block)",
       "options": "How to fix:\nEnsure every opening '{' has a matching '}' on its own line.",
-      "examples": [],
+      "examples": [
+        "if (1 == 1) {",
+        "  display \"missing closing brace\""
+      ],
       "storedResults": "Return code _rc = 612",
       "alsoSee": [
         "contents",
@@ -3998,7 +4068,10 @@
       "menu": "Help > Command... (type r(622))",
       "description": "'restore' was called without a preceding 'preserve'.\n\nCommon messages in Bahirab Stats:\n  - nothing to restore",
       "options": "How to fix:\nRun 'preserve' before modifying/dropping data if you plan to roll back with 'restore'.",
-      "examples": [],
+      "examples": [
+        "clear",
+        "restore"
+      ],
       "storedResults": "Return code _rc = 622",
       "alsoSee": [
         "contents",
