@@ -1,11 +1,35 @@
 {
-  "generated": "2026-12-27",
+  "generated": "2026-12-29",
   "app": "Bahirab Stats",
   "version": "1.0.0",
-  "total_topics": 404,
+  "total_topics": 408,
   "auto_parsed": 355,
-  "viewer_parsed": 268,
+  "viewer_parsed": 271,
   "topics": [
+    {
+      "topic": "abraham",
+      "aliases": [
+        "bahirab"
+      ],
+      "category": "[P] About & Meta",
+      "title": "[P] abraham / bahirab — About the developer & Bahirab Stats",
+      "syntax": "abraham   |   bahirab",
+      "menu": "Help > About Bahirab Stats",
+      "description": "Bahirab Stats is an independent, offline Stata-compatible statistical and econometric workstation for Android created by Abraham Amsalu Goshu (Bahirab). Not affiliated with StataCorp LLC or any university.",
+      "options": "No options. Use Help > Online Help & Docs for https://bahirabstats.software/commands.html.",
+      "examples": [
+        "bahirab",
+        "abraham"
+      ],
+      "storedResults": "None",
+      "alsoSee": [
+        "save",
+        "export",
+        "use",
+        "clear"
+      ],
+      "source": "StataHelpViewer.kt"
+    },
     {
       "topic": "append",
       "aliases": [],
@@ -382,8 +406,8 @@
       "title": "[D] docx — Export results & graphs to submission-ready Word (.docx)",
       "syntax": "Toolbar: 📄 Word   |   Menu: File > Export > Results document (.docx)...",
       "menu": "Toolbar > 📄 Word   or   File > Export > Results document (.docx)...",
-      "description": "Exports your Bahirab Stats analysis session directly into a clean, editable Microsoft Word (.docx) document designed for university assignments, lab reports, and research submissions. Every command output is rendered in extra-bold, full-width monospace clarity, an editable Interpretation block is placed under every output and figure, and selected graphs are embedded right beneath the exact command that produced them in chronological order.",
-      "options": "Assignment Title, Student Name, Student ID, Course / Section, and checkboxes to select session graphs in exact command order.",
+      "description": "Exports your Bahirab Stats analysis session directly into a clean, editable Microsoft Word (.docx) document designed for university assignments, lab reports, and research submissions. Every command output is rendered in full-width monospace clarity so Stata tables never wrap or misalign in Word, WPS Office, LibreOffice, or Google Docs. An editable Interpretation block is placed automatically under every output and figure, and selected graphs are paired chronologically under the exact command that produced them (skipping nograph/nodraw commands and detecting comma-separated graph commands such as lroc,).",
+      "options": "Export dialog options:\n  Assignment Title — optional document heading (also used for the default .docx filename).\n  Student Name / Student ID / Course / Section — optional header metadata; blank fields are omitted cleanly.\n  Startup banner — optional Bahirab Stats ASCII banner framed with a navy (#1A476F) border and navy/maroon top accent line.\n  Graphs to include — retains up to 50 session graphs (sessionDocxGraphs). Selected graphs are inserted as Figure 1, Figure 2, ... under matching graph commands; unmatched graphs are appended safely at the end instead of shifting onto clear/non-graph outputs.\n  Offline & self-contained — written natively on your device with no internet required.",
       "examples": [
         "sysuse eth_wages, clear",
         "describe",
@@ -487,19 +511,21 @@
       "title": "[D] egen — Extensions to generate (group and row aggregations)",
       "syntax": "egen [type] newvar = fcn(arguments) [if] [in] [, by(groupvar)]",
       "menu": "Data > Create or change data > Create new variable (extended)",
-      "description": "Creates variables using extended functions across groups or rows.\n  - Summary / group stats: mean, total (sum), sd, var (variance), semean, cv, min, max, range, count (n, freq), median (p50), p1/p5/p10/p25/p75/p90/p95/p99, iqr, mad, mdev, mode, skewness (skew), kurtosis (kurt).\n  - Ranking & scaling: rank, std (zscore), pc (percent share; use prop for 0-1 proportion), pctile (requires p(#)).\n  - Multi-variable & structural: group, tag, seq, diff, concat.\n  - Row-wise (supports wildcards and var1-varK ranges): rowmean, rowtotal (rowsum), rowmin, rowmax, rowsd, rowfirst, rowlast, rowmedian, rowmiss, rownonmiss.",
-      "options": "by(groupvars) — group-level calculation; p(#) — percentile (0-100) for pctile(); prop — proportion instead of percent for pc(); missing — return missing when all inputs missing in rowtotal(); punct(str) — separator for concat().",
+      "description": "Creates variables using extended functions across groups or rows. Honors an explicit numeric storage type (byte, int, long, float, double) or the session default set via 'set type'.\n  - Summary / group stats: mean, total (sum), sd, var (variance), semean, cv, min, max, range, count (n, freq), median (p50), p1/p5/p10/p25/p75/p90/p95/p99, iqr, mad, mdev, mode, skewness (skew), kurtosis (kurt).\n  - Ranking & scaling: rank, std (zscore), pc (percent share; use prop for 0-1 proportion), pctile (requires p(#)).\n  - Multi-variable & structural: group, tag, seq, diff, concat.\n  - Row-wise (supports wildcards and var1-varK ranges): rowmean, rowtotal (rowsum), rowmin, rowmax, rowsd, rowfirst, rowlast, rowmedian, rowmiss, rownonmiss.",
+      "options": "type — optional storage type: byte, int, long, float, or double (defaults to 'set type').\nby(groupvars) — group-level calculation; p(#) — percentile (0-100) for pctile(); prop — proportion instead of percent for pc(); missing — return missing when all inputs missing in rowtotal(); punct(str) — separator for concat().",
       "examples": [
         "sysuse eth_wages, clear",
         "egen mean_wage_reg = mean(wage), by(region)",
+        "egen int n_reg = count(wage), by(region)",
         "egen iqr_wage = iqr(wage), by(region)",
         "egen z_educ = std(educ)",
-        "egen miss_n = rowmiss(wage educ)",
-        "list region wage mean_wage_reg iqr_wage z_educ in 1/10"
+        "egen miss_n = rowmiss(wage educ)"
       ],
       "storedResults": "None",
       "alsoSee": [
         "generate",
+        "recast",
+        "set",
         "collapse",
         "bysort",
         "tabstat"
@@ -632,23 +658,52 @@
       "title": "[D] generate — Create a new variable",
       "syntax": "g[enerate] [type] newvar = exp [if] [in]",
       "menu": "Data > Create or change data > Create new variable",
-      "description": "Creates a new numeric or string variable evaluated row-by-row from algebraic, logical, mathematical (ln, exp, sqrt, abs, round, int), or time-series (L., D., F.) expressions.",
-      "options": "Supports system variables _n (current observation number) and _N (total observations).\n\nReturn codes:\n  - r(110)\n  - r(111)\n  - r(198)\n  - r(2000)",
+      "description": "Creates a new numeric or string variable evaluated row-by-row from algebraic, logical, mathematical (ln, exp, sqrt, abs, round, int), or time-series (L., D., F.) expressions. Honors an explicit numeric storage type (byte, int, long, float, double) or the session default set via 'set type'.",
+      "options": "type — optional storage type: byte, int, long, float, or double (defaults to 'set type'). Supports system variables _n (current observation number) and _N (total observations).\n\nReturn codes:\n  - r(110)\n  - r(111)\n  - r(198)\n  - r(2000)",
       "examples": [
         "sysuse eth_wages, clear",
-        "generate ln_wage_check = ln(wage)",
-        "generate high_educ = (educ >= 14)",
-        "summarize ln_wage_check high_educ"
+        "set type float",
+        "generate double y_d = ln(wage)",
+        "generate byte high_educ = (educ >= 14)",
+        "describe y_d high_educ"
       ],
       "storedResults": "None",
       "alsoSee": [
         "replace",
         "egen",
+        "recast",
+        "set",
+        "compress",
         "recode",
-        "xtile",
         "drop"
       ],
       "source": "merged"
+    },
+    {
+      "topic": "graph combine",
+      "aliases": [
+        "gr combine",
+        "combine"
+      ],
+      "category": "[G] Graphics",
+      "title": "[G] graph combine — Combine multiple named or saved graphs",
+      "syntax": "gr[aph] combine name1 name2 [...] [, cols(#) title(\"...\") note(\"...\") caption(\"...\") scheme(...) name(...) saving(...) nodraw]",
+      "menu": "Graphics > Combine graphs (graph combine)...",
+      "description": "Arranges two or more previously generated graphs stored in memory via name(...) or saving(...) nodraw into a single multi-panel figure.",
+      "options": "cols(#) — number of columns in the combined grid.\nCommon graph options: title(), subtitle(), note(), caption(), scheme(s1color|s1rcolor|s2mono|s1mono|economist|sj|stcolor), name(), saving(), nodraw.",
+      "examples": [
+        "twoway scatter y_val x_raw, saving(g_bg) nodraw",
+        "graph combine t_sorted g_bg k1 gb1, cols(2) title(\"Combined Check\") note(\"Combined note\") caption(\"Combined cap\") scheme(s2mono) name(gc1)"
+      ],
+      "storedResults": "None",
+      "alsoSee": [
+        "graph",
+        "twoway",
+        "histogram",
+        "kdensity",
+        "docx"
+      ],
+      "source": "StataHelpViewer.kt"
     },
     {
       "topic": "gsort",
@@ -1066,6 +1121,29 @@
       "source": "merged"
     },
     {
+      "topic": "open",
+      "aliases": [],
+      "category": "[D] Data Management",
+      "title": "[D] open — How to open datasets & scripts (use / import / do)",
+      "syntax": "use filename.dta [, clear]   |   import excel|delimited using file [, clear]",
+      "menu": "File > Open... (or tap any dataset in Telegram / File Manager)",
+      "description": "In Stata syntax, datasets are loaded with use (for .dta files) or import (for .xlsx, .xls, .ods, .csv, .tsv, .txt). You can also open .sav/.zsav, .json/.jsonl/.ndjson, .xml, .do scripts, and compressed archives (.zip, .rar, .7z, .tar, .gz, .bz2, .xz) via File > Open... or Android Open With.",
+      "options": "clear — replaces the dataset currently in memory.\nfirstrow — uses row 1 of spreadsheet files as variable names.",
+      "examples": [
+        "sysuse eth_wages, clear",
+        "import delimited using data.csv, clear",
+        "describe"
+      ],
+      "storedResults": "None",
+      "alsoSee": [
+        "use",
+        "import",
+        "save",
+        "clear"
+      ],
+      "source": "StataHelpViewer.kt"
+    },
+    {
       "topic": "order",
       "aliases": [],
       "category": "[D] Data Management",
@@ -1149,6 +1227,31 @@
         "use"
       ],
       "source": "merged"
+    },
+    {
+      "topic": "recast",
+      "aliases": [],
+      "category": "[D] Data Management",
+      "title": "[D] recast — Change storage type of numeric variables",
+      "syntax": "recast type varlist [, force]",
+      "menu": "Data > Create or change data > Recast variable storage type (recast)...",
+      "description": "Changes the storage type of one or more existing numeric variables to byte, int, long, float, or double. Supports '_all' and variable wildcards. Without 'force', variables that would lose precision or overflow into missing values are left unchanged.",
+      "options": "type — byte, int, long, float, or double.\nforce — allow changing/truncating values (out-of-range values become missing).\nReturn codes: r(198) invalid syntax/type, r(111) variable not found, r(109) string variable.",
+      "examples": [
+        "recast float y_val",
+        "recast int grp",
+        "recast byte passed, force"
+      ],
+      "storedResults": "None",
+      "alsoSee": [
+        "compress",
+        "set",
+        "generate",
+        "egen",
+        "describe",
+        "format"
+      ],
+      "source": "StataHelpViewer.kt"
     },
     {
       "topic": "recode",
@@ -1459,7 +1562,7 @@
       "title": "Bahirab Stats 1.0 — Reference Manual & Help Contents",
       "syntax": "help <command>   |   search <keyword>   |   help r(199)",
       "menu": "Help > Contents (help)",
-      "description": "Complete offline reference manual covering 360 help topics and 43 return-code references across statistical, econometric, data management, graphics, panel, time-series, and postestimation commands in Bahirab Stats 1.0. Tap any category or command below, or type 'search <keyword>' in the box above.",
+      "description": "Complete offline reference manual covering 386 merged in-app help sheets (341 command/topic sheets, 43 return-code guides, and 2 guide pages; 408 on the web reference) across statistical, econometric, data management, graphics, panel, time-series, and postestimation commands in Bahirab Stats 1.0. Tap any category or command below, or type 'search <keyword>' in the box above.",
       "options": "Categories: [D] Data Management | [R] Base Reference & Postestimation | [XT] Panel Data | [TS] Time Series | [G] Graphics | [SVY/ST/MVA] Specialized | [P] Programming & Return Codes",
       "examples": [
         "sysuse dir",
@@ -1493,7 +1596,7 @@
       "syntax": "sysuse eth_wages, clear   |   help regress   |   search panel",
       "menu": "Help > Advice",
       "description": "Bahirab Stats 1.0 is an independent mobile statistical and econometric workstation supporting Stata-compatible command syntax and native .dta datasets. Load one of the 5 built-in datasets via File > Example Datasets... or open your own .dta, .xlsx, .csv, or .do files via File > Open.",
-      "options": "1. Tap any command under Examples to execute it directly in the Results window.\n2. Type 'help <command>' or 'h <abbrev>' in the Command bar for instant syntax reference.\n3. Type 'search <keyword>' to search across all 360 help topics and 43 return codes.",
+      "options": "1. Tap any command under Examples to execute it directly in the Results window.\n2. Type 'help <command>' or 'h <abbrev>' in the Command bar for instant syntax reference.\n3. Type 'search <keyword>' to search across all 386 merged in-app help sheets (408 published on the web reference).",
       "examples": [
         "sysuse eth_wages, clear",
         "describe",
@@ -1522,7 +1625,7 @@
       "title": "[GS] What's New — Bahirab Stats 1.0 Release Notes",
       "syntax": "about   |   version   |   sysuse dir",
       "menu": "Help > What's New",
-      "description": "Bahirab Stats 1.0 includes 360 command/topic help pages and 43 return-code guides covering statistical and econometric commands, binary .dta file I/O, publication-style S2Color graphics (.PNG/.PDF export), Do-file script editor, Data Editor, Variables Manager, and 5 built-in original econometrics datasets.",
+      "description": "Bahirab Stats 1.0 includes 386 merged in-app help sheets (341 command/topic sheets, 43 return-code guides, and 2 guide pages; 408 browsable entries published on the web reference including combined aliases and search sheets). Latest additions: submission-ready Word (.docx) export with navy/maroon startup banner & up to 50 paired graphs; Stata-style by() paneling for twoway/histogram/kdensity; log/reverse axes for twoway & box/hbox; kdensity student()/addplot()/gen()/at(); graph hbar/hbox/combine; set type & recast with Data menu items; native Excel (.xlsx) & TSV (.tsv) exports; auto-formatted esttab/outreg2 tables; Results .txt export; 1,000x50 Data Editor grid; and expanded help guides.",
       "options": "Built-in offline datasets: eth_wages (Cross-Section & IV/2SLS), credit_default (Probit & Logit), eth_macro (Time-Series ARDL/VAR), firm_panel (Panel FE/RE), and addis_retail (OLS & Quadratic).",
       "examples": [
         "about",
@@ -1770,15 +1873,18 @@
       "aliases": [],
       "category": "[G] Graphics",
       "title": "[G] dotplot — Dot chart",
-      "syntax": "dotplot varname [if] [in] [, over(groupvar)]",
-      "menu": "Graphics > Dot chart (dotplot)...",
+      "syntax": "dotplot varname [if] [in] [, color(...) title(\"...\") note(\"...\") caption(\"...\") scheme(...) name(...) saving(...) nodraw]",
+      "menu": "Graphics > Distributional graphs > Dot chart (dotplot)...",
       "description": "Displays a stacked dot distribution plot showing every observation along the vertical scale, making clusters, skewness, gaps, and outliers easy to spot in small-to-medium samples.",
-      "options": "Return codes:\n  - r(100): varname required\n  - r(111): variable <arg> not found\n  - r(2000): no observations",
+      "options": "Common graph options: color(), title(), subtitle(), xtitle(), ytitle(), note(), caption(), scheme(s1color|s1rcolor|s2mono|s1mono|economist|sj|stcolor), name(), saving(), nodraw.\n\nReturn codes:\n  - r(100): varname required\n  - r(111): variable <arg> not found\n  - r(2000): no observations",
       "examples": [
-        "sysuse eth_wages, clear\ndotplot wage"
+        "dotplot fertilizer_amount, color(purple) title(\"Dotplot custom\") name(dp1)"
       ],
       "storedResults": "Run 'return list' or 'ereturn list' after execution to inspect stored results.",
       "alsoSee": [
+        "graph",
+        "histogram",
+        "kdensity",
         "stem"
       ],
       "source": "StataHelpDocsAuto.kt"
@@ -1791,22 +1897,24 @@
         "grap"
       ],
       "category": "[G] Graphics",
-      "title": "[G] graph — Box plots, bar charts, pie charts, and graph export",
-      "syntax": "gr[aph] box varlist [, over(groupvar)]\ngr[aph] bar (mean) varlist, over(groupvar)\ngr[aph] pie varname, over(groupvar)\ngr[aph] export filename.{png|pdf}",
-      "menu": "Graphics > Box plot / Bar chart / Pie chart",
-      "description": "Creates box-and-whisker plots, group bar charts, pie charts, and exports the active graph to .PNG or .PDF.\n\nPrerequisites & behavior:\n  - Supports Stata [if] and [in] sample qualifiers.\n  - Expects numeric variable(s) where specified (raises r(109) on string mismatch).",
-      "options": "over(groupvar) — groups visual elements by category.\n\nReturn codes:\n  - r(100)\n  - r(109)\n  - r(111)\n  - r(198)",
+      "title": "[G] graph — Box, bar, pie, matrix, combine, and graph export",
+      "syntax": "gr[aph] box|hbox varlist [, over(g) yscale(log|reverse) yline(#) ...]\ngr[aph] bar|hbar (stat) varlist [, over(g) blabel(bar) yline(#) ...]\ngr[aph] pie varname, over(g) [plabel(all percent) ...]\ngr[aph] matrix varlist\ngr[aph] combine name1 name2 ... [, cols(#) ...]\ngr[aph] export filename.{png|pdf}",
+      "menu": "Graphics > Box / Horizontal box / Bar / Horizontal bar / Pie / Scatterplot matrix / Combine graphs",
+      "description": "Creates summary charts (graph box, graph hbox, graph bar, graph hbar, graph pie, graph matrix), combines saved/named graphs (graph combine), and exports images via 'graph export file.png|pdf'.\n\nPrerequisites & behavior:\n  - Supports Stata [if] and [in] sample qualifiers.\n  - Expects numeric variable(s) where specified (raises r(109) on string mismatch).",
+      "options": "over(groupvar) — group by category; blabel(bar) / plabel(all percent) — value/percent labels.\nyscale(log) / yscale(reverse) — log (base-10 original ticks; r(2000) if no positive values) and reversed axis on box/hbox.\nCommon graph options: color(), title(), subtitle(), xtitle(), ytitle(), note(), caption(), legend(off), xline(), yline(), xlabel(), ylabel(), xscale(), yscale(), scheme(s1color|s1rcolor|s2mono|s1mono|economist|sj|stcolor), name(), saving(), nodraw.\n\nReturn codes:\n  - r(100)\n  - r(109)\n  - r(111)\n  - r(198)",
       "examples": [
-        "sysuse eth_wages, clear",
-        "graph box wage, over(region)",
-        "graph bar (mean) wage, over(region)"
+        "graph bar (mean) y_val fertilizer_amount, over(grp) blabel(bar) yline(100) scheme(s1color)",
+        "graph hbar (median) y_val, over(grp) blabel(bar) color(sienna)",
+        "graph box skewed_inc, over(grp) yscale(log) yline(1000)",
+        "graph hbox skewed_inc, over(grp) yscale(log reverse) color(dkorange)"
       ],
       "storedResults": "None",
       "alsoSee": [
+        "graph combine",
         "twoway",
         "histogram",
         "kdensity",
-        "avplot",
+        "dotplot",
         "rvfplot"
       ],
       "source": "merged"
@@ -1822,13 +1930,14 @@
       ],
       "category": "[G] Graphics",
       "title": "[G] histogram — Histograms for continuous and discrete variables",
-      "syntax": "hist[ogram] varname [if] [in] [, bin(#) normal density frequency percent title(\"...\")]",
-      "menu": "Graphics > Histogram",
-      "description": "Computes optimal bin widths and plots frequency, density, or percentage histograms with an optional overlaid normal density curve.\n\nPrerequisites & behavior:\n  - Supports Stata [if] and [in] sample qualifiers.",
-      "options": "bin(#) — number of histogram bins.\nnormal — overlays a theoretical normal curve.\nfrequency / percent / density — y-axis scaling.\n\nReturn codes:\n  - r(100)\n  - r(111)\n  - r(2000)",
+      "syntax": "hist[ogram] varname [if] [in] [, bin(#) discrete width(#) barwidth(#) gap(#) normal kdensity addlabels fraction|percent|frequency|density by(var) options]",
+      "menu": "Graphics > Histogram...",
+      "description": "Computes optimal bin widths and plots density, fraction, percentage, or frequency histograms with optional normal and kernel density overlays, bar labels, discrete bins, and by() panels.\n\nPrerequisites & behavior:\n  - Supports Stata [if] and [in] sample qualifiers.",
+      "options": "bin(#) / discrete / barwidth(#) / gap(#) — bin count, discrete categories, and spacing.\nfraction / percent / frequency / density — y-axis scaling.\nnormal / kdensity — density curve overlays; addlabels — print bar heights.\nby(groupvar) — draw sub-histograms per group.\nCommon graph options: color(), title(), subtitle(), xtitle(), ytitle(), note(), caption(), legend(off), xline(), yline(), xlabel(), ylabel(), xscale(), yscale(), scheme(s1color|s1rcolor|s2mono|s1mono|economist|sj|stcolor), name(), saving(), nodraw.\n\nReturn codes:\n  - r(100)\n  - r(111)\n  - r(2000)",
       "examples": [
-        "sysuse eth_wages, clear",
-        "histogram wage, normal title(\"Monthly Wage Distribution\")"
+        "histogram fertilizer_amount, fraction normal kdensity addlabels gap(10) color(eltblue)",
+        "histogram disc_var, discrete frequency addlabels barwidth(0.8)",
+        "histogram fertilizer_amount, by(grp) normal scheme(economist)"
       ],
       "storedResults": "None",
       "alsoSee": [
@@ -1842,20 +1951,24 @@
     },
     {
       "topic": "kdensity",
-      "aliases": [],
+      "aliases": [
+        "kd"
+      ],
       "category": "[G] Graphics",
       "title": "[G] kdensity — Univariate kernel density estimation plot",
-      "syntax": "kdensity varname [if] [in] [, normal title(\"...\")]",
-      "menu": "Graphics > Smoothing and densities > Kernel density estimation",
-      "description": "Estimates and plots a smooth Gaussian kernel density curve of varname with Silverman's bandwidth and optional normal reference overlay.",
-      "options": "normal — overlays a normal density curve with matching mean and variance.\n\nReturn codes:\n  - r(100)\n  - r(111)\n  - r(2001)",
+      "syntax": "kdensity varname [if] [in] [, kernel(k) bwidth(#) n(#) at(var) gen(gx gd) nograph normal student(#) addplot(plot) by(var [, ...]) options]",
+      "menu": "Graphics > Smoothing & densities > Kernel density plot (kdensity)...",
+      "description": "Estimates and plots a smooth kernel density curve with optional Normal and Student-t overlays, saved evaluation grid/density variables, addplot() overlay, and Stata-style by() paneling.",
+      "options": "kernel(k) / bwidth(#) / n(#) — kernel function, bandwidth, and evaluation points.\nat(var) / gen(gx gd) / nograph — evaluate at var values, store grid & density variables, and suppress plotting.\nnormal / student(df) — overlay matching normal or Student-t density.\naddplot(scatter|line|connected|area|bar|spike|lfit|qfit y x [, opts]) — overlay a layer on the shared Y-axis (default fit colors: lfit #0F766E, qfit #C2410C; note that large Y scales compress low density curves).\nby(var [, total cols(#) rows(#) rescale xrescale yrescale missing]) — group panels.\nCommon graph options: color(), lwidth()/lw(), lpattern()/lp(), title(), subtitle(), xtitle(), ytitle(), note(), caption(), legend(off), scheme(s1color|s1rcolor|s2mono|s1mono|economist|sj|stcolor), name(), saving(), nodraw.\n\nReturn codes:\n  - r(100)\n  - r(111)\n  - r(2001)",
       "examples": [
-        "sysuse eth_wages, clear",
-        "kdensity lwage, normal"
+        "kdensity fertilizer_amount, normal student(5) kernel(gaussian) bwidth(15) n(60) color(navy) lp(dash) gen(kx kd) name(k1)",
+        "kdensity fertilizer_amount, at(x_raw) gen(kx_at kd_at) nograph",
+        "kdensity fertilizer_amount, by(grp, total cols(2)) normal"
       ],
       "storedResults": "None",
       "alsoSee": [
         "histogram",
+        "twoway",
         "sktest",
         "graph"
       ],
@@ -2107,15 +2220,14 @@
       ],
       "category": "[G] Graphics",
       "title": "[G] rvfplot / avplot / cprplot / lvr2plot — Regression diagnostic plots",
-      "syntax": "rvfplot   |   avplot varname   |   cprplot varname   |   lvr2plot",
-      "menu": "Statistics > Linear models and related > Regression diagnostics > Residual-versus-fitted plot",
-      "description": "Generates postestimation diagnostic plots after 'regress': residuals vs. fitted values (rvfplot), added-variable partial regression plot (avplot), component-plus-residual plot (cprplot), and leverage vs. squared residual plot (lvr2plot).",
-      "options": "None",
+      "syntax": "rvfplot [, options]   |   avplot varname [, options]   |   cprplot varname [, options]   |   lvr2plot [, options]",
+      "menu": "Graphics > Regression diagnostic plots > Residual vs fitted (rvfplot) / Added-variable (avplot) / cprplot / lvr2plot",
+      "description": "Generates postestimation diagnostic plots after 'regress': residuals vs. fitted values (rvfplot), added-variable partial regression plot (avplot), component-plus-residual plot (cprplot), and leverage vs. squared residual plot (lvr2plot). All route through the standard graph option dispatcher.",
+      "options": "Common graph options: color(), yline(), xline(), title(), subtitle(), xtitle(), ytitle(), note(), caption(), legend(off), xlabel(), ylabel(), xscale(), yscale(), scheme(s1color|s1rcolor|s2mono|s1mono|economist|sj|stcolor), name(), saving(), nodraw.",
       "examples": [
-        "sysuse eth_wages, clear",
-        "regress lwage educ exper expersq urban female",
-        "rvfplot",
-        "avplot educ"
+        "regress y_val x_raw",
+        "rvfplot, yline(0) color(cranberry) title(\"RVF custom\") note(\"check\") name(r1)",
+        "avplot x_raw, color(olive) yline(0) title(\"AVPlot custom\") name(av1)"
       ],
       "storedResults": "None",
       "alsoSee": [
@@ -2123,9 +2235,7 @@
         "predict",
         "hettest",
         "ovtest",
-        "avplot",
-        "cprplot",
-        "lvr2plot"
+        "graph"
       ],
       "source": "merged"
     },
@@ -2232,15 +2342,15 @@
       ],
       "category": "[G] Graphics",
       "title": "[G] graph twoway — Two-way scatter, line, and fitted curve plots",
-      "syntax": "tw[oway] (scatter y x) (lfit y x) [, title(\"...\") subtitle(\"...\") xtitle(\"...\") ytitle(\"...\")]",
-      "menu": "Graphics > Twoway graph (scatter, line, etc.)",
-      "description": "Renders high-resolution Stata S2Color two-way graphics supporting overlaid scatter plots, line plots, linear fits (lfit), and quadratic fits (qfit), exportable to .PNG and .PDF.\n\nPrerequisites & behavior:\n  - Requires time-series setup first: run 'tsset timevar'.\n  - Supports Stata [if] and [in] sample qualifiers.",
-      "options": "Supports parenthesized plot layers such as (scatter y x) (lfit y x) or (scatter y x) (qfit y x).\n\nReturn codes:\n  - r(111)\n  - r(198)\n  - r(2000)",
+      "syntax": "tw[oway] (plottype y x [, layer_opts]) [...] [, options]",
+      "menu": "Graphics > Twoway graph (scatter, line, connected, lfit, qfit)...",
+      "description": "Renders Stata-style two-way graphics with overlaid layers (scatter, line, connected, area, bar, spike, lfit, qfit), Stata-style by() paneling, log/reversed axes, reference lines, schemes, and export to .PNG, .PDF, and Word (.docx).\n\nPrerequisites & behavior:\n  - Only 'tsline' layers require time-series setup ('tsset timevar').\n  - Supports Stata [if] and [in] sample qualifiers.",
+      "options": "Layer options: color()/lcolor()/lc()/mcolor()/mc(), lwidth()/lw(), lpattern()/lp(), msymbol()/ms(), msize()/size(), sort.\nAxes & lines: xtitle(), ytitle(), xlabel(), ylabel(), xline(), yline(), xscale(range(# #) log reverse), yscale(range(# #) log reverse).\nPaneling: by(var [, total cols(#) rows(#) rescale xrescale yrescale missing]).\nTitles & output: title(), subtitle(), note(), caption(), legend(off|label(...)), scheme(s1color|s1rcolor|s2mono|s1mono|economist|sj|stcolor), name(), saving(), nodraw (saves graph in memory without drawing when used with saving()).\n\nReturn codes:\n  - r(111)\n  - r(198)\n  - r(2000)",
       "examples": [
-        "sysuse addis_retail, clear",
-        "twoway (scatter sales advert) (qfit sales advert), title(\"Sales vs Advertising\")",
-        "sysuse eth_wages, clear",
-        "twoway (scatter lwage educ) (lfit lwage educ)"
+        "twoway (scatter y_val x_raw, ms(dh) color(maroon)) (line yhat x_raw, sort lw(medthick) lp(dash) color(navy)), yline(100) note(\"Note\") caption(\"Cap\") scheme(economist) name(t1)",
+        "twoway (scatter y_val x_raw) (qfit y_val x_raw), by(grp, total cols(2))",
+        "twoway (scatter skewed_inc x_raw), yscale(log) xscale(reverse)",
+        "twoway scatter y_val x_raw, saving(g_bg) nodraw"
       ],
       "storedResults": "None",
       "alsoSee": [
@@ -2248,6 +2358,8 @@
         "line",
         "connected",
         "histogram",
+        "kdensity",
+        "graph combine",
         "graph"
       ],
       "source": "merged"
@@ -2447,7 +2559,7 @@
       "title": "[P] about — Display software version and system information",
       "syntax": "about   |   version",
       "menu": "Help > About Bahirab Stats",
-      "description": "Bahirab Stats 1.0 includes 360 command/topic help pages and 43 return-code guides, plus release metadata, developer attribution, and runtime environment info. Pair with 'help contents' or 'creturn list' to inspect docs and system constants.",
+      "description": "Bahirab Stats 1.0 includes 386 merged in-app help sheets (341 command/topic sheets, 43 return-code guides, and 2 guide pages; 408 browsable entries on the web reference including combined aliases and search sheets), plus release metadata, developer attribution, and runtime environment info. Pair with 'help contents' or 'creturn list' to inspect docs and system constants.",
       "options": "No extra option flags were detected in this command's handler.",
       "examples": [
         "about",
@@ -2987,19 +3099,24 @@
       "topic": "set",
       "aliases": [],
       "category": "[P] Programming",
-      "title": "[P] set — Set system option",
-      "syntax": "set seed #   |   set level #   |   set more {on|off}",
-      "menu": "Edit > Preferences > Set system option (set)...  |  Data > Create or change data > Set number of observations (set obs)...",
-      "description": "Configures session-wide runtime settings: 'set seed #' fixes the random-number generator for reproducible simulations/samples, 'set level #' sets default CI width (e.g., 95), and 'set more off' disables paging.",
-      "options": "Return codes:\n  - r(198)",
+      "title": "[P] set — Set session options (obs, type, seed)",
+      "syntax": "set obs #   |   set type [byte|int|long|float|double]   |   set seed #",
+      "menu": "Edit > Preferences > Set system option (set)...  |  Data > Create or change data > Default numeric storage type (set type)...",
+      "description": "Configures session-wide runtime settings:\n  - set obs # : sets the number of observations (_N); cannot decrease _N.\n  - set type [type] : displays or sets the default numeric storage type (byte, int, long, float, double) used by 'generate' and 'egen'.\n  - set seed # : sets the random-number generator seed.\nUnrecognized subcommands such as 'set more off' are accepted without error.",
+      "options": "Valid types for 'set type': byte, int, long, float, double.\nReturn codes: r(198) on missing or invalid arguments.",
       "examples": [
-        "set seed 2026",
-        "set level 95",
-        "set more off"
+        "set obs 60",
+        "set type float",
+        "set type double",
+        "set seed 2026"
       ],
-      "storedResults": "Run 'return list' or 'ereturn list' after execution to inspect stored results.",
+      "storedResults": "None",
       "alsoSee": [
-        "more"
+        "generate",
+        "egen",
+        "recast",
+        "compress",
+        "describe"
       ],
       "source": "StataHelpDocsAuto.kt"
     },
@@ -6598,21 +6715,22 @@
       "aliases": [],
       "category": "[R] Postestimation",
       "title": "[R] lroc — ROC curve and Area Under the Curve (AUC)",
-      "syntax": "lroc [, nograph]",
-      "menu": "Statistics > Binary outcomes > Postestimation > ROC curve after logistic/logit/probit",
-      "description": "Computes the Receiver Operating Characteristic (ROC) curve and Area Under the Curve (AUC) after 'logit' or 'probit' and plots the curve in the Graph window.\n\nPrerequisites & behavior:\n  - Postestimation command: fit a compatible model first (raises r(301) otherwise).",
-      "options": "nograph — suppresses plotting the ROC curve.",
+      "syntax": "lroc [, nograph color(...) title(\"...\") subtitle(\"...\") note(\"...\") caption(\"...\") scheme(...) name(...) saving(...) nodraw]",
+      "menu": "Graphics > Postestimation & ROC plots > ROC curve after logit/probit (lroc)",
+      "description": "Computes the Receiver Operating Characteristic (ROC) curve and Area Under the Curve (AUC) after 'logit' or 'probit' and plots the curve in the Graph window (comma-followed calls like 'lroc,' are also paired correctly in Word .docx export).\n\nPrerequisites & behavior:\n  - Postestimation command: fit a compatible model first (raises r(301) otherwise).",
+      "options": "nograph — suppresses plotting the ROC curve.\nCommon graph options: color(), title(), subtitle(), xtitle(), ytitle(), note(), caption(), legend(off), xline(), yline(), xlabel(), ylabel(), xscale(), yscale(), scheme(s1color|s1rcolor|s2mono|s1mono|economist|sj|stcolor), name(), saving(), nodraw.",
       "examples": [
         "sysuse credit_default, clear",
         "logit default income loan_amt dti collateral biz_years",
-        "lroc"
+        "lroc, color(dknavy) title(\"ROC Curve\") name(lr1)"
       ],
       "storedResults": "r(N), r(area)",
       "alsoSee": [
         "lstat",
         "logit",
         "probit",
-        "estat"
+        "estat",
+        "graph"
       ],
       "source": "merged"
     },

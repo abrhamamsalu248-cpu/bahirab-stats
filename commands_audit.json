@@ -1,6 +1,6 @@
 {
   "total_tokens": 770,
-  "total_help_topics": 404,
+  "total_help_topics": 408,
   "by_file": {
     "MainActivity.kt": [
       "ac",
@@ -1909,6 +1909,17 @@
   ],
   "help_topics": [
     {
+      "topic": "abraham",
+      "aliases": [
+        "bahirab"
+      ],
+      "category": "[P] About & Meta",
+      "title": "[P] abraham / bahirab — About the developer & Bahirab Stats",
+      "syntax": "abraham   |   bahirab",
+      "menu": "Help > About Bahirab Stats",
+      "has_examples": true
+    },
+    {
       "topic": "append",
       "aliases": [],
       "category": "[D] Data Management",
@@ -2191,6 +2202,18 @@
       "has_examples": true
     },
     {
+      "topic": "graph combine",
+      "aliases": [
+        "gr combine",
+        "combine"
+      ],
+      "category": "[G] Graphics",
+      "title": "[G] graph combine — Combine multiple named or saved graphs",
+      "syntax": "gr[aph] combine name1 name2 [...] [, cols(#) title(\"...\") note(\"...\") caption(\"...\") scheme(...) name(...) saving(...) nodraw]",
+      "menu": "Graphics > Combine graphs (graph combine)...",
+      "has_examples": true
+    },
+    {
       "topic": "gsort",
       "aliases": [],
       "category": "[D] Data Management",
@@ -2369,6 +2392,15 @@
       "has_examples": true
     },
     {
+      "topic": "open",
+      "aliases": [],
+      "category": "[D] Data Management",
+      "title": "[D] open — How to open datasets & scripts (use / import / do)",
+      "syntax": "use filename.dta [, clear]   |   import excel|delimited using file [, clear]",
+      "menu": "File > Open... (or tap any dataset in Telegram / File Manager)",
+      "has_examples": true
+    },
+    {
       "topic": "order",
       "aliases": [],
       "category": "[D] Data Management",
@@ -2402,6 +2434,15 @@
       "title": "[D] pwd — Print working directory",
       "syntax": "pwd",
       "menu": "File > Change Working Directory...",
+      "has_examples": true
+    },
+    {
+      "topic": "recast",
+      "aliases": [],
+      "category": "[D] Data Management",
+      "title": "[D] recast — Change storage type of numeric variables",
+      "syntax": "recast type varlist [, force]",
+      "menu": "Data > Create or change data > Recast variable storage type (recast)...",
       "has_examples": true
     },
     {
@@ -2668,8 +2709,8 @@
       "aliases": [],
       "category": "[G] Graphics",
       "title": "[G] dotplot — Dot chart",
-      "syntax": "dotplot varname [if] [in] [, over(groupvar)]",
-      "menu": "Graphics > Dot chart (dotplot)...",
+      "syntax": "dotplot varname [if] [in] [, color(...) title(\"...\") note(\"...\") caption(\"...\") scheme(...) name(...) saving(...) nodraw]",
+      "menu": "Graphics > Distributional graphs > Dot chart (dotplot)...",
       "has_examples": true
     },
     {
@@ -2680,9 +2721,9 @@
         "grap"
       ],
       "category": "[G] Graphics",
-      "title": "[G] graph — Box plots, bar charts, pie charts, and graph export",
-      "syntax": "gr[aph] box varlist [, over(groupvar)]\ngr[aph] bar (mean) varlist, over(groupvar)\ngr[aph] pie varname, over(groupvar)\ngr[aph] export filename.{png|pdf}",
-      "menu": "Graphics > Box plot / Bar chart / Pie chart",
+      "title": "[G] graph — Box, bar, pie, matrix, combine, and graph export",
+      "syntax": "gr[aph] box|hbox varlist [, over(g) yscale(log|reverse) yline(#) ...]\ngr[aph] bar|hbar (stat) varlist [, over(g) blabel(bar) yline(#) ...]\ngr[aph] pie varname, over(g) [plabel(all percent) ...]\ngr[aph] matrix varlist\ngr[aph] combine name1 name2 ... [, cols(#) ...]\ngr[aph] export filename.{png|pdf}",
+      "menu": "Graphics > Box / Horizontal box / Bar / Horizontal bar / Pie / Scatterplot matrix / Combine graphs",
       "has_examples": true
     },
     {
@@ -2696,17 +2737,19 @@
       ],
       "category": "[G] Graphics",
       "title": "[G] histogram — Histograms for continuous and discrete variables",
-      "syntax": "hist[ogram] varname [if] [in] [, bin(#) normal density frequency percent title(\"...\")]",
-      "menu": "Graphics > Histogram",
+      "syntax": "hist[ogram] varname [if] [in] [, bin(#) discrete width(#) barwidth(#) gap(#) normal kdensity addlabels fraction|percent|frequency|density by(var) options]",
+      "menu": "Graphics > Histogram...",
       "has_examples": true
     },
     {
       "topic": "kdensity",
-      "aliases": [],
+      "aliases": [
+        "kd"
+      ],
       "category": "[G] Graphics",
       "title": "[G] kdensity — Univariate kernel density estimation plot",
-      "syntax": "kdensity varname [if] [in] [, normal title(\"...\")]",
-      "menu": "Graphics > Smoothing and densities > Kernel density estimation",
+      "syntax": "kdensity varname [if] [in] [, kernel(k) bwidth(#) n(#) at(var) gen(gx gd) nograph normal student(#) addplot(plot) by(var [, ...]) options]",
+      "menu": "Graphics > Smoothing & densities > Kernel density plot (kdensity)...",
       "has_examples": true
     },
     {
@@ -2819,8 +2862,8 @@
       ],
       "category": "[G] Graphics",
       "title": "[G] rvfplot / avplot / cprplot / lvr2plot — Regression diagnostic plots",
-      "syntax": "rvfplot   |   avplot varname   |   cprplot varname   |   lvr2plot",
-      "menu": "Statistics > Linear models and related > Regression diagnostics > Residual-versus-fitted plot",
+      "syntax": "rvfplot [, options]   |   avplot varname [, options]   |   cprplot varname [, options]   |   lvr2plot [, options]",
+      "menu": "Graphics > Regression diagnostic plots > Residual vs fitted (rvfplot) / Added-variable (avplot) / cprplot / lvr2plot",
       "has_examples": true
     },
     {
@@ -2877,8 +2920,8 @@
       ],
       "category": "[G] Graphics",
       "title": "[G] graph twoway — Two-way scatter, line, and fitted curve plots",
-      "syntax": "tw[oway] (scatter y x) (lfit y x) [, title(\"...\") subtitle(\"...\") xtitle(\"...\") ytitle(\"...\")]",
-      "menu": "Graphics > Twoway graph (scatter, line, etc.)",
+      "syntax": "tw[oway] (plottype y x [, layer_opts]) [...] [, options]",
+      "menu": "Graphics > Twoway graph (scatter, line, connected, lfit, qfit)...",
       "has_examples": true
     },
     {
@@ -3211,9 +3254,9 @@
       "topic": "set",
       "aliases": [],
       "category": "[P] Programming",
-      "title": "[P] set — Set system option",
-      "syntax": "set seed #   |   set level #   |   set more {on|off}",
-      "menu": "Edit > Preferences > Set system option (set)...  |  Data > Create or change data > Set number of observations (set obs)...",
+      "title": "[P] set — Set session options (obs, type, seed)",
+      "syntax": "set obs #   |   set type [byte|int|long|float|double]   |   set seed #",
+      "menu": "Edit > Preferences > Set system option (set)...  |  Data > Create or change data > Default numeric storage type (set type)...",
       "has_examples": true
     },
     {
@@ -4842,8 +4885,8 @@
       "aliases": [],
       "category": "[R] Postestimation",
       "title": "[R] lroc — ROC curve and Area Under the Curve (AUC)",
-      "syntax": "lroc [, nograph]",
-      "menu": "Statistics > Binary outcomes > Postestimation > ROC curve after logistic/logit/probit",
+      "syntax": "lroc [, nograph color(...) title(\"...\") subtitle(\"...\") note(\"...\") caption(\"...\") scheme(...) name(...) saving(...) nodraw]",
+      "menu": "Graphics > Postestimation & ROC plots > ROC curve after logit/probit (lroc)",
       "has_examples": true
     },
     {
@@ -5992,7 +6035,7 @@
     }
   ],
   "help_docs_url": "https://bahirabstats.software/help_docs.json",
-  "generated_date": "2026-12-27",
+  "generated_date": "2026-12-29",
   "token_breakdown": {
     "total_unique_tokens": 770,
     "commands_and_routines": 310,

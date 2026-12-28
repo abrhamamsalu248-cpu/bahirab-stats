@@ -2,8 +2,8 @@
 
 > Bahirab Stats is an independent, offline Stata-compatible statistical and econometric workstation for Android (minSdk 21, targetSdk 34), developed by Abraham Amsalu Goshu (Bahirab).
 
-## Verified Architecture & Privacy (v1.0.0, updated 2026-12-25)
-- **Package ID**: `com.bahirab.stats` | **Codebase**: 18 Kotlin source files (66,883 lines)
+## Verified Architecture & Privacy (v1.0.0, updated 2026-12-29)
+- **Package ID**: `com.bahirab.stats` | **Codebase**: 18 Kotlin source files (72,207 lines)
 - **Clean Dependencies**: Only 6 Gradle dependencies (AndroidX Core/AppCompat, Material, `junrar`, `xz`, `commons-compress`). No ad SDKs and no third-party analytics/tracker SDKs.
 - **Offline Execution**: Statistical computation, graphing, data editing, and `.do` scripts run locally on-device with no Python, R, or Termux required. Internet is used for license checks, live pricing sync, optional CBE FT / receipt verification, and support messages.
 - **First-Party Web Analytics Transparency**: The website logs minimal first-party visit metrics (`POST https://bahirab-license-server.abrhamamsalu248.workers.dev/api/web/visit`, crawlers excluded; stores only a truncated SHA-256 network hash, never raw IPs). Optional first-party browser linking via Access Code uses `POST .../api/web/link-code` and returns only an opaque token (no name/device ID exposed). Links opened from inside the app pass `?uid=` for aggregate app-to-web visit counts; the website stores it locally and immediately strips `?uid=` from the address bar via `history.replaceState`.
@@ -16,9 +16,9 @@
 - **Native Save / Export (Latest Build)**:
   - Datasets: Stata 18 `.dta` (format 118, `save`), Stata 11-13 `.dta` (format 114, `saveold`), native Excel `.xlsx` (`export excel`, pure-Kotlin OOXML writer), `.csv` (`export delimited` / `outsheet`), and `.tsv` (`export delimited, delimiter(tab)`).
   - Regression Tables (`esttab` / `outreg2`): auto-formatted by filename extension to LaTeX (`.tex`), Word RTF (`.rtf`/`.doc`), HTML (`.html`), CSV (`.csv`), TSV (`.tsv`), and plain text (`.txt`).
-  - Graphs, Results, Logs & Scripts: `.png` (Save As & Gallery), vector `.pdf`, `.gph` metadata, full Results `.txt` export, session logs (`log using`, `.log`/`.smcl`), and `.do` scripts.
+  - Graphs, Results, Logs & Scripts: `.png` (Save As & Gallery), vector `.pdf`, `.gph` metadata, Word `.docx` session export (navy/maroon banner & up to 50 paired graphs), full Results `.txt` export, session logs (`log using`, `.log`/`.smcl`), and `.do` scripts.
   - In-App Guides: `help save`, `help export`, `help open`, `help abraham` (`bahirab`).
-- **Planned / Not Yet Native**: Direct `.docx` / `putdocx` / `putpdf` / `putexcel` commands and SPSS `.sav` export (use `.rtf` for Word tables and `.xlsx`/`.csv`/`.dta` for datasets).
+- **Planned / Not Yet Native**: `putdocx` / `putpdf` / `putexcel` scripting commands and SPSS `.sav` export (use the built-in Word `.docx` session export for reports, `.rtf` for Word tables, and `.xlsx`/`.csv`/`.dta` for datasets).
 
 ## Dataset Capacity (Observations & RAM)
 - No small hard-coded row/variable cap exists in `StataDataset.kt`, `StataFileIO.kt`, or `StataCommandProcessor.kt`. `android:largeHeap="true"` is enabled and file I/O uses chunked/streaming reads (256 KB tag scans; streaming `DataInputStream` for `.sav`/`.zsav`).
@@ -29,14 +29,14 @@
 - Bahirab Stats does not download external third-party `.ado` packages or execute compiled external Mata binaries (offline, self-contained model).
 - `handleSsc` detects built-in topics/aliases (plus `jb`) and tells users they are already included and ready to use without `ssc install` — including `reghdfe`, `ivreghdfe`, `xtabond2`, `csdid`, `did_imputation`, `eventdd`, `rdrobust`, `rdbwselect`, `synth`, `psmatch2`, `boottest`, `wildbootstrap`, `xtpedroni`, `xtwest`, `xtscc`, `eststo`, `esttab`, `outreg2`, and `coefplot`.
 
-## Exact 770-Token Breakdown (Audit Verified)
+## 770-Token Breakdown (2026-12-27 Audit Baseline)
 - **Core Commands & Routines**: 310
 - **Abbreviations & Aliases**: 144
 - **Math, Date, String & Stat Functions**: 128
 - **Graph Colors, Line Patterns & Sizes**: 64
 - **Subcommands, Options & Keywords**: 119
 - **Built-in Sample Datasets**: 5 (`addis_retail, credit_default, eth_macro, eth_wages, firm_panel`)
-- **Total Unique Tokens**: 770 (plus 403 complete built-in help entries: 360 topic sheets + 43 `r(...)` return codes)
+- **Total Unique Tokens**: 770 (plus 386 merged in-app help sheets / 408 published web sheets including combined aliases & search pages)
 
 ## Live Pricing, Local & International Payments
 - **3-Day Free Trial**: Evaluate estimators and formats on your own datasets prior to paying.
@@ -49,7 +49,7 @@
 
 ## Official Links
 - Website: https://bahirabstats.software/
-- Help & Command Reference (403 Topics): https://bahirabstats.software/commands.html
+- Help & Command Reference (408 Sheets): https://bahirabstats.software/commands.html
 - Structured Help JSON: https://bahirabstats.software/help_docs.json
 - Token Audit JSON: https://bahirabstats.software/commands_audit.json
 - Open vs. Save Matrix: https://bahirabstats.software/#formats
