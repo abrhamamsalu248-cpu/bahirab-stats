@@ -1,6 +1,6 @@
 {
   "total_tokens": 770,
-  "total_help_topics": 404,
+  "total_help_topics": 386,
   "by_file": {
     "MainActivity.kt": [
       "ac",
@@ -1909,6 +1909,102 @@
   ],
   "help_topics": [
     {
+      "topic": "abond",
+      "aliases": [],
+      "category": "[XT] Panel Data",
+      "title": "[XT] abond — Arellano-Bond autocorrelation test (estat abond)",
+      "syntax": "estat abond   |   abond",
+      "menu": "Command-line (postestimation after xtabond / xtabond2)",
+      "has_examples": true
+    },
+    {
+      "topic": "about",
+      "aliases": [
+        "version"
+      ],
+      "category": "[P] Programming",
+      "title": "[P] about — Display software version and system information",
+      "syntax": "about   |   version",
+      "menu": "Help > About Bahirab Stats",
+      "has_examples": true
+    },
+    {
+      "topic": "abraham",
+      "aliases": [
+        "bahirab"
+      ],
+      "category": "[P] About & Meta",
+      "title": "[P] abraham / bahirab — About the developer & Bahirab Stats",
+      "syntax": "abraham   |   bahirab",
+      "menu": "Help > About Bahirab Stats",
+      "has_examples": true
+    },
+    {
+      "topic": "ac",
+      "aliases": [
+        "pac",
+        "qnorm",
+        "pnorm",
+        "coefplot",
+        "marginsplot",
+        "irf"
+      ],
+      "category": "[G] Graphics",
+      "title": "[G] ac / pac / qnorm / pnorm / coefplot / marginsplot / irf — Diagnostic & statistical plots",
+      "syntax": "ac varname   |   pac varname   |   qnorm varname   |   pnorm varname   |   coefplot   |   marginsplot   |   irf graph",
+      "menu": "Graphics > Time-series graphs / Distributional diagnostic plots",
+      "has_examples": true
+    },
+    {
+      "topic": "acprplot",
+      "aliases": [],
+      "category": "[G] Graphics",
+      "title": "[G] acprplot — Augmented component-plus-residual plot",
+      "syntax": "acprplot indepvar [, lowess]",
+      "menu": "Graphics > Regression diagnostic plots > Augmented component-plus-residual (acprplot)...",
+      "has_examples": true
+    },
+    {
+      "topic": "advice",
+      "aliases": [
+        "getting_started",
+        "intro",
+        "tutorial"
+      ],
+      "category": "[GS] Getting Started",
+      "title": "[GS] Advice — Getting started with Bahirab Stats 1.0",
+      "syntax": "sysuse eth_wages, clear   |   help regress   |   search panel",
+      "menu": "Help > Advice",
+      "has_examples": true
+    },
+    {
+      "topic": "alpha",
+      "aliases": [],
+      "category": "[MVA] Multivariate",
+      "title": "[MVA] alpha — Compute Cronbach's alpha reliability scale",
+      "syntax": "alpha varlist [if] [in] [, item std]",
+      "menu": "Statistics > Multivariate analysis > Cronbach's alpha",
+      "has_examples": true
+    },
+    {
+      "topic": "ameans",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] ameans — Arithmetic/geom/harm means",
+      "syntax": "ameans varlist [if] [in]",
+      "menu": "Statistics > Summaries, tables, and tests > Summary and descriptive statistics > Arithmetic/geom/harm means (ameans)...",
+      "has_examples": true
+    },
+    {
+      "topic": "anova",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] anova — Analysis of variance and covariance",
+      "syntax": "anova varname term [term ...] [if] [in]",
+      "menu": "Statistics > Linear models and related > ANOVA/MANOVA > Analysis of variance and covariance",
+      "has_examples": true
+    },
+    {
       "topic": "append",
       "aliases": [],
       "category": "[D] Data Management",
@@ -1918,12 +2014,158 @@
       "has_examples": true
     },
     {
+      "topic": "arch",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] arch — Univariate ARCH / GARCH",
+      "syntax": "arch depvar [indepvars], arch(1) garch(1)",
+      "menu": "Statistics > Time series > Models (regression, ARIMA, ARCH, switching) > Univariate ARCH / GARCH (arch)...",
+      "has_examples": true
+    },
+    {
+      "topic": "archlm",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] archlm — Engle's ARCH LM test (estat archlm)",
+      "syntax": "estat archlm [, lags(#)]   |   archlm [, lags(#)]",
+      "menu": "Statistics > Postestimation > Specification & diagnostic tests (estat)...",
+      "has_examples": true
+    },
+    {
+      "topic": "ardl",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] ardl — Autoregressive distributed lag (ARDL) & bounds cointegration",
+      "syntax": "ardl depvar indepvars [if] [in] [, lags(p q1 ...) maxlags(p q1 ...)]",
+      "menu": "Statistics > Time series > Models (regression, ARIMA, ARCH, switching) > ARDL bounds cointegration (ardl)...",
+      "has_examples": true
+    },
+    {
+      "topic": "area",
+      "aliases": [],
+      "category": "[G] Graphics",
+      "title": "[G] area — Twoway area plot",
+      "syntax": "twoway area yvar xvar [, options]",
+      "menu": "Graphics > Twoway graph (scatter, line, connected, lfit, qfit)...",
+      "has_examples": true
+    },
+    {
+      "topic": "areg",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] areg — Linear regression with a large dummy-variable set",
+      "syntax": "areg depvar [indepvars] [if] [in], absorb(varname) [, robust cluster(clustvar)]",
+      "menu": "Statistics > Linear models and related > Other > Linear regression absorbing one categorical factor",
+      "has_examples": true
+    },
+    {
+      "topic": "arima",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] arima — ARIMA model",
+      "syntax": "arima depvar [, arima(p,d,q)]",
+      "menu": "Statistics > Time series > Models (regression, ARIMA, ARCH, switching) > ARIMA model (arima)...",
+      "has_examples": true
+    },
+    {
       "topic": "assert",
       "aliases": [],
       "category": "[D] Data Management",
       "title": "[D] assert — Verify truth of claim",
       "syntax": "assert exp [if] [in]",
       "menu": "Data > Data utilities > Verify truth of claim",
+      "has_examples": true
+    },
+    {
+      "topic": "avplots",
+      "aliases": [],
+      "category": "[G] Graphics",
+      "title": "[G] avplots — Added-variable (partial-regression) plots",
+      "syntax": "avplots",
+      "menu": "Graphics > Regression diagnostic plots > Added-variable plots (avplots)",
+      "has_examples": true
+    },
+    {
+      "topic": "bar",
+      "aliases": [],
+      "category": "[G] Graphics",
+      "title": "[G] bar — Bar chart and twoway bar plot",
+      "syntax": "graph bar (stat) varlist [, over(var)]   |   twoway bar yvar xvar",
+      "menu": "Graphics > Bar chart...  |  Graphics > Twoway graph (scatter, line, connected, lfit, qfit)...",
+      "has_examples": true
+    },
+    {
+      "topic": "betareg",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] betareg — Beta regression for (0, 1) outcomes",
+      "syntax": "betareg depvar indepvars [if] [in] [, scale(varlist) level(#)]",
+      "menu": "Statistics > Binary outcomes > Beta regression (betareg)...",
+      "has_examples": true
+    },
+    {
+      "topic": "bgodfrey",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] bgodfrey — Breusch-Godfrey LM test for higher-order serial correlation",
+      "syntax": "bgodfrey [, lags(numlist)]",
+      "menu": "Statistics > Time series > Tests > Breusch-Godfrey LM test for autocorrelation",
+      "has_examples": true
+    },
+    {
+      "topic": "binscatter",
+      "aliases": [],
+      "category": "[G] Graphics",
+      "title": "[G] binscatter — Binned scatterplot",
+      "syntax": "binscatter yvar xvar [, nquantiles(#) controls(varlist) linetype(lfit|qfit|connect|none)]",
+      "menu": "Graphics > Smoothing & densities > Binned scatter (binscatter)...",
+      "has_examples": true
+    },
+    {
+      "topic": "biprobit",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] biprobit — Bivariate probit",
+      "syntax": "biprobit (depvar1 = indepvars1) (depvar2 = indepvars2) [if] [in]",
+      "menu": "Statistics > Binary outcomes > Bivariate probit (biprobit)...",
+      "has_examples": true
+    },
+    {
+      "topic": "bitest",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] bitest — Binomial probability test",
+      "syntax": "bitest varname == #p [if] [in]",
+      "menu": "Statistics > Summaries, tables, and tests > Classical tests of hypotheses > Binomial probability test (bitest)...",
+      "has_examples": true
+    },
+    {
+      "topic": "boottest",
+      "aliases": [
+        "wildbootstrap"
+      ],
+      "category": "[R] Postestimation",
+      "title": "[R] boottest — Wild cluster bootstrap-t inference (Roodman et al. 2019)",
+      "syntax": "boottest varname [, cluster(clvar) reps(#) seed(#) null(#) weighttype(rademacher|webb|mammen)]",
+      "menu": "Statistics > Postestimation > Wild cluster bootstrap-t (boottest)",
+      "has_examples": true
+    },
+    {
+      "topic": "bounds",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] bounds — Pesaran-Shin-Smith ARDL bounds cointegration test",
+      "syntax": "bounds [, case(1|2|3|4|5)]",
+      "menu": "Statistics > Time series > Models (regression, ARIMA, ARCH, switching) > ARDL bounds test (bounds)",
+      "has_examples": true
+    },
+    {
+      "topic": "boxcox",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] boxcox — Box-Cox regression",
+      "syntax": "boxcox depvar [indepvars] [if] [in]",
+      "menu": "Statistics > Linear models and related > Box-Cox regression (boxcox)...",
       "has_examples": true
     },
     {
@@ -1941,6 +2183,26 @@
       "has_examples": true
     },
     {
+      "topic": "bsqreg",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] bsqreg — Bootstrapped quantile regression",
+      "syntax": "bsqreg depvar indepvars [if] [in] [, quantile(#) reps(#) seed(#) level(#)]",
+      "menu": "Statistics > Linear models and related > Bootstrapped quantile reg (bsqreg)...",
+      "has_examples": true
+    },
+    {
+      "topic": "capture",
+      "aliases": [
+        "cap"
+      ],
+      "category": "[P] Programming",
+      "title": "[P] capture — Suppress output and errors, store return code in _rc",
+      "syntax": "capture command   |   capture { ... }",
+      "menu": "Command-line / Do-file Editor",
+      "has_examples": true
+    },
+    {
       "topic": "cd",
       "aliases": [],
       "category": "[D] Data Management",
@@ -1950,12 +2212,75 @@
       "has_examples": true
     },
     {
+      "topic": "centile",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] centile — Centiles with CIs",
+      "syntax": "centile varlist [if] [in] [, centile(numlist)]",
+      "menu": "Statistics > Summaries, tables, and tests > Summary and descriptive statistics > Centiles with CIs (centile)...",
+      "has_examples": true
+    },
+    {
+      "topic": "ci",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] ci — Confidence intervals for means, proportions, and counts",
+      "syntax": "ci {means | proportions} varlist [if] [in] [, level(#)]",
+      "menu": "Statistics > Summaries, tables, and tests > Summary and descriptive statistics > Confidence intervals",
+      "has_examples": true
+    },
+    {
       "topic": "clear",
       "aliases": [],
       "category": "[D] Data Management",
       "title": "[D] clear — Clear memory",
       "syntax": "clear [all]",
       "menu": "Data > Clear memory",
+      "has_examples": true
+    },
+    {
+      "topic": "clemao1",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] clemao1 — Clemente-Reyes AO break test",
+      "syntax": "clemao1 varname [if] [in] [, maxlag(#) trim(#)]",
+      "menu": "Statistics > Time series > Tests (unit root, stationarity, WN) > Clemente-Reyes AO break test (clemao1)...",
+      "has_examples": true
+    },
+    {
+      "topic": "clemao2",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] clemao2 — Clemente-Montanes-Reyes 2-break unit-root test (AO2)",
+      "syntax": "clemao2 varname [if] [in] [, maxlag(#) lags(#) trim(#)]",
+      "menu": "Command-line only (no menu item in this build)",
+      "has_examples": true
+    },
+    {
+      "topic": "clemio1",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] clemio1 — Clemente-Reyes IO break test",
+      "syntax": "clemio1 varname [if] [in] [, maxlag(#) trim(#)]",
+      "menu": "Statistics > Time series > Tests (unit root, stationarity, WN) > Clemente-Reyes IO break test (clemio1)...",
+      "has_examples": true
+    },
+    {
+      "topic": "clemio2",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] clemio2 — Clemente-Montanes-Reyes 2-break unit-root test (IO2)",
+      "syntax": "clemio2 varname [if] [in] [, maxlag(#) lags(#) trim(#)]",
+      "menu": "Command-line only (no menu item in this build)",
+      "has_examples": true
+    },
+    {
+      "topic": "clogit",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] clogit — Conditional (fixed-effects) logistic regression",
+      "syntax": "clogit depvar [indepvars] [if] [in], group(varname) [, or]",
+      "menu": "Statistics > Binary outcomes > Conditional logistic regression",
       "has_examples": true
     },
     {
@@ -1995,12 +2320,30 @@
       "has_examples": true
     },
     {
+      "topic": "collin",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] collin — Collinearity diagnostics (VIF, tolerance, condition number)",
+      "syntax": "collin [varlist] [if] [in] [, corr]",
+      "menu": "Statistics > Linear models and related > Collinearity diagnostics (collin)...",
+      "has_examples": true
+    },
+    {
       "topic": "compress",
       "aliases": [],
       "category": "[D] Data Management",
       "title": "[D] compress — Compress data in memory",
       "syntax": "compress [varlist]",
       "menu": "Data > Data utilities > Optimize variable storage",
+      "has_examples": true
+    },
+    {
+      "topic": "connected",
+      "aliases": [],
+      "category": "[G] Graphics",
+      "title": "[G] connected — Twoway graph",
+      "syntax": "connected yvar xvar [if] [in] [, title(\"...\")]",
+      "menu": "Graphics > Twoway graph (scatter, line, connected, lfit, qfit)...",
       "has_examples": true
     },
     {
@@ -2013,12 +2356,55 @@
       "has_examples": true
     },
     {
+      "topic": "correlate",
+      "aliases": [
+        "cor",
+        "corr",
+        "corre",
+        "correl",
+        "correla",
+        "correlat"
+      ],
+      "category": "[R] Base Reference",
+      "title": "[R] correlate — Correlations (or covariances) of variables",
+      "syntax": "cor[relate] [varlist] [if] [in] [, covariance means]",
+      "menu": "Statistics > Summaries, tables, and tests > Summary and descriptive statistics > Correlations and covariances",
+      "has_examples": true
+    },
+    {
+      "topic": "corrgram",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] corrgram — Correlogram & Q-stats table",
+      "syntax": "corrgram varname [, lags(#)]",
+      "menu": "Statistics > Time series > Tests (unit root, stationarity, WN) > Correlogram & Q-stats table (corrgram)...",
+      "has_examples": true
+    },
+    {
       "topic": "count",
       "aliases": [],
       "category": "[D] Data Management",
       "title": "[D] count — Count observations satisfying specified conditions",
       "syntax": "count [if] [in]",
       "menu": "Data > Describe data > Count observations",
+      "has_examples": true
+    },
+    {
+      "topic": "creturn",
+      "aliases": [],
+      "category": "[P] Programming",
+      "title": "[P] creturn — List system values and constants (creturn list)",
+      "syntax": "creturn list",
+      "menu": "Data > Matrices & Scalars > System parameters (creturn list)  |  User > Programming & stored results > List system constants (creturn list)",
+      "has_examples": true
+    },
+    {
+      "topic": "csdid",
+      "aliases": [],
+      "category": "[XT] Panel Data",
+      "title": "[XT] csdid — Callaway and Sant'Anna (2021) staggered difference-in-differences",
+      "syntax": "csdid depvar [indepvars] [if] [in], ivar(panelvar) time(timevar) gvar(cohortvar) [method(drimp|reg|ipw) notyet event]",
+      "menu": "Statistics > Causal / Treatment > Staggered DiD (csdid — Callaway-Sant'Anna)",
       "has_examples": true
     },
     {
@@ -2037,8 +2423,7 @@
         "desc",
         "descr",
         "descri",
-        "describ",
-        "d"
+        "describ"
       ],
       "category": "[D] Data Management",
       "title": "[D] describe — Describe data in memory",
@@ -2056,6 +2441,59 @@
       "has_examples": true
     },
     {
+      "topic": "dfbeta",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] dfbeta — Influence statistics for regression coefficients",
+      "syntax": "predict newvar, dfbeta(varname)   |   dfbeta [varlist]",
+      "menu": "Statistics > Postestimation > Obtain predictions, residuals, etc. (predict)...",
+      "has_examples": true
+    },
+    {
+      "topic": "dfgls",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] dfgls — DF-GLS unit-root test",
+      "syntax": "dfgls varname [, maxlag(#)]",
+      "menu": "Statistics > Time series > Tests (unit root, stationarity, WN) > DF-GLS unit-root test (dfgls)...",
+      "has_examples": true
+    },
+    {
+      "topic": "dfuller",
+      "aliases": [
+        "pperron",
+        "kpss"
+      ],
+      "category": "[TS] Time Series",
+      "title": "[TS] dfuller — Augmented Dickey-Fuller unit-root test",
+      "syntax": "dfuller varname [if] [in] [, lags(#) trend noconstant drift]",
+      "menu": "Statistics > Time series > Tests > Augmented Dickey-Fuller unit-root test",
+      "has_examples": true
+    },
+    {
+      "topic": "did_imputation",
+      "aliases": [],
+      "category": "[XT] Panel Data",
+      "title": "[XT] did_imputation — Borusyak, Jaravel, and Spiess (2024) imputation DiD estimator",
+      "syntax": "did_imputation depvar ivar tvar gvar [if] [in] [, horizons(0/H) controls(varlist)]",
+      "menu": "Statistics > Causal / Treatment > Imputation DiD (did_imputation — Borusyak)",
+      "has_examples": true
+    },
+    {
+      "topic": "didregress",
+      "aliases": [
+        "xtdidregress",
+        "teffects",
+        "psmatch",
+        "nnmatch"
+      ],
+      "category": "[R] Base Reference",
+      "title": "[R] didregress / teffects / psmatch / nnmatch — Causal inference & treatment effects",
+      "syntax": "didregress (depvar [indepvars]) (treatvar), group(gvar) time(tvar)\nxtdidregress (depvar [indepvars]) (treatvar), group(gvar) time(tvar)\nteffects {ra | ipw | psmatch | nnmatch} (depvar [covars]) (treatvar)",
+      "menu": "Statistics > Treatment effects > Difference in differences / Propensity score matching",
+      "has_examples": true
+    },
+    {
       "topic": "dir",
       "aliases": [
         "ls"
@@ -2064,6 +2502,39 @@
       "title": "[D] dir — Display filenames in working directory",
       "syntax": "dir   |   ls",
       "menu": "File > Browse Working Folder Files...",
+      "has_examples": true
+    },
+    {
+      "topic": "discrim",
+      "aliases": [],
+      "category": "[MVA] Multivariate",
+      "title": "[MVA] discrim — Discriminant analysis",
+      "syntax": "discrim lda varlist [if] [in], group(groupvar)",
+      "menu": "Statistics > Multivariate analysis > Discriminant analysis (discrim)...",
+      "has_examples": true
+    },
+    {
+      "topic": "display",
+      "aliases": [
+        "di",
+        "dis",
+        "disp",
+        "displ",
+        "displa"
+      ],
+      "category": "[P] Programming",
+      "title": "[P] display — Display strings, expressions, and stored results",
+      "syntax": "di[splay] exp [, exp ...]",
+      "menu": "Data > Other utilities > Hand calculator",
+      "has_examples": true
+    },
+    {
+      "topic": "do",
+      "aliases": [],
+      "category": "[P] Programming",
+      "title": "[P] do — Execute a .do script file",
+      "syntax": "do filename.do",
+      "menu": "File > Do... (Execute .do script file)",
       "has_examples": true
     },
     {
@@ -2080,12 +2551,39 @@
       "has_examples": true
     },
     {
+      "topic": "dotplot",
+      "aliases": [],
+      "category": "[G] Graphics",
+      "title": "[G] dotplot — Comparative dot chart",
+      "syntax": "dotplot varname [if] [in] [, color(...) title(\"...\") note(\"...\") caption(\"...\") scheme(...) name(...) saving(...) nodraw]",
+      "menu": "Graphics > Distributional graphs > Dot chart (dotplot)...",
+      "has_examples": true
+    },
+    {
+      "topic": "dprobit",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] dprobit — Probit marginal effects at means",
+      "syntax": "dprobit depvar indepvars [if] [in] [, level(#)]",
+      "menu": "Statistics > Binary outcomes > Probit marginal effects (dprobit)...",
+      "has_examples": true
+    },
+    {
       "topic": "drop",
       "aliases": [],
       "category": "[D] Data Management",
       "title": "[D] drop — Eliminate variables or observations",
       "syntax": "drop varlist   |   drop if exp   |   drop in range",
       "menu": "Data > Create or change data > Drop or keep data",
+      "has_examples": true
+    },
+    {
+      "topic": "dstdize",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] dstdize — Direct standardization of rates",
+      "syntax": "dstdize charvar popvar stratavars, by(groupvars) [level(#)]",
+      "menu": "Statistics > Summaries, tables, and tests > Frequency tables > Direct standardization (dstdize)...",
       "has_examples": true
     },
     {
@@ -2106,6 +2604,35 @@
       "has_examples": true
     },
     {
+      "topic": "durbinalt",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] durbinalt — Durbin's alternative test for serial correlation",
+      "syntax": "durbinalt [, lags(numlist) robust]",
+      "menu": "Statistics > Time series > Tests > Durbin's alternative test for autocorrelation",
+      "has_examples": true
+    },
+    {
+      "topic": "dwatson",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] dwatson — Durbin-Watson d-statistic for first-order serial correlation",
+      "syntax": "dwatson",
+      "menu": "Statistics > Time series > Tests > Durbin-Watson statistic",
+      "has_examples": true
+    },
+    {
+      "topic": "ectest",
+      "aliases": [
+        "btest"
+      ],
+      "category": "[TS] Time Series",
+      "title": "[TS] estat ectest — ARDL bounds cointegration test",
+      "syntax": "estat ectest [, case(1..5)]",
+      "menu": "Statistics > Postestimation > ARDL bounds test (estat ectest)",
+      "has_examples": true
+    },
+    {
       "topic": "edit",
       "aliases": [
         "ed",
@@ -2118,6 +2645,15 @@
       "has_examples": true
     },
     {
+      "topic": "egarch",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] egarch — Exponential GARCH(1,1) volatility model",
+      "syntax": "egarch depvar [indepvars] [if] [in] [, level(#)]",
+      "menu": "Statistics > Time series > Models (regression, ARIMA, ARCH, switching) > EGARCH(1,1) model (egarch)...",
+      "has_examples": true
+    },
+    {
       "topic": "egen",
       "aliases": [],
       "category": "[D] Data Management",
@@ -2127,12 +2663,96 @@
       "has_examples": true
     },
     {
+      "topic": "else",
+      "aliases": [],
+      "category": "[P] Programming",
+      "title": "[P] else — Alternative branch following an if block",
+      "syntax": "if exp { ... }\nelse { ... }",
+      "menu": "Command-line / Do-file Editor",
+      "has_examples": true
+    },
+    {
       "topic": "encode",
       "aliases": [],
       "category": "[D] Data Management",
       "title": "[D] encode — Encode string variable into numeric variable with value labels",
       "syntax": "encode varname [if] [in], generate(newvar)",
       "menu": "Data > Create or change data > Other variable-transformation commands > Encode value labels from strings",
+      "has_examples": true
+    },
+    {
+      "topic": "estat",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] estat — Postestimation statistics and diagnostic tests",
+      "syntax": "estat {vif | hettest | ovtest | dwatson | bgodfrey | durbinalt | imtest | ic | vce | classification | gof | firststage | endogenous | overid | vargranger | varstable}",
+      "menu": "Statistics > Postestimation > Specification, diagnostic, and goodness-of-fit analysis",
+      "has_examples": true
+    },
+    {
+      "topic": "estatclassification",
+      "aliases": [
+        "classification"
+      ],
+      "category": "[R] Postestimation",
+      "title": "[R] estat classification — Classification table after binary outcome model",
+      "syntax": "estat classification",
+      "menu": "Command-line (postestimation after logit / probit)",
+      "has_examples": true
+    },
+    {
+      "topic": "estimates",
+      "aliases": [
+        "est",
+        "esti",
+        "estim",
+        "estima",
+        "estimat"
+      ],
+      "category": "[R] Postestimation",
+      "title": "[R] estimates — Store, restore, list, and compare estimation results",
+      "syntax": "est[imates] store name\nest[imates] restore name\nest[imates] table [namelist] [, b(%fmt) se p stats(N r2 r2_a aic bic)]\nest[imates] dir",
+      "menu": "Statistics > Postestimation > Manage estimation results",
+      "has_examples": true
+    },
+    {
+      "topic": "eststo",
+      "aliases": [
+        "esttab",
+        "estout",
+        "outreg2"
+      ],
+      "category": "[R] Postestimation",
+      "title": "[R] eststo / esttab / estout / outreg2 — Publication regression tables",
+      "syntax": "eststo [name]: command\nesttab [namelist] [, se p r2 ar2 star(* 0.10 ** 0.05 *** 0.01)]\noutreg2 [namelist] using filename [, replace]",
+      "menu": "Statistics > Postestimation > Manage estimation results",
+      "has_examples": true
+    },
+    {
+      "topic": "esttab",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] esttab — Publication regression table",
+      "syntax": "esttab [namelist] [, se p r2 ar2 star(* 0.10 ** 0.05 *** 0.01)]",
+      "menu": "Statistics > Postestimation > Publication regression table (esttab)",
+      "has_examples": true
+    },
+    {
+      "topic": "etregress",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] etregress — Endogenous treatment",
+      "syntax": "etregress depvar indepvars, treat(tvar = tvars)",
+      "menu": "Statistics > Causal inference / treatment > Endogenous treatment (etregress)...",
+      "has_examples": true
+    },
+    {
+      "topic": "eventdd",
+      "aliases": [],
+      "category": "[XT] Panel Data",
+      "title": "[XT] eventdd — Panel event-study difference-in-differences estimation and plotting",
+      "syntax": "eventdd depvar [indepvars] [if] [in], timevar(reltimevar) [baseline(#) leads(#) lags(#) accum method(fe|ols)]",
+      "menu": "Statistics > Causal / Treatment > Panel event study (eventdd)",
       "has_examples": true
     },
     {
@@ -2159,9 +2779,65 @@
         "outsheet"
       ],
       "category": "[D] Data Management",
-      "title": "[D] export — Export dataset to CSV or delimited text",
-      "syntax": "export delimited [using] filename [, replace]\noutsheet [varlist] using filename [, comma replace]",
-      "menu": "File > Export > Text data (delimited .csv)...",
+      "title": "[D] export — Export dataset (.xlsx, .csv, .tsv) & tables",
+      "syntax": "export excel using filename.xlsx [, replace]\nexport delimited using filename.csv|.tsv [, delimiter(tab) replace]\noutsheet using filename.csv [, comma replace]",
+      "menu": "File > Export > Excel (.xlsx) / CSV / TSV / Results (.txt)",
+      "has_examples": true
+    },
+    {
+      "topic": "factor",
+      "aliases": [],
+      "category": "[MVA] Multivariate",
+      "title": "[MVA] factor — Factor analysis",
+      "syntax": "factor varlist [if] [in] [, factors(#)]",
+      "menu": "Statistics > Multivariate analysis > Factor analysis (factor)...",
+      "has_examples": true
+    },
+    {
+      "topic": "fcast",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] fcast — Dynamic forecasts",
+      "syntax": "fcast compute prefix_ [, step(#)]   |   fcast graph varlist",
+      "menu": "Statistics > Time series > Multivariate time series (VAR / VEC) > Dynamic forecasts (fcast)...  |  Graphics > Time-series graphs > Dynamic forecast graph (fcast graph)...",
+      "has_examples": true
+    },
+    {
+      "topic": "fevd",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] fevd — Cholesky forecast error variance decomposition",
+      "syntax": "fevd [varlist] [, step(#) graph]",
+      "menu": "Statistics > Time series > Forecast error variance decomp. (fevd)",
+      "has_examples": true
+    },
+    {
+      "topic": "firthlogit",
+      "aliases": [
+        "firth"
+      ],
+      "category": "[R] Base Reference",
+      "title": "[R] firthlogit — Firth penalized-likelihood logistic regression",
+      "syntax": "firthlogit depvar indepvars [if] [in] [, or level(#)]",
+      "menu": "Statistics > Binary outcomes > Firth logistic regression (firthlogit)...",
+      "has_examples": true
+    },
+    {
+      "topic": "fitstat",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] fitstat — Scalar measures of fit for regression models",
+      "syntax": "fitstat",
+      "menu": "Statistics > Linear models and related > Fit statistics (fitstat)",
+      "has_examples": true
+    },
+    {
+      "topic": "foreach",
+      "aliases": [],
+      "category": "[P] Programming",
+      "title": "[P] foreach — Loop over items in a list or varlist",
+      "syntax": "foreach lname in list { ... }   |   foreach lname of varlist vars { ... }",
+      "menu": "Command-line / Do-file Editor",
       "has_examples": true
     },
     {
@@ -2171,6 +2847,35 @@
       "title": "[D] format — Set display format of variables",
       "syntax": "format varlist %fmt",
       "menu": "Data > Variables Manager",
+      "has_examples": true
+    },
+    {
+      "topic": "forvalues",
+      "aliases": [
+        "forval"
+      ],
+      "category": "[P] Programming",
+      "title": "[P] forvalues — Loop over consecutive numeric values",
+      "syntax": "forvalues lname = range { ... }",
+      "menu": "Command-line / Do-file Editor",
+      "has_examples": true
+    },
+    {
+      "topic": "fp",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] fp — Fractional polynomial regression models",
+      "syntax": "fp <varname>: regress|logit depvar ... <varname> ...",
+      "menu": "Statistics > Linear models and related > Fractional polynomials (fp)...",
+      "has_examples": true
+    },
+    {
+      "topic": "fracreg",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] fracreg — Fractional response regression (QMLE)",
+      "syntax": "fracreg {probit | logit} depvar [indepvars] [if] [in] [, robust]",
+      "menu": "Statistics > Fractional outcomes > Fractional regression",
       "has_examples": true
     },
     {
@@ -2191,12 +2896,155 @@
       "has_examples": true
     },
     {
+      "topic": "glm",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] glm — Generalized linear models",
+      "syntax": "glm depvar [indepvars] [if] [in] [, family(...) link(...) robust vce(...)]",
+      "menu": "Statistics > Linear models and related > Generalized linear models (glm)...",
+      "has_examples": true
+    },
+    {
+      "topic": "global",
+      "aliases": [
+        "gl"
+      ],
+      "category": "[P] Programming",
+      "title": "[P] global — Define persistent global macro",
+      "syntax": "global gname = exp   |   global gname text",
+      "menu": "Command-line / Do-file Editor",
+      "has_examples": true
+    },
+    {
+      "topic": "graph",
+      "aliases": [
+        "gr",
+        "gra",
+        "grap"
+      ],
+      "category": "[G] Graphics",
+      "title": "[G] graph — Box, bar, pie, matrix, combine, and graph export",
+      "syntax": "gr[aph] box|hbox varlist [, over(g) yscale(log|reverse) yline(#) ...]\ngr[aph] bar|hbar (stat) varlist [, over(g) blabel(bar) yline(#) ...]\ngr[aph] pie varname, over(g) [plabel(all percent) ...]\ngr[aph] matrix varlist\ngr[aph] combine name1 name2 ... [, cols(#) ...]\ngr[aph] export filename.{png|pdf}",
+      "menu": "Graphics > Box / Horizontal box / Bar / Horizontal bar / Pie / Scatterplot matrix / Combine graphs",
+      "has_examples": true
+    },
+    {
+      "topic": "graph combine",
+      "aliases": [
+        "gr combine",
+        "combine"
+      ],
+      "category": "[G] Graphics",
+      "title": "[G] graph combine — Combine multiple named or saved graphs",
+      "syntax": "gr[aph] combine name1 name2 [...] [, cols(#) title(\"...\") note(\"...\") caption(\"...\") scheme(...) name(...) saving(...) nodraw]",
+      "menu": "Graphics > Combine graphs (graph combine)...",
+      "has_examples": true
+    },
+    {
+      "topic": "gregoryhansen",
+      "aliases": [
+        "ghansen"
+      ],
+      "category": "[TS] Time Series",
+      "title": "[TS] gregoryhansen — Gregory-Hansen cointegration test with structural break",
+      "syntax": "gregoryhansen depvar xvars [, model(level|trend|regime) trim(#) lags(#)]",
+      "menu": "Statistics > Time series > Models (regression, ARIMA, ARCH, switching) > Gregory-Hansen coint. (gregoryhansen)...",
+      "has_examples": true
+    },
+    {
+      "topic": "gsem",
+      "aliases": [],
+      "category": "[MVA] Multivariate",
+      "title": "[MVA] gsem — Generalized structural equation path estimation",
+      "syntax": "gsem (depvar <- indepvars) [(depvar2 <- indepvars2)]",
+      "menu": "Statistics > SEM (structural equation modeling) > Model building and estimation",
+      "has_examples": true
+    },
+    {
       "topic": "gsort",
       "aliases": [],
       "category": "[D] Data Management",
       "title": "[D] gsort — Ascending and descending sort",
       "syntax": "gsort [+|-]varname [[+|-]varname ...]",
       "menu": "Data > Sort",
+      "has_examples": true
+    },
+    {
+      "topic": "hausman",
+      "aliases": [],
+      "category": "[XT] Panel Data",
+      "title": "[XT] hausman — Hausman specification test (FE vs. RE / IV vs. OLS)",
+      "syntax": "hausman name_consistent name_efficient",
+      "menu": "Statistics > Postestimation > Tests > Hausman specification test",
+      "has_examples": true
+    },
+    {
+      "topic": "heckman",
+      "aliases": [
+        "biprobit",
+        "etregress"
+      ],
+      "category": "[R] Base Reference",
+      "title": "[R] heckman / biprobit / etregress — Sample selection and endogenous treatment models",
+      "syntax": "heckman depvar indepvars, select(selvar = selvars) [, twostep]\nbiprobit eq1 eq2\netregress depvar indepvars, treat(tvar = tvars)",
+      "menu": "Statistics > Sample selection models > Heckman selection model",
+      "has_examples": true
+    },
+    {
+      "topic": "help",
+      "aliases": [
+        "h",
+        "he",
+        "hel",
+        "chelp",
+        "db"
+      ],
+      "category": "[P] Programming",
+      "title": "[P] help — Display online help in Viewer",
+      "syntax": "h[elp] [command_or_topic]   |   db command",
+      "menu": "Help > Command...",
+      "has_examples": true
+    },
+    {
+      "topic": "hettest",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] hettest — Breusch-Pagan / Cook-Weisberg test for heteroskedasticity",
+      "syntax": "hettest [varlist] [, rhs]",
+      "menu": "Statistics > Linear models and related > Regression diagnostics > Specification tests, etc.",
+      "has_examples": true
+    },
+    {
+      "topic": "histogram",
+      "aliases": [
+        "hist",
+        "histo",
+        "histog",
+        "histogr",
+        "histogra"
+      ],
+      "category": "[G] Graphics",
+      "title": "[G] histogram — Histograms for continuous and discrete variables",
+      "syntax": "hist[ogram] varname [if] [in] [, bin(#) discrete width(#) barwidth(#) gap(#) normal kdensity addlabels fraction|percent|frequency|density by(var) options]",
+      "menu": "Graphics > Histogram...",
+      "has_examples": true
+    },
+    {
+      "topic": "icc",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] icc — Intraclass correlation coefficient",
+      "syntax": "icc depvar targetvar [, consistency level(#)]",
+      "menu": "Statistics > Summaries, tables, and tests > Frequency tables > Intraclass correlation (icc)...",
+      "has_examples": true
+    },
+    {
+      "topic": "if",
+      "aliases": [],
+      "category": "[P] Programming",
+      "title": "[P] if — Conditional command execution (block and qualifier)",
+      "syntax": "if exp { ... }   |   else { ... }   |   command ... if exp",
+      "menu": "Command-line / Do-file Editor",
       "has_examples": true
     },
     {
@@ -2208,6 +3056,17 @@
       "title": "[D] import — Import Excel (.xlsx/.xls) or delimited (.csv/.txt) data",
       "syntax": "import excel [using] filename [, firstrow clear]\nimport delimited [using] filename [, clear]\ninsheet using filename [, clear]",
       "menu": "File > Open... (Ctrl+O)",
+      "has_examples": true
+    },
+    {
+      "topic": "imtest",
+      "aliases": [
+        "whitetst"
+      ],
+      "category": "[R] Postestimation",
+      "title": "[R] imtest / whitetst — White's general test for heteroskedasticity",
+      "syntax": "imtest [, white]   |   whitetst",
+      "menu": "Statistics > Linear models and related > Regression diagnostics > Specification tests, etc.",
       "has_examples": true
     },
     {
@@ -2238,6 +3097,24 @@
       "has_examples": true
     },
     {
+      "topic": "iqreg",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] iqreg — Interquantile range reg.",
+      "syntax": "iqreg depvar [indepvars] [, quantiles(#1 #2)]",
+      "menu": "Statistics > Linear models and related > Interquantile range reg. (iqreg)...",
+      "has_examples": true
+    },
+    {
+      "topic": "irf",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] irf — Impulse-response tables",
+      "syntax": "irf create irfname [, step(#) replace]   |   irf table irf",
+      "menu": "Statistics > Time series > Multivariate time series (VAR / VEC) > Impulse-response tables (irf)...  |  Graphics > Time-series graphs > Impulse-response graph (irf graph)...",
+      "has_examples": true
+    },
+    {
       "topic": "isid",
       "aliases": [],
       "category": "[D] Data Management",
@@ -2247,12 +3124,119 @@
       "has_examples": true
     },
     {
+      "topic": "ivprobit",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] ivprobit — IV probit",
+      "syntax": "ivprobit depvar [exogvars] (endogvars = instruments) [if] [in]",
+      "menu": "Statistics > Binary outcomes > IV probit (ivprobit)...",
+      "has_examples": true
+    },
+    {
+      "topic": "ivreg2",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] ivreg2 — Extended instrumental-variables / 2SLS regression",
+      "syntax": "ivreg2 depvar [exogvars] (endogvars = instruments) [if] [in] [, robust cluster(var) ...]",
+      "menu": "Statistics > Linear models and related > Extended IV / 2SLS (ivreg2)...",
+      "has_examples": true
+    },
+    {
+      "topic": "ivreghdfe",
+      "aliases": [],
+      "category": "[XT] Panel Data",
+      "title": "[XT] ivreghdfe — Instrumental-variables (2SLS) regression with high-dimensional fixed effects",
+      "syntax": "ivreghdfe depvar [exogvars] (endogvars = instruments) [if] [in], absorb(absvars)",
+      "menu": "Statistics > Linear models > IV with high-dim fixed effects (ivreghdfe)",
+      "has_examples": true
+    },
+    {
+      "topic": "ivregress",
+      "aliases": [
+        "ivreg"
+      ],
+      "category": "[R] Base Reference",
+      "title": "[R] ivregress — Single-equation instrumental variables (2SLS) regression",
+      "syntax": "ivreg[ress] 2sls depvar [exogvars] (endogvars = instvars) [if] [in] [, robust first]",
+      "menu": "Statistics > Endogenous covariates > Single-equation instrumental-variables regression",
+      "has_examples": true
+    },
+    {
+      "topic": "ivtobit",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] ivtobit — IV Tobit",
+      "syntax": "ivtobit depvar [exogvars] (endogvars = instruments) [if] [in] [, ll(#) ul(#)]",
+      "menu": "Statistics > Censored & selection models > IV Tobit (ivtobit)...",
+      "has_examples": true
+    },
+    {
+      "topic": "jb",
+      "aliases": [
+        "jarquebera"
+      ],
+      "category": "[R] Base Reference",
+      "title": "[R] jb — Jarque-Bera normality test",
+      "syntax": "jb varlist [if] [in]",
+      "menu": "Statistics > Summaries, tables, and tests > Nonparametric tests & normality > Jarque-Bera normality test (jb)...",
+      "has_examples": true
+    },
+    {
+      "topic": "johansen",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] johansen — Johansen cointegration rank test",
+      "syntax": "johansen varlist [, lags(#) | lags(1/#)]",
+      "menu": "Statistics > Time series > Multivariate time series (VAR / VEC) > Johansen cointegration (johansen)...",
+      "has_examples": true
+    },
+    {
+      "topic": "kap",
+      "aliases": [
+        "kappa"
+      ],
+      "category": "[R] Base Reference",
+      "title": "[R] kap / kappa — Interrater agreement (Cohen's kappa)",
+      "syntax": "kap var1 var2 [, tab]",
+      "menu": "Statistics > Summaries, tables, and tests > Frequency tables > Interrater agreement (kap)...",
+      "has_examples": true
+    },
+    {
+      "topic": "kdensity",
+      "aliases": [
+        "kd"
+      ],
+      "category": "[G] Graphics",
+      "title": "[G] kdensity — Univariate kernel density estimation plot",
+      "syntax": "kdensity varname [if] [in] [, kernel(k) bwidth(#) n(#) at(var) gen(gx gd) nograph normal student(#) addplot(plot) by(var [, ...]) options]",
+      "menu": "Graphics > Smoothing & densities > Kernel density plot (kdensity)...",
+      "has_examples": true
+    },
+    {
       "topic": "keep",
       "aliases": [],
       "category": "[D] Data Management",
       "title": "[D] keep — Retain specified variables or observations",
       "syntax": "keep varlist   |   keep if exp   |   keep in range",
       "menu": "Data > Create or change data > Drop or keep data",
+      "has_examples": true
+    },
+    {
+      "topic": "kpss",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] kpss — KPSS stationarity test",
+      "syntax": "kpss varname [, trend maxlag(#)]",
+      "menu": "Statistics > Time series > Tests (unit root, stationarity, WN) > KPSS stationarity test (kpss)...",
+      "has_examples": true
+    },
+    {
+      "topic": "kwallis",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] kwallis — Kruskal-Wallis equality-of-populations rank test",
+      "syntax": "kwallis varname [if] [in], by(groupvar)",
+      "menu": "Statistics > Summaries, tables, and tests > Nonparametric tests of hypotheses > Kruskal-Wallis rank test",
       "has_examples": true
     },
     {
@@ -2269,6 +3253,44 @@
       "has_examples": true
     },
     {
+      "topic": "lfit",
+      "aliases": [],
+      "category": "[G] Graphics",
+      "title": "[G] lfit — Twoway graph",
+      "syntax": "twoway lfit yvar xvar [if] [in] [, title(...) legend(...)]",
+      "menu": "Graphics > Twoway graph (scatter, line, connected, lfit, qfit)...",
+      "has_examples": true
+    },
+    {
+      "topic": "lincom",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] lincom — Linear combinations of estimators",
+      "syntax": "lincom exp [, level(#) or irr]",
+      "menu": "Statistics > Postestimation > Linear combinations of estimates",
+      "has_examples": true
+    },
+    {
+      "topic": "line",
+      "aliases": [
+        "connected"
+      ],
+      "category": "[G] Graphics",
+      "title": "[G] line / connected — Twoway line and connected-line plots",
+      "syntax": "line yvar xvar [if] [in] [, title(\"...\")]\nconnected yvar xvar [if] [in] [, title(\"...\")]",
+      "menu": "Graphics > Twoway graph (scatter, line, etc.)",
+      "has_examples": true
+    },
+    {
+      "topic": "linktest",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] linktest — Pregibon specification link test",
+      "syntax": "linktest",
+      "menu": "Statistics > Postestimation > Specification, diagnostic, and goodness-of-fit analysis",
+      "has_examples": true
+    },
+    {
       "topic": "list",
       "aliases": [
         "l",
@@ -2282,6 +3304,17 @@
       "has_examples": true
     },
     {
+      "topic": "local",
+      "aliases": [
+        "loc"
+      ],
+      "category": "[P] Programming",
+      "title": "[P] local — Define temporary local macro",
+      "syntax": "local lname = exp   |   local lname text",
+      "menu": "Command-line / Do-file Editor",
+      "has_examples": true
+    },
+    {
       "topic": "log",
       "aliases": [],
       "category": "[D] Data Management",
@@ -2291,12 +3324,148 @@
       "has_examples": true
     },
     {
+      "topic": "logistic",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] logistic — Logistic, odds ratios",
+      "syntax": "logistic depvar [indepvars] [if] [in] [, robust]",
+      "menu": "Statistics > Binary outcomes > Logistic, odds ratios (logistic)...",
+      "has_examples": true
+    },
+    {
+      "topic": "logit",
+      "aliases": [
+        "logistic"
+      ],
+      "category": "[R] Base Reference",
+      "title": "[R] logit / logistic — Logistic regression (MLE)",
+      "syntax": "logit depvar [indepvars] [if] [in] [, or robust noconstant]\nlogistic depvar [indepvars] [if] [in] [, robust]",
+      "menu": "Statistics > Binary outcomes > Logistic regression",
+      "has_examples": true
+    },
+    {
       "topic": "lookfor",
       "aliases": [],
       "category": "[D] Data Management",
       "title": "[D] lookfor — Search variable names and labels for a keyword",
       "syntax": "lookfor string [string ...]",
       "menu": "Data > Variables Manager",
+      "has_examples": true
+    },
+    {
+      "topic": "lowess",
+      "aliases": [],
+      "category": "[G] Graphics",
+      "title": "[G] lowess — LOWESS locally weighted scatterplot smoothing",
+      "syntax": "lowess yvar xvar [, bwidth(#) mean generate(newvar)]",
+      "menu": "Graphics > Smoothing & densities > LOWESS smoothing (lowess)...",
+      "has_examples": true
+    },
+    {
+      "topic": "lpoly",
+      "aliases": [],
+      "category": "[G] Graphics",
+      "title": "[G] lpoly — Local polynomial smooth",
+      "syntax": "lpoly yvar xvar [, degree(#) bwidth(#) n(#) kernel(name) ci]",
+      "menu": "Graphics > Smoothing & densities > Local polynomial smooth (lpoly)...",
+      "has_examples": true
+    },
+    {
+      "topic": "lroc",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] lroc — ROC curve and Area Under the Curve (AUC)",
+      "syntax": "lroc [, nograph color(...) title(\"...\") subtitle(\"...\") note(\"...\") caption(\"...\") scheme(...) name(...) saving(...) nodraw]",
+      "menu": "Graphics > Postestimation & ROC plots > ROC curve after logit/probit (lroc)",
+      "has_examples": true
+    },
+    {
+      "topic": "lstat",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] lstat / estat classification — Binary classification table",
+      "syntax": "lstat   |   estat classification",
+      "menu": "Statistics > Binary outcomes > Postestimation > Classification table",
+      "has_examples": true
+    },
+    {
+      "topic": "lsunit",
+      "aliases": [
+        "leestrazicich",
+        "lmls",
+        "ls2"
+      ],
+      "category": "[TS] Time Series",
+      "title": "[TS] lsunit — Lee-Strazicich Minimum LM unit-root test (1 or 2 breaks)",
+      "syntax": "lsunit varname [if] [in] [, breaks(1|2) model(crash|break) maxlag(#)]",
+      "menu": "Command-line only (no menu item in this build)",
+      "has_examples": true
+    },
+    {
+      "topic": "macro",
+      "aliases": [],
+      "category": "[P] Programming",
+      "title": "[P] macro — Manage global and local macros",
+      "syntax": "local name \"text\"   |   global name \"text\"   |   macro list   |   macro drop _all",
+      "menu": "Window > Do-file Editor",
+      "has_examples": true
+    },
+    {
+      "topic": "manova",
+      "aliases": [],
+      "category": "[MVA] Multivariate",
+      "title": "[MVA] manova — Multivariate ANOVA",
+      "syntax": "manova depvars = term [term ...] [if] [in]",
+      "menu": "Statistics > Summaries, tables, and tests > ANOVA / MANOVA > Multivariate ANOVA (manova)...",
+      "has_examples": true
+    },
+    {
+      "topic": "margins",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] margins — Marginal means, predictive margins, and marginal effects",
+      "syntax": "margins [marginlist] [if] [in] [, dydx(varlist | *) eyex(varlist) atmeans at(spec)]",
+      "menu": "Statistics > Postestimation > Marginal effects, estimated means, interactions, ...",
+      "has_examples": true
+    },
+    {
+      "topic": "matrix",
+      "aliases": [
+        "mat",
+        "matr",
+        "matri"
+      ],
+      "category": "[P] Programming",
+      "title": "[P] matrix — Matrix definition, algebra, and display",
+      "syntax": "mat[rix] define A = (1, 2 \\ 3, 4)\nmat[rix] list A\nmat[rix] B = inv(A)",
+      "menu": "Data > Other utilities > Matrix operations",
+      "has_examples": true
+    },
+    {
+      "topic": "mds",
+      "aliases": [],
+      "category": "[ST] Survival Analysis",
+      "title": "[ST] mds — Multidimensional scaling",
+      "syntax": "mds varlist [if] [in] [, method(...) dim(#)]",
+      "menu": "Statistics > Multivariate analysis > Multidimensional scaling (mds)...  |  Graphics > Survival & multivariate graphs > Multidimensional scaling (mds)...",
+      "has_examples": true
+    },
+    {
+      "topic": "mean",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] mean — Means with SE & CI",
+      "syntax": "mean varlist [if] [in]",
+      "menu": "Statistics > Summaries, tables, and tests > Summary and descriptive statistics > Means with SE & CI (mean)...",
+      "has_examples": true
+    },
+    {
+      "topic": "median",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] median — K-sample median test",
+      "syntax": "median varname [if] [in], by(groupvar)",
+      "menu": "Statistics > Summaries, tables, and tests > Nonparametric tests & normality > K-sample median test (median)...",
       "has_examples": true
     },
     {
@@ -2320,6 +3489,33 @@
       "has_examples": true
     },
     {
+      "topic": "mfp",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] mfp — Multivariable fractional polynomial models",
+      "syntax": "mfp [, select(#) alpha(#) cycles(#)]: regress|logit depvar varlist",
+      "menu": "Statistics > Linear models and related > Multivariable fractional poly (mfp)...",
+      "has_examples": true
+    },
+    {
+      "topic": "mfx",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] mfx — Marginal effects at means",
+      "syntax": "mfx [, dydx|eyex|eydx|dyex at(var=# ...) level(#)]",
+      "menu": "Statistics > Linear models and related > Marginal effects (mfx)",
+      "has_examples": true
+    },
+    {
+      "topic": "mgarch",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] mgarch — Multivariate DCC and CCC GARCH(1,1) volatility models",
+      "syntax": "mgarch {dcc | ccc} (depvars [= indepvars]) [if] [in] [, arch(1) garch(1)]",
+      "menu": "Statistics > Time series > Multivariate DCC-GARCH (mgarch dcc)",
+      "has_examples": true
+    },
+    {
       "topic": "misstable",
       "aliases": [],
       "category": "[D] Data Management",
@@ -2329,14 +3525,50 @@
       "has_examples": true
     },
     {
+      "topic": "mixed",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] mixed — Mixed-effects linear model",
+      "syntax": "mixed depvar [indepvars] || groupvar: [if] [in]",
+      "menu": "Statistics > Linear models and related > Mixed-effects linear model (mixed)...",
+      "has_examples": true
+    },
+    {
+      "topic": "mkmat",
+      "aliases": [],
+      "category": "[MVA] Multivariate",
+      "title": "[MVA] mkmat — Variables to matrix",
+      "syntax": "mkmat varlist [if] [in], matrix(matname)",
+      "menu": "Data > Matrices & Scalars > Variables to matrix (mkmat)...",
+      "has_examples": true
+    },
+    {
+      "topic": "mlogit",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] mlogit — Multinomial (polytomous) logistic regression",
+      "syntax": "mlogit depvar [indepvars] [if] [in] [, baseoutcome(#) rrr robust]",
+      "menu": "Statistics > Categorical outcomes > Multinomial logistic regression",
+      "has_examples": true
+    },
+    {
       "topic": "more",
       "aliases": [
         "set"
       ],
       "category": "[D] Data Management",
-      "title": "[P] more — Configure system settings and random seed (more)",
+      "title": "[D] set / more — Configure system settings and random seed",
       "syntax": "set seed #   |   set level #   |   set more {on|off}",
       "menu": "Edit > Preferences",
+      "has_examples": true
+    },
+    {
+      "topic": "mswitch",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] mswitch — Markov-switching dynamic regression and autoregression",
+      "syntax": "mswitch {dr | ar} depvar [indepvars] [if] [in] [, states(2)]",
+      "menu": "Statistics > Time series > Markov-switching regression (mswitch dr)",
       "has_examples": true
     },
     {
@@ -2358,6 +3590,66 @@
       "has_examples": true
     },
     {
+      "topic": "nardl",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] nardl — Nonlinear asymmetric ARDL model",
+      "syntax": "nardl depvar xvars [, lags(p q) asym(varlist)]",
+      "menu": "Statistics > Time series > Models (regression, ARIMA, ARCH, switching) > Nonlinear ARDL (nardl)...",
+      "has_examples": true
+    },
+    {
+      "topic": "nbreg",
+      "aliases": [
+        "zip",
+        "zinb",
+        "rreg"
+      ],
+      "category": "[R] Base Reference",
+      "title": "[R] nbreg / zip / zinb / rreg — Overdispersed count, zero-inflated, and robust regression",
+      "syntax": "nbreg depvar indepvars [, irr]\nzip depvar indepvars, inflate(infvars)\nzinb depvar indepvars, inflate(infvars)\nrreg depvar indepvars",
+      "menu": "Statistics > Count outcomes > Negative binomial / Zero-inflated models",
+      "has_examples": true
+    },
+    {
+      "topic": "newey",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] newey — Regression with Newey-West HAC standard errors",
+      "syntax": "newey depvar [indepvars] [if] [in], lag(#)",
+      "menu": "Statistics > Time series > Regression with Newey-West std. errors",
+      "has_examples": true
+    },
+    {
+      "topic": "nl",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] nl — Nonlinear least squares",
+      "syntax": "nl (depvar = {b0} + {b1}*exp({b2}*x)) [if] [in] [, initial(...)]",
+      "menu": "Statistics > Linear models and related > Nonlinear least squares (nl)...",
+      "has_examples": true
+    },
+    {
+      "topic": "nlcom",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] nlcom — Nonlinear combinations of estimators (Delta Method)",
+      "syntax": "nlcom [name:] exp [, level(#)]",
+      "menu": "Statistics > Postestimation > Nonlinear combinations of estimates",
+      "has_examples": true
+    },
+    {
+      "topic": "noisily",
+      "aliases": [
+        "noi"
+      ],
+      "category": "[P] Programming",
+      "title": "[P] noisily — Force output inside a quietly block",
+      "syntax": "noisily command   |   noisily { ... }",
+      "menu": "Command-line / Do-file Editor",
+      "has_examples": true
+    },
+    {
       "topic": "notes",
       "aliases": [
         "note"
@@ -2366,6 +3658,42 @@
       "title": "[D] notes — Attach or display dataset notes",
       "syntax": "notes [varname]: text   |   notes list   |   notes drop",
       "menu": "Data > Variables Manager",
+      "has_examples": true
+    },
+    {
+      "topic": "ologit",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] ologit — Ordered logistic regression",
+      "syntax": "ologit depvar [indepvars] [if] [in] [, or robust]",
+      "menu": "Statistics > Ordinal outcomes > Ordered logistic regression",
+      "has_examples": true
+    },
+    {
+      "topic": "oneway",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] oneway — One-way analysis of variance (ANOVA)",
+      "syntax": "oneway response_var factor_var [if] [in] [, tabulate bonferroni]",
+      "menu": "Statistics > Linear models and related > ANOVA/MANOVA > One-way ANOVA",
+      "has_examples": true
+    },
+    {
+      "topic": "open",
+      "aliases": [],
+      "category": "[D] Data Management",
+      "title": "[D] open — How to open datasets & scripts (use / import / do)",
+      "syntax": "use filename.dta [, clear]   |   import excel|delimited using file [, clear]",
+      "menu": "File > Open... (or tap any dataset in Telegram / File Manager)",
+      "has_examples": true
+    },
+    {
+      "topic": "oprobit",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] oprobit — Ordered probit regression",
+      "syntax": "oprobit depvar [indepvars] [if] [in] [, robust]",
+      "menu": "Statistics > Ordinal outcomes > Ordered probit regression",
       "has_examples": true
     },
     {
@@ -2378,12 +3706,141 @@
       "has_examples": true
     },
     {
+      "topic": "outreg2",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] outreg2 — Export regression table",
+      "syntax": "outreg2 [namelist] using filename [, replace]",
+      "menu": "Statistics > Postestimation > Export regression table (outreg2)...",
+      "has_examples": true
+    },
+    {
+      "topic": "ovtest",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] ovtest — Ramsey RESET test for omitted variables / functional form",
+      "syntax": "ovtest [, rhs]",
+      "menu": "Statistics > Linear models and related > Regression diagnostics > Specification tests, etc.",
+      "has_examples": true
+    },
+    {
+      "topic": "pac",
+      "aliases": [],
+      "category": "[G] Graphics",
+      "title": "[G] pac — Partial autocorrelations",
+      "syntax": "pac varname [if] [in] [, lags(#)]",
+      "menu": "Graphics > Time-series graphs > Partial autocorrelations (pac)...  |  Graphics > Time-series graphs > Correlogram (ac / pac)...",
+      "has_examples": true
+    },
+    {
+      "topic": "partcor",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] partcor — Partial and semipartial correlations",
+      "syntax": "partcor depvar indepvars [if] [in]",
+      "menu": "Statistics > Linear models and related > Partial correlations (partcor)...",
+      "has_examples": true
+    },
+    {
+      "topic": "pca",
+      "aliases": [
+        "factor"
+      ],
+      "category": "[MVA] Multivariate",
+      "title": "[MVA] pca / factor — Principal component analysis and factor analysis",
+      "syntax": "pca varlist [if] [in] [, components(#)]\nfactor varlist [if] [in] [, factors(#)]",
+      "menu": "Statistics > Multivariate analysis > Factor and principal component analysis > Principal component analysis (PCA)",
+      "has_examples": true
+    },
+    {
+      "topic": "pcorr",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] pcorr — Partial and semipartial correlation coefficients",
+      "syntax": "pcorr depvar indepvars [if] [in]",
+      "menu": "Statistics > Summaries, tables, and tests > Summary and descriptive statistics > Partial correlations",
+      "has_examples": true
+    },
+    {
       "topic": "pctile",
       "aliases": [],
       "category": "[D] Data Management",
       "title": "[D] pctile — Create percentiles",
       "syntax": "pctile newvar = exp [if] [in] [, nquantiles(#)]",
       "menu": "Data > Create or change data > Create percentiles (pctile)...",
+      "has_examples": true
+    },
+    {
+      "topic": "phtest",
+      "aliases": [],
+      "category": "[ST] Survival Analysis",
+      "title": "[ST] phtest — Proportional-hazards test (Schoenfeld residuals)",
+      "syntax": "phtest [, rank|log|km]",
+      "menu": "Statistics > Survival analysis > Proportional-hazards test (phtest)...",
+      "has_examples": true
+    },
+    {
+      "topic": "pnorm",
+      "aliases": [],
+      "category": "[G] Graphics",
+      "title": "[G] pnorm — Normal P-P plot",
+      "syntax": "pnorm varname [if] [in]",
+      "menu": "Graphics > Distributional graphs > Normal P-P plot (pnorm)...",
+      "has_examples": true
+    },
+    {
+      "topic": "poisson",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] poisson — Poisson count-data regression (MLE)",
+      "syntax": "poisson depvar [indepvars] [if] [in] [, irr robust exposure(varname)]",
+      "menu": "Statistics > Count outcomes > Poisson regression",
+      "has_examples": true
+    },
+    {
+      "topic": "power",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] power — Power & sample size",
+      "syntax": "power twomeans #1 #2, sd(#) [alpha(#) power(#)]",
+      "menu": "Statistics > Power, precision, and sample size > Power & sample size (power)...",
+      "has_examples": true
+    },
+    {
+      "topic": "pperron",
+      "aliases": [
+        "kpss",
+        "dfgls",
+        "arch"
+      ],
+      "category": "[TS] Time Series",
+      "title": "[TS] pperron / kpss / dfgls / arch — Unit-root & volatility models",
+      "syntax": "pperron varname [, trend lags(#)]\nkpss varname [, trend maxlag(#)]\ndfgls varname [, maxlag(#)]\narch depvar [indepvars], arch(1) garch(1)",
+      "menu": "Statistics > Time series > Tests / ARCH-GARCH volatility models",
+      "has_examples": true
+    },
+    {
+      "topic": "prais",
+      "aliases": [
+        "corc"
+      ],
+      "category": "[TS] Time Series",
+      "title": "[TS] prais — Prais-Winsten and Cochrane-Orcutt AR(1) regression",
+      "syntax": "prais depvar [indepvars] [if] [in] [, corc]",
+      "menu": "Statistics > Time series > Prais-Winsten regression",
+      "has_examples": true
+    },
+    {
+      "topic": "predict",
+      "aliases": [
+        "pred",
+        "predi",
+        "predic"
+      ],
+      "category": "[R] Postestimation",
+      "title": "[R] predict — Obtain predictions, residuals, and probabilities after estimation",
+      "syntax": "pred[ict] [type] newvar [if] [in] [, xb residuals rstandard hat pr]",
+      "menu": "Statistics > Postestimation > Predictions, residuals, etc.",
       "has_examples": true
     },
     {
@@ -2396,391 +3853,93 @@
       "has_examples": true
     },
     {
+      "topic": "probit",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] probit — Probit regression (MLE)",
+      "syntax": "probit depvar [indepvars] [if] [in] [, robust noconstant]",
+      "menu": "Statistics > Binary outcomes > Probit regression",
+      "has_examples": true
+    },
+    {
+      "topic": "program",
+      "aliases": [],
+      "category": "[P] Programming",
+      "title": "[P] program — Define, list, or drop stored programs",
+      "syntax": "program define progname\n    commands\nend   |   program list   |   program drop progname",
+      "menu": "User > Programming & stored results > List Stored Programs (program list)",
+      "has_examples": true
+    },
+    {
+      "topic": "programdefine",
+      "aliases": [],
+      "category": "[P] Programming",
+      "title": "[P] program define — Define reusable Stata-style programs",
+      "syntax": "program define progname\n    commands\nend",
+      "menu": "Command-line / Do-file Editor",
+      "has_examples": true
+    },
+    {
+      "topic": "prop",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] prop — Estimate population proportions",
+      "syntax": "prop varlist [if] [in]",
+      "menu": "Command-line",
+      "has_examples": true
+    },
+    {
+      "topic": "proportion",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] proportion — Proportions with SE & CI",
+      "syntax": "proportion varlist [if] [in]",
+      "menu": "Statistics > Summaries, tables, and tests > Summary and descriptive statistics > Proportions with SE & CI (proportion)...",
+      "has_examples": true
+    },
+    {
+      "topic": "prtest",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] prtest — One-sample and two-sample tests of proportions",
+      "syntax": "prtest varname == # [if] [in]\nprtest varname [if] [in], by(groupvar)",
+      "menu": "Statistics > Summaries, tables, and tests > Classical tests of hypotheses > Proportion test",
+      "has_examples": true
+    },
+    {
+      "topic": "prvalue",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] prvalue — Predicted probabilities and values with CIs",
+      "syntax": "prvalue [, x(var=# ...) rest(mean|median) level(#)]",
+      "menu": "Statistics > Postestimation > Predicted values & CI (prvalue)...",
+      "has_examples": true
+    },
+    {
+      "topic": "psmatch2",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] psmatch2 — Propensity score matching and ATT estimation",
+      "syntax": "psmatch2 treatvar indepvars [if] [in], outcome(depvar) [neighbor(#) caliper(#) common]",
+      "menu": "Statistics > Causal / Treatment > Propensity score matching (psmatch2)",
+      "has_examples": true
+    },
+    {
+      "topic": "pwcorr",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] pwcorr — Pairwise correlation coefficients with significance",
+      "syntax": "pwcorr [varlist] [if] [in] [, sig star(#) obs print(#) bonferroni]",
+      "menu": "Statistics > Summaries, tables, and tests > Summary and descriptive statistics > Pairwise correlations",
+      "has_examples": true
+    },
+    {
       "topic": "pwd",
       "aliases": [],
       "category": "[D] Data Management",
       "title": "[D] pwd — Print working directory",
       "syntax": "pwd",
       "menu": "File > Change Working Directory...",
-      "has_examples": true
-    },
-    {
-      "topic": "recode",
-      "aliases": [],
-      "category": "[D] Data Management",
-      "title": "[D] recode — Recode categorical or continuous numeric variables",
-      "syntax": "recode varlist (rule) [(rule) ...] [, generate(newvar)]",
-      "menu": "Data > Create or change data > Other variable-transformation commands > Recode categorical variable",
-      "has_examples": true
-    },
-    {
-      "topic": "rename",
-      "aliases": [
-        "ren",
-        "rena",
-        "renam"
-      ],
-      "category": "[D] Data Management",
-      "title": "[D] rename — Rename variable",
-      "syntax": "ren[ame] old_varname new_varname",
-      "menu": "Data > Variables Manager",
-      "has_examples": true
-    },
-    {
-      "topic": "replace",
-      "aliases": [
-        "rep",
-        "repl",
-        "repla",
-        "replac"
-      ],
-      "category": "[D] Data Management",
-      "title": "[D] replace — Change contents of an existing variable",
-      "syntax": "rep[lace] oldvar = exp [if] [in]",
-      "menu": "Data > Create or change data > Change contents of variable",
-      "has_examples": true
-    },
-    {
-      "topic": "reshape",
-      "aliases": [],
-      "category": "[D] Data Management",
-      "title": "[D] reshape — Convert data from wide to long form and vice versa",
-      "syntax": "reshape long stub, i(idvar) j(timevar)\nreshape wide stub, i(idvar) j(timevar)",
-      "menu": "Data > Create or change data > Other variable-transformation commands > Convert data between wide and long",
-      "has_examples": true
-    },
-    {
-      "topic": "restore",
-      "aliases": [],
-      "category": "[D] Data Management",
-      "title": "[D] restore — Restore preserved dataset",
-      "syntax": "restore [, not]",
-      "menu": "Data > Data utilities > Preserve and restore data",
-      "has_examples": true
-    },
-    {
-      "topic": "sample",
-      "aliases": [],
-      "category": "[D] Data Management",
-      "title": "[D] sample — Draw random sample",
-      "syntax": "sample # [if] [in] [, count by(groupvar)]",
-      "menu": "Data > Create or change data > Other variable-transformation commands > Draw random sample",
-      "has_examples": true
-    },
-    {
-      "topic": "save",
-      "aliases": [
-        "saveold"
-      ],
-      "category": "[D] Data Management",
-      "title": "[D] save — Save dataset in Stata .dta format",
-      "syntax": "save [filename] [, replace]   |   saveold [filename] [, replace]",
-      "menu": "File > Save As .dta (Ctrl+S)...",
-      "has_examples": true
-    },
-    {
-      "topic": "sort",
-      "aliases": [],
-      "category": "[D] Data Management",
-      "title": "[D] sort — Sort data in ascending order",
-      "syntax": "sort varlist",
-      "menu": "Data > Sort",
-      "has_examples": true
-    },
-    {
-      "topic": "split",
-      "aliases": [],
-      "category": "[D] Data Management",
-      "title": "[D] split — Split string variable",
-      "syntax": "split strvar [if] [in] [, parse(\"char\") generate(prefix)]",
-      "menu": "Data > Create or change data > Split string variable (split)...",
-      "has_examples": true
-    },
-    {
-      "topic": "sysuse",
-      "aliases": [],
-      "category": "[D] Data Management",
-      "title": "[D] sysuse — Load built-in example dataset",
-      "syntax": "sysuse filename [, clear]   |   sysuse dir",
-      "menu": "File > Example Datasets...",
-      "has_examples": true
-    },
-    {
-      "topic": "tostring",
-      "aliases": [],
-      "category": "[D] Data Management",
-      "title": "[D] tostring — Convert numeric variables to string variables",
-      "syntax": "tostring varlist, {generate(newvarlist) | replace} [, format(%fmt)]",
-      "menu": "Data > Create or change data > Other variable-transformation commands > Convert variables from numeric to string",
-      "has_examples": true
-    },
-    {
-      "topic": "use",
-      "aliases": [],
-      "category": "[D] Data Management",
-      "title": "[D] use — Load Stata-format (.dta) dataset",
-      "syntax": "use filename [, clear]",
-      "menu": "File > Open... (Ctrl+O)",
-      "has_examples": true
-    },
-    {
-      "topic": "xtile",
-      "aliases": [],
-      "category": "[D] Data Management",
-      "title": "[D] xtile — Create variable containing quantile categories",
-      "syntax": "xtile newvar = exp [if] [in] [, nquantiles(#)]",
-      "menu": "Data > Create or change data > Other variable-transformation commands > Create quantile categories",
-      "has_examples": true
-    },
-    {
-      "topic": "contents",
-      "aliases": [],
-      "category": "[GS] Contents",
-      "title": "Bahirab Stats 1.0 — Reference Manual & Help Contents",
-      "syntax": "help <command>   |   search <keyword>   |   help r(199)",
-      "menu": "Help > Contents (help)",
-      "has_examples": true
-    },
-    {
-      "topic": "advice",
-      "aliases": [
-        "getting_started",
-        "intro",
-        "tutorial"
-      ],
-      "category": "[GS] Getting Started",
-      "title": "[GS] Advice — Getting started with Bahirab Stats 1.0",
-      "syntax": "sysuse eth_wages, clear   |   help regress   |   search panel",
-      "menu": "Help > Advice",
-      "has_examples": true
-    },
-    {
-      "topic": "whatsnew",
-      "aliases": [
-        "whats_new",
-        "news"
-      ],
-      "category": "[GS] Getting Started",
-      "title": "[GS] What's New — Bahirab Stats 1.0 Release Notes",
-      "syntax": "about   |   version   |   sysuse dir",
-      "menu": "Help > What's New",
-      "has_examples": true
-    },
-    {
-      "topic": "ac",
-      "aliases": [
-        "pac",
-        "qnorm",
-        "pnorm",
-        "coefplot",
-        "marginsplot",
-        "irf"
-      ],
-      "category": "[G] Graphics",
-      "title": "[G] ac / pac / qnorm / pnorm / coefplot / marginsplot / irf — Diagnostic & statistical plots",
-      "syntax": "ac varname   |   pac varname   |   qnorm varname   |   pnorm varname   |   coefplot   |   marginsplot   |   irf graph",
-      "menu": "Graphics > Time-series graphs / Distributional diagnostic plots",
-      "has_examples": true
-    },
-    {
-      "topic": "acprplot",
-      "aliases": [],
-      "category": "[G] Graphics",
-      "title": "[G] acprplot — Augmented component-plus-residual plot",
-      "syntax": "acprplot indepvar [, lowess]",
-      "menu": "Graphics > Regression diagnostic plots > Augmented component-plus-residual (acprplot)...",
-      "has_examples": true
-    },
-    {
-      "topic": "area",
-      "aliases": [],
-      "category": "[G] Graphics",
-      "title": "[G] area — Twoway area plot",
-      "syntax": "twoway area yvar xvar [, options]",
-      "menu": "Graphics > Twoway graph (scatter, line, connected, lfit, qfit)...",
-      "has_examples": true
-    },
-    {
-      "topic": "avplot",
-      "aliases": [],
-      "category": "[G] Graphics",
-      "title": "[G] avplot — Added-variable plot",
-      "syntax": "avplot ...",
-      "menu": "Graphics > Regression diagnostic plots > Added-variable plot (avplot)...  |  Graphics > Regression diagnostic plots > Regression diagnostics (avplot / cprplot / lvr2plot)...",
-      "has_examples": true
-    },
-    {
-      "topic": "avplots",
-      "aliases": [],
-      "category": "[G] Graphics",
-      "title": "[G] avplots — Added-variable (partial-regression) plots",
-      "syntax": "avplots",
-      "menu": "Graphics > Regression diagnostic plots > Added-variable plots (avplots)",
-      "has_examples": true
-    },
-    {
-      "topic": "bar",
-      "aliases": [],
-      "category": "[G] Graphics",
-      "title": "[G] bar — Bar chart and twoway bar plot",
-      "syntax": "graph bar (stat) varlist [, over(var)]   |   twoway bar yvar xvar",
-      "menu": "Graphics > Bar chart...  |  Graphics > Twoway graph (scatter, line, connected, lfit, qfit)...",
-      "has_examples": true
-    },
-    {
-      "topic": "binscatter",
-      "aliases": [],
-      "category": "[G] Graphics",
-      "title": "[G] binscatter — Binned scatterplot",
-      "syntax": "binscatter yvar xvar [, nquantiles(#) controls(varlist) linetype(lfit|qfit|connect|none)]",
-      "menu": "Graphics > Smoothing & densities > Binned scatter (binscatter)...",
-      "has_examples": true
-    },
-    {
-      "topic": "coefplot",
-      "aliases": [],
-      "category": "[G] Graphics",
-      "title": "[G] coefplot — Coefficient plot",
-      "syntax": "coefplot ...",
-      "menu": "Graphics > Postestimation & ROC plots > Coefficient plot (coefplot)",
-      "has_examples": false
-    },
-    {
-      "topic": "connected",
-      "aliases": [],
-      "category": "[G] Graphics",
-      "title": "[G] connected — Twoway graph",
-      "syntax": "connected yvar xvar [if] [in] [, title(\"...\")]",
-      "menu": "Graphics > Twoway graph (scatter, line, connected, lfit, qfit)...",
-      "has_examples": true
-    },
-    {
-      "topic": "cprplot",
-      "aliases": [],
-      "category": "[G] Graphics",
-      "title": "[G] cprplot — Component-plus-residual",
-      "syntax": "cprplot ...",
-      "menu": "Graphics > Regression diagnostic plots > Component-plus-residual (cprplot)...  |  Graphics > Regression diagnostic plots > Regression diagnostics (avplot / cprplot / lvr2plot)...",
-      "has_examples": false
-    },
-    {
-      "topic": "dotplot",
-      "aliases": [],
-      "category": "[G] Graphics",
-      "title": "[G] dotplot — Dot chart",
-      "syntax": "dotplot varname [if] [in] [, over(groupvar)]",
-      "menu": "Graphics > Dot chart (dotplot)...",
-      "has_examples": true
-    },
-    {
-      "topic": "graph",
-      "aliases": [
-        "gr",
-        "gra",
-        "grap"
-      ],
-      "category": "[G] Graphics",
-      "title": "[G] graph — Box plots, bar charts, pie charts, and graph export",
-      "syntax": "gr[aph] box varlist [, over(groupvar)]\ngr[aph] bar (mean) varlist, over(groupvar)\ngr[aph] pie varname, over(groupvar)\ngr[aph] export filename.{png|pdf}",
-      "menu": "Graphics > Box plot / Bar chart / Pie chart",
-      "has_examples": true
-    },
-    {
-      "topic": "histogram",
-      "aliases": [
-        "hist",
-        "histo",
-        "histog",
-        "histogr",
-        "histogra"
-      ],
-      "category": "[G] Graphics",
-      "title": "[G] histogram — Histograms for continuous and discrete variables",
-      "syntax": "hist[ogram] varname [if] [in] [, bin(#) normal density frequency percent title(\"...\")]",
-      "menu": "Graphics > Histogram",
-      "has_examples": true
-    },
-    {
-      "topic": "kdensity",
-      "aliases": [],
-      "category": "[G] Graphics",
-      "title": "[G] kdensity — Univariate kernel density estimation plot",
-      "syntax": "kdensity varname [if] [in] [, normal title(\"...\")]",
-      "menu": "Graphics > Smoothing and densities > Kernel density estimation",
-      "has_examples": true
-    },
-    {
-      "topic": "lfit",
-      "aliases": [],
-      "category": "[G] Graphics",
-      "title": "[G] lfit — Twoway graph",
-      "syntax": "twoway lfit yvar xvar [if] [in] [, title(...) legend(...)]",
-      "menu": "Graphics > Twoway graph (scatter, line, connected, lfit, qfit)...",
-      "has_examples": true
-    },
-    {
-      "topic": "line",
-      "aliases": [
-        "connected"
-      ],
-      "category": "[G] Graphics",
-      "title": "[G] line / connected — Twoway line and connected-line plots",
-      "syntax": "line yvar xvar [if] [in] [, title(\"...\")]\nconnected yvar xvar [if] [in] [, title(\"...\")]",
-      "menu": "Graphics > Twoway graph (scatter, line, etc.)",
-      "has_examples": true
-    },
-    {
-      "topic": "lowess",
-      "aliases": [],
-      "category": "[G] Graphics",
-      "title": "[G] lowess — LOWESS locally weighted scatterplot smoothing",
-      "syntax": "lowess yvar xvar [, bwidth(#) mean generate(newvar)]",
-      "menu": "Graphics > Smoothing & densities > LOWESS smoothing (lowess)...",
-      "has_examples": true
-    },
-    {
-      "topic": "lpoly",
-      "aliases": [],
-      "category": "[G] Graphics",
-      "title": "[G] lpoly — Local polynomial smooth",
-      "syntax": "lpoly yvar xvar [, degree(#) bwidth(#) n(#) kernel(name) ci]",
-      "menu": "Graphics > Smoothing & densities > Local polynomial smooth (lpoly)...",
-      "has_examples": true
-    },
-    {
-      "topic": "lvr2plot",
-      "aliases": [],
-      "category": "[G] Graphics",
-      "title": "[G] lvr2plot — Leverage vs residual^2",
-      "syntax": "lvr2plot ...",
-      "menu": "Graphics > Regression diagnostic plots > Leverage vs residual^2 (lvr2plot)  |  Graphics > Regression diagnostic plots > Regression diagnostics (avplot / cprplot / lvr2plot)...",
-      "has_examples": false
-    },
-    {
-      "topic": "marginsplot",
-      "aliases": [],
-      "category": "[G] Graphics",
-      "title": "[G] marginsplot — Margins plot",
-      "syntax": "marginsplot ...",
-      "menu": "Graphics > Postestimation & ROC plots > Margins plot (marginsplot)",
-      "has_examples": false
-    },
-    {
-      "topic": "pac",
-      "aliases": [],
-      "category": "[G] Graphics",
-      "title": "[G] pac — Partial autocorrelations",
-      "syntax": "pac varname [if] [in] [, lags(#)]",
-      "menu": "Graphics > Time-series graphs > Partial autocorrelations (pac)...  |  Graphics > Time-series graphs > Correlogram (ac / pac)...",
-      "has_examples": true
-    },
-    {
-      "topic": "pnorm",
-      "aliases": [],
-      "category": "[G] Graphics",
-      "title": "[G] pnorm — Normal P-P plot",
-      "syntax": "pnorm varname [if] [in]",
-      "menu": "Graphics > Distributional graphs > Normal P-P plot (pnorm)...",
       "has_examples": true
     },
     {
@@ -2811,338 +3970,15 @@
       "has_examples": true
     },
     {
-      "topic": "rvfplot",
+      "topic": "qreg",
       "aliases": [
-        "avplot",
-        "cprplot",
-        "lvr2plot"
+        "iqreg",
+        "sqreg"
       ],
-      "category": "[G] Graphics",
-      "title": "[G] rvfplot / avplot / cprplot / lvr2plot — Regression diagnostic plots",
-      "syntax": "rvfplot   |   avplot varname   |   cprplot varname   |   lvr2plot",
-      "menu": "Statistics > Linear models and related > Regression diagnostics > Residual-versus-fitted plot",
-      "has_examples": true
-    },
-    {
-      "topic": "rvpplot",
-      "aliases": [],
-      "category": "[G] Graphics",
-      "title": "[G] rvpplot — Residual-vs-predictor plot",
-      "syntax": "rvpplot indepvar",
-      "menu": "Graphics > Regression diagnostic plots > Residual-vs-predictor plot (rvpplot)...",
-      "has_examples": true
-    },
-    {
-      "topic": "scatter",
-      "aliases": [
-        "sc",
-        "sca",
-        "scat",
-        "scatt",
-        "scatte"
-      ],
-      "category": "[G] Graphics",
-      "title": "[G] scatter — Twoway scatterplots",
-      "syntax": "sc[atter] yvar xvar [if] [in] [, title(\"...\") xtitle(\"...\") ytitle(\"...\")]",
-      "menu": "Graphics > Twoway graph (scatter, line, etc.)",
-      "has_examples": true
-    },
-    {
-      "topic": "spike",
-      "aliases": [],
-      "category": "[G] Graphics",
-      "title": "[G] spike — Twoway spike plot",
-      "syntax": "twoway spike yvar xvar [, options]",
-      "menu": "Graphics > Twoway graph (scatter, line, connected, lfit, qfit)...",
-      "has_examples": true
-    },
-    {
-      "topic": "stem",
-      "aliases": [
-        "dotplot"
-      ],
-      "category": "[G] Graphics",
-      "title": "[G] stem / dotplot — Stem-and-leaf and dot plots",
-      "syntax": "stem varname [if] [in]   |   dotplot varname [if] [in]",
-      "menu": "Graphics > Distributional graphs",
-      "has_examples": true
-    },
-    {
-      "topic": "twoway",
-      "aliases": [
-        "tw",
-        "two",
-        "twow",
-        "twowa"
-      ],
-      "category": "[G] Graphics",
-      "title": "[G] graph twoway — Two-way scatter, line, and fitted curve plots",
-      "syntax": "tw[oway] (scatter y x) (lfit y x) [, title(\"...\") subtitle(\"...\") xtitle(\"...\") ytitle(\"...\")]",
-      "menu": "Graphics > Twoway graph (scatter, line, etc.)",
-      "has_examples": true
-    },
-    {
-      "topic": "alpha",
-      "aliases": [],
-      "category": "[MVA] Multivariate",
-      "title": "[MVA] alpha — Compute Cronbach's alpha reliability scale",
-      "syntax": "alpha varlist [if] [in] [, item std]",
-      "menu": "Statistics > Multivariate analysis > Cronbach's alpha",
-      "has_examples": true
-    },
-    {
-      "topic": "discrim",
-      "aliases": [],
-      "category": "[MVA] Multivariate",
-      "title": "[MVA] discrim — Discriminant analysis",
-      "syntax": "discrim lda varlist [if] [in], group(groupvar)",
-      "menu": "Statistics > Multivariate analysis > Discriminant analysis (discrim)...",
-      "has_examples": true
-    },
-    {
-      "topic": "factor",
-      "aliases": [],
-      "category": "[MVA] Multivariate",
-      "title": "[MVA] factor — Factor analysis",
-      "syntax": "factor varlist [if] [in] [, factors(#)]",
-      "menu": "Statistics > Multivariate analysis > Factor analysis (factor)...",
-      "has_examples": true
-    },
-    {
-      "topic": "gsem",
-      "aliases": [],
-      "category": "[MVA] Multivariate",
-      "title": "[MVA] gsem — Generalized structural equation path estimation",
-      "syntax": "gsem (depvar <- indepvars) [(depvar2 <- indepvars2)]",
-      "menu": "Statistics > SEM (structural equation modeling) > Model building and estimation",
-      "has_examples": true
-    },
-    {
-      "topic": "manova",
-      "aliases": [],
-      "category": "[MVA] Multivariate",
-      "title": "[MVA] manova — Multivariate ANOVA",
-      "syntax": "manova depvars = term [term ...] [if] [in]",
-      "menu": "Statistics > Summaries, tables, and tests > ANOVA / MANOVA > Multivariate ANOVA (manova)...",
-      "has_examples": true
-    },
-    {
-      "topic": "mkmat",
-      "aliases": [],
-      "category": "[MVA] Multivariate",
-      "title": "[MVA] mkmat — Variables to matrix",
-      "syntax": "mkmat varlist [if] [in], matrix(matname)",
-      "menu": "Data > Matrices & Scalars > Variables to matrix (mkmat)...",
-      "has_examples": true
-    },
-    {
-      "topic": "pca",
-      "aliases": [
-        "factor"
-      ],
-      "category": "[MVA] Multivariate",
-      "title": "[MVA] pca — Principal component analysis",
-      "syntax": "pca varlist [if] [in] [, components(#)]\nfactor varlist [if] [in] [, factors(#)]",
-      "menu": "Statistics > Multivariate analysis > Factor and principal component analysis > Principal component analysis (PCA)",
-      "has_examples": true
-    },
-    {
-      "topic": "rotate",
-      "aliases": [],
-      "category": "[MVA] Multivariate",
-      "title": "[MVA] rotate — Factor / PCA rotation",
-      "syntax": "rotate [, varimax promax oblimin quartimax]",
-      "menu": "Statistics > Multivariate analysis > Factor / PCA rotation (rotate)...",
-      "has_examples": true
-    },
-    {
-      "topic": "svmat",
-      "aliases": [],
-      "category": "[MVA] Multivariate",
-      "title": "[MVA] svmat — Matrix to variables",
-      "syntax": "svmat matname [, names(col | matcol | eqcol)]",
-      "menu": "Data > Matrices & Scalars > Matrix to variables (svmat)...",
-      "has_examples": true
-    },
-    {
-      "topic": "about",
-      "aliases": [
-        "version"
-      ],
-      "category": "[P] Programming",
-      "title": "[P] about — Display software version and system information",
-      "syntax": "about   |   version",
-      "menu": "Help > About Bahirab Stats",
-      "has_examples": true
-    },
-    {
-      "topic": "capture",
-      "aliases": [
-        "cap"
-      ],
-      "category": "[P] Programming",
-      "title": "[P] capture — Suppress output and errors, store return code in _rc",
-      "syntax": "capture command   |   capture { ... }",
-      "menu": "Command-line / Do-file Editor",
-      "has_examples": true
-    },
-    {
-      "topic": "creturn",
-      "aliases": [],
-      "category": "[P] Programming",
-      "title": "[P] creturn — List system values and constants (creturn list)",
-      "syntax": "creturn list",
-      "menu": "Data > Matrices & Scalars > System parameters (creturn list)  |  User > Programming & stored results > List system constants (creturn list)",
-      "has_examples": true
-    },
-    {
-      "topic": "display",
-      "aliases": [
-        "di",
-        "dis",
-        "disp",
-        "displ",
-        "displa"
-      ],
-      "category": "[P] Programming",
-      "title": "[P] display — Display strings, expressions, and stored results",
-      "syntax": "di[splay] exp [, exp ...]",
-      "menu": "Data > Other utilities > Hand calculator",
-      "has_examples": true
-    },
-    {
-      "topic": "do",
-      "aliases": [],
-      "category": "[P] Programming",
-      "title": "[P] do — Execute a .do script file",
-      "syntax": "do filename.do",
-      "menu": "File > Do... (Execute .do script file)",
-      "has_examples": true
-    },
-    {
-      "topic": "else",
-      "aliases": [],
-      "category": "[P] Programming",
-      "title": "[P] else — Alternative branch following an if block",
-      "syntax": "if exp { ... }\nelse { ... }",
-      "menu": "Command-line / Do-file Editor",
-      "has_examples": true
-    },
-    {
-      "topic": "foreach",
-      "aliases": [],
-      "category": "[P] Programming",
-      "title": "[P] foreach — Loop over items in a list or varlist",
-      "syntax": "foreach lname in list { ... }   |   foreach lname of varlist vars { ... }",
-      "menu": "Command-line / Do-file Editor",
-      "has_examples": true
-    },
-    {
-      "topic": "forvalues",
-      "aliases": [
-        "forval"
-      ],
-      "category": "[P] Programming",
-      "title": "[P] forvalues — Loop over consecutive numeric values",
-      "syntax": "forvalues lname = range { ... }",
-      "menu": "Command-line / Do-file Editor",
-      "has_examples": true
-    },
-    {
-      "topic": "global",
-      "aliases": [
-        "gl"
-      ],
-      "category": "[P] Programming",
-      "title": "[P] global — Define persistent global macro",
-      "syntax": "global gname = exp   |   global gname text",
-      "menu": "Command-line / Do-file Editor",
-      "has_examples": true
-    },
-    {
-      "topic": "help",
-      "aliases": [
-        "h",
-        "he",
-        "hel",
-        "chelp",
-        "db"
-      ],
-      "category": "[P] Programming",
-      "title": "[P] help — Display online help in Viewer",
-      "syntax": "h[elp] [command_or_topic]   |   db command",
-      "menu": "Help > Command...",
-      "has_examples": true
-    },
-    {
-      "topic": "if",
-      "aliases": [],
-      "category": "[P] Programming",
-      "title": "[P] if — Conditional command execution (block and qualifier)",
-      "syntax": "if exp { ... }   |   else { ... }   |   command ... if exp",
-      "menu": "Command-line / Do-file Editor",
-      "has_examples": true
-    },
-    {
-      "topic": "local",
-      "aliases": [
-        "loc"
-      ],
-      "category": "[P] Programming",
-      "title": "[P] local — Define temporary local macro",
-      "syntax": "local lname = exp   |   local lname text",
-      "menu": "Command-line / Do-file Editor",
-      "has_examples": true
-    },
-    {
-      "topic": "macro",
-      "aliases": [],
-      "category": "[P] Programming",
-      "title": "[P] macro — Manage global and local macros",
-      "syntax": "local name \"text\"   |   global name \"text\"   |   macro list   |   macro drop _all",
-      "menu": "Window > Do-file Editor",
-      "has_examples": true
-    },
-    {
-      "topic": "matrix",
-      "aliases": [
-        "mat",
-        "matr",
-        "matri"
-      ],
-      "category": "[P] Programming",
-      "title": "[P] matrix — Matrix definition, algebra, and display",
-      "syntax": "mat[rix] define A = (1, 2 \\ 3, 4)\nmat[rix] list A\nmat[rix] B = inv(A)",
-      "menu": "Data > Other utilities > Matrix operations",
-      "has_examples": true
-    },
-    {
-      "topic": "noisily",
-      "aliases": [
-        "noi"
-      ],
-      "category": "[P] Programming",
-      "title": "[P] noisily — Force output inside a quietly block",
-      "syntax": "noisily command   |   noisily { ... }",
-      "menu": "Command-line / Do-file Editor",
-      "has_examples": true
-    },
-    {
-      "topic": "program",
-      "aliases": [],
-      "category": "[P] Programming",
-      "title": "[P] program — Define, list, or drop stored programs",
-      "syntax": "program define progname\n    commands\nend   |   program list   |   program drop progname",
-      "menu": "User > Programming & stored results > List Stored Programs (program list)",
-      "has_examples": true
-    },
-    {
-      "topic": "programdefine",
-      "aliases": [],
-      "category": "[P] Programming",
-      "title": "[R] programdefine — Monte Carlo simulation and custom Stata programs (programdefine)",
-      "syntax": "program define progname\n    commands\nend",
-      "menu": "Command-line / Do-file Editor",
+      "category": "[R] Base Reference",
+      "title": "[R] qreg / iqreg / sqreg — Quantile & median regression",
+      "syntax": "qreg depvar [indepvars] [if] [in] [, quantile(#)]\niqreg depvar [indepvars] [, quantiles(#1 #2)]\nsqreg depvar [indepvars] [, quantiles(#1 #2 ...)]",
+      "menu": "Statistics > Nonparametric analysis > Quantile regression",
       "has_examples": true
     },
     {
@@ -3153,93 +3989,6 @@
       "category": "[P] Programming",
       "title": "[P] quietly — Suppress Results output during execution",
       "syntax": "quietly command   |   quietly { ... }",
-      "menu": "Command-line / Do-file Editor",
-      "has_examples": true
-    },
-    {
-      "topic": "return",
-      "aliases": [
-        "ret",
-        "retu",
-        "retur",
-        "ereturn",
-        "eret",
-        "eretu",
-        "eretur"
-      ],
-      "category": "[P] Programming",
-      "title": "[P] return / ereturn — List stored r() and e() results",
-      "syntax": "ret[urn] list   |   eret[urn] list",
-      "menu": "Statistics > Postestimation",
-      "has_examples": true
-    },
-    {
-      "topic": "run",
-      "aliases": [],
-      "category": "[P] Programming",
-      "title": "[P] run — Execute a .do script file silently",
-      "syntax": "run filename.do",
-      "menu": "Command-line",
-      "has_examples": true
-    },
-    {
-      "topic": "scalar",
-      "aliases": [
-        "sca",
-        "scal",
-        "scala"
-      ],
-      "category": "[P] Programming",
-      "title": "[P] scalar — Define, list, or drop named scalars",
-      "syntax": "sca[lar] name = exp   |   sca[lar] list   |   sca[lar] drop _all",
-      "menu": "Data > Other utilities > Manage scalars",
-      "has_examples": true
-    },
-    {
-      "topic": "search",
-      "aliases": [
-        "findit",
-        "lookup"
-      ],
-      "category": "[P] Programming",
-      "title": "[P] search — Search help documentation by keyword",
-      "syntax": "search keyword [keyword ...]   |   findit keyword",
-      "menu": "Help > Search...",
-      "has_examples": true
-    },
-    {
-      "topic": "set",
-      "aliases": [],
-      "category": "[P] Programming",
-      "title": "[P] set — Set system option",
-      "syntax": "set seed #   |   set level #   |   set more {on|off}",
-      "menu": "Edit > Preferences > Set system option (set)...  |  Data > Create or change data > Set number of observations (set obs)...",
-      "has_examples": true
-    },
-    {
-      "topic": "simulate",
-      "aliases": [],
-      "category": "[P] Programming",
-      "title": "[P] simulate / program define — Monte Carlo simulation and custom Stata programs",
-      "syntax": "program define progname\n    commands\n    return scalar name = expr\nend\nsimulate [name=expr ...], reps(#) [seed(#)]: command",
-      "menu": "User > List Stored Programs (program list)",
-      "has_examples": true
-    },
-    {
-      "topic": "ssc",
-      "aliases": [],
-      "category": "[P] Programming",
-      "title": "[P] ssc — Offline SSC package availability check",
-      "syntax": "ssc install pkgname [, replace]   |   ssc describe pkgname   |   ssc uninstall pkgname",
-      "menu": "Command-line only (offline package status check)",
-      "has_examples": true
-    },
-    {
-      "topic": "while",
-      "aliases": [],
-      "category": "[P] Programming",
-      "title": "[P] while — Conditional loop block",
-      "syntax": "while exp { ... }",
       "menu": "Command-line / Do-file Editor",
       "has_examples": true
     },
@@ -3258,11 +4007,10 @@
     {
       "topic": "r(100)",
       "aliases": [
-        "r100",
-        "rc 100"
+        "r100"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(100) — varlist / filename / argument required",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 100",
       "syntax": "varlist required / =exp required",
       "menu": "Help > Programming, Matrices & Errors [P]",
       "has_examples": true
@@ -3270,8 +4018,7 @@
     {
       "topic": "r(101)",
       "aliases": [
-        "r101",
-        "rc 101"
+        "r101"
       ],
       "category": "[P] Return Codes",
       "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 101",
@@ -3282,11 +4029,10 @@
     {
       "topic": "r(102)",
       "aliases": [
-        "r102",
-        "rc 102"
+        "r102"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(102) — too few variables specified",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 102",
       "syntax": "too few variables specified",
       "menu": "Help > Programming, Matrices & Errors [P]",
       "has_examples": true
@@ -3294,11 +4040,10 @@
     {
       "topic": "r(103)",
       "aliases": [
-        "r103",
-        "rc 103"
+        "r103"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(103) — too many variables specified",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 103",
       "syntax": "too many variables specified",
       "menu": "Help > Programming, Matrices & Errors [P]",
       "has_examples": true
@@ -3306,11 +4051,10 @@
     {
       "topic": "r(107)",
       "aliases": [
-        "r107",
-        "rc 107"
+        "r107"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(107) — not possible with numeric variable",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 107",
       "syntax": "not possible with numeric variable",
       "menu": "Data > Variables Manager",
       "has_examples": true
@@ -3318,11 +4062,10 @@
     {
       "topic": "r(108)",
       "aliases": [
-        "r108",
-        "rc 108"
+        "r108"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(108) — not possible with string variable",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 108",
       "syntax": "not possible with string variable",
       "menu": "Data > Variables Manager",
       "has_examples": true
@@ -3330,11 +4073,10 @@
     {
       "topic": "r(109)",
       "aliases": [
-        "r109",
-        "rc 109"
+        "r109"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(109) — type mismatch",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 109",
       "syntax": "type mismatch",
       "menu": "Data > Variables Manager",
       "has_examples": true
@@ -3342,11 +4084,10 @@
     {
       "topic": "r(110)",
       "aliases": [
-        "r110",
-        "rc 110"
+        "r110"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(110) — variable already defined",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 110",
       "syntax": "__________ already defined",
       "menu": "Data > Create or change data",
       "has_examples": true
@@ -3354,11 +4095,10 @@
     {
       "topic": "r(111)",
       "aliases": [
-        "r111",
-        "rc 111"
+        "r111"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(111) — variable, program, or item not found",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 111",
       "syntax": "__________ not found",
       "menu": "Window > Variables",
       "has_examples": true
@@ -3378,11 +4118,10 @@
     {
       "topic": "r(120)",
       "aliases": [
-        "r120",
-        "rc 120"
+        "r120"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(120) — invalid %format",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 120",
       "syntax": "invalid %fmt",
       "menu": "Data > Variables Manager",
       "has_examples": true
@@ -3390,11 +4129,10 @@
     {
       "topic": "r(132)",
       "aliases": [
-        "r132",
-        "rc 132"
+        "r132"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(132) — too few/many quotes",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 132",
       "syntax": "too many ) or unmatched parenthesis",
       "menu": "Help > Command...",
       "has_examples": true
@@ -3402,11 +4140,10 @@
     {
       "topic": "r(133)",
       "aliases": [
-        "r133",
-        "rc 133"
+        "r133"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(133) — unknown/invalid function",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 133",
       "syntax": "unknown function",
       "menu": "Help > Command...",
       "has_examples": true
@@ -3414,11 +4151,10 @@
     {
       "topic": "r(198)",
       "aliases": [
-        "r198",
-        "rc 198"
+        "r198"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(198) — invalid syntax",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 198",
       "syntax": "invalid syntax",
       "menu": "Help > Command...",
       "has_examples": true
@@ -3426,11 +4162,10 @@
     {
       "topic": "r(199)",
       "aliases": [
-        "r199",
-        "rc 199"
+        "r199"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(199) — unrecognized command",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 199",
       "syntax": "unrecognized command",
       "menu": "Help > Search...",
       "has_examples": true
@@ -3438,11 +4173,10 @@
     {
       "topic": "r(2000)",
       "aliases": [
-        "r2000",
-        "rc 2000"
+        "r2000"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(2000) — no observations",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 2000",
       "syntax": "no observations",
       "menu": "File > Open...",
       "has_examples": true
@@ -3450,11 +4184,10 @@
     {
       "topic": "r(2001)",
       "aliases": [
-        "r2001",
-        "rc 2001"
+        "r2001"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(2001) — insufficient observations",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 2001",
       "syntax": "insufficient observations",
       "menu": "Statistics > Linear models and related > Linear regression",
       "has_examples": true
@@ -3474,11 +4207,10 @@
     {
       "topic": "r(301)",
       "aliases": [
-        "r301",
-        "rc 301"
+        "r301"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(301) — last estimates not found",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 301",
       "syntax": "last estimates not found",
       "menu": "Statistics > Postestimation",
       "has_examples": true
@@ -3486,11 +4218,10 @@
     {
       "topic": "r(321)",
       "aliases": [
-        "r321",
-        "rc 321"
+        "r321"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(321) — requested action not valid after most recent estimation",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 321",
       "syntax": "requested action not valid after most recent estimation command",
       "menu": "Statistics > Postestimation",
       "has_examples": true
@@ -3510,11 +4241,10 @@
     {
       "topic": "r(4)",
       "aliases": [
-        "r4",
-        "rc 4"
+        "r4"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(4) — no; data in memory would be lost",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 4",
       "syntax": "no; data in memory would be lost",
       "menu": "File > Open...",
       "has_examples": true
@@ -3546,11 +4276,10 @@
     {
       "topic": "r(430)",
       "aliases": [
-        "r430",
-        "rc 430"
+        "r430"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(430) — convergence not achieved",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 430",
       "syntax": "convergence not achieved",
       "menu": "Statistics > Binary outcomes",
       "has_examples": true
@@ -3582,11 +4311,10 @@
     {
       "topic": "r(459)",
       "aliases": [
-        "r459",
-        "rc 459"
+        "r459"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(459) — something that should be true of your data is not",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 459",
       "syntax": "something that should be true of your data is not (panel/time variable not set)",
       "menu": "Statistics > Longitudinal/panel data > Setup and utilities > Declare dataset to be panel data",
       "has_examples": true
@@ -3666,11 +4394,10 @@
     {
       "topic": "r(601)",
       "aliases": [
-        "r601",
-        "rc 601"
+        "r601"
       ],
       "category": "[P] Return Codes",
-      "title": "[P] r(601) — file or working folder not found",
+      "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 601",
       "syntax": "file __________ not found",
       "menu": "File > Change Working Directory...",
       "has_examples": true
@@ -3750,594 +4477,12 @@
     {
       "topic": "r(9)",
       "aliases": [
-        "r9",
-        "rc 9"
+        "r9"
       ],
       "category": "[P] Return Codes",
       "title": "[P] error . . . . . . . . . . . . . . . . . . . . . . . . Return code 9",
       "syntax": "assertion is false",
       "menu": "Data > Data utilities > Assert",
-      "has_examples": true
-    },
-    {
-      "topic": "key",
-      "aliases": [],
-      "category": "[P] Search",
-      "title": "No manual topic matched \"$key\"",
-      "syntax": "help contents   |   search <keyword>",
-      "menu": "Help > Contents (help)",
-      "has_examples": true
-    },
-    {
-      "topic": "search:$key",
-      "aliases": [],
-      "category": "[P] Search Results",
-      "title": "Search results for \"$key\" (${matches.size} matching topics)",
-      "syntax": "search $key",
-      "menu": "Help > Search...",
-      "has_examples": true
-    },
-    {
-      "topic": "ameans",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] ameans — Arithmetic/geom/harm means",
-      "syntax": "ameans varlist [if] [in]",
-      "menu": "Statistics > Summaries, tables, and tests > Summary and descriptive statistics > Arithmetic/geom/harm means (ameans)...",
-      "has_examples": true
-    },
-    {
-      "topic": "anova",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] anova — Analysis of variance and covariance",
-      "syntax": "anova varname term [term ...] [if] [in]",
-      "menu": "Statistics > Linear models and related > ANOVA/MANOVA > Analysis of variance and covariance",
-      "has_examples": true
-    },
-    {
-      "topic": "areg",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] areg — Linear regression with a large dummy-variable set",
-      "syntax": "areg depvar [indepvars] [if] [in], absorb(varname) [, robust cluster(clustvar)]",
-      "menu": "Statistics > Linear models and related > Other > Linear regression absorbing one categorical factor",
-      "has_examples": true
-    },
-    {
-      "topic": "betareg",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] betareg — Beta regression for (0, 1) outcomes",
-      "syntax": "betareg depvar indepvars [if] [in] [, scale(varlist) level(#)]",
-      "menu": "Statistics > Binary outcomes > Beta regression (betareg)...",
-      "has_examples": true
-    },
-    {
-      "topic": "biprobit",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] biprobit — Bivariate probit",
-      "syntax": "biprobit (depvar1 = indepvars1) (depvar2 = indepvars2) [if] [in]",
-      "menu": "Statistics > Binary outcomes > Bivariate probit (biprobit)...",
-      "has_examples": true
-    },
-    {
-      "topic": "bitest",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] bitest — Binomial probability test",
-      "syntax": "bitest varname == #p [if] [in]",
-      "menu": "Statistics > Summaries, tables, and tests > Classical tests of hypotheses > Binomial probability test (bitest)...",
-      "has_examples": true
-    },
-    {
-      "topic": "bootstrap",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] bootstrap — Systems, simulation & power analysis (bootstrap)",
-      "syntax": "bootstrap ...",
-      "menu": "Command-line only (no menu item in this build)",
-      "has_examples": false
-    },
-    {
-      "topic": "boxcox",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] boxcox — Box-Cox regression",
-      "syntax": "boxcox depvar [indepvars] [if] [in]",
-      "menu": "Statistics > Linear models and related > Box-Cox regression (boxcox)...",
-      "has_examples": true
-    },
-    {
-      "topic": "bsqreg",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] bsqreg — Bootstrapped quantile regression",
-      "syntax": "bsqreg depvar indepvars [if] [in] [, quantile(#) reps(#) seed(#) level(#)]",
-      "menu": "Statistics > Linear models and related > Bootstrapped quantile reg (bsqreg)...",
-      "has_examples": true
-    },
-    {
-      "topic": "centile",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] centile — Centiles with CIs",
-      "syntax": "centile varlist [if] [in] [, centile(numlist)]",
-      "menu": "Statistics > Summaries, tables, and tests > Summary and descriptive statistics > Centiles with CIs (centile)...",
-      "has_examples": true
-    },
-    {
-      "topic": "ci",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] ci — Confidence intervals for means, proportions, and counts",
-      "syntax": "ci {means | proportions} varlist [if] [in] [, level(#)]",
-      "menu": "Statistics > Summaries, tables, and tests > Summary and descriptive statistics > Confidence intervals",
-      "has_examples": true
-    },
-    {
-      "topic": "clogit",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] clogit — Conditional (fixed-effects) logistic regression",
-      "syntax": "clogit depvar [indepvars] [if] [in], group(varname) [, or]",
-      "menu": "Statistics > Binary outcomes > Conditional logistic regression",
-      "has_examples": true
-    },
-    {
-      "topic": "correlate",
-      "aliases": [
-        "cor",
-        "corr",
-        "corre",
-        "correl",
-        "correla",
-        "correlat"
-      ],
-      "category": "[R] Base Reference",
-      "title": "[R] correlate — Correlations (or covariances) of variables",
-      "syntax": "cor[relate] [varlist] [if] [in] [, covariance means]",
-      "menu": "Statistics > Summaries, tables, and tests > Summary and descriptive statistics > Correlations and covariances",
-      "has_examples": true
-    },
-    {
-      "topic": "didregress",
-      "aliases": [
-        "xtdidregress",
-        "teffects",
-        "psmatch",
-        "nnmatch"
-      ],
-      "category": "[R] Base Reference",
-      "title": "[R] didregress / teffects / psmatch / nnmatch — Causal inference & treatment effects",
-      "syntax": "didregress (depvar [indepvars]) (treatvar), group(gvar) time(tvar)\nxtdidregress (depvar [indepvars]) (treatvar), group(gvar) time(tvar)\nteffects {ra | ipw | psmatch | nnmatch} (depvar [covars]) (treatvar)",
-      "menu": "Statistics > Treatment effects > Difference in differences / Propensity score matching",
-      "has_examples": true
-    },
-    {
-      "topic": "dprobit",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] dprobit — Probit marginal effects at means",
-      "syntax": "dprobit depvar indepvars [if] [in] [, level(#)]",
-      "menu": "Statistics > Binary outcomes > Probit marginal effects (dprobit)...",
-      "has_examples": true
-    },
-    {
-      "topic": "dstdize",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] dstdize — Direct standardization of rates",
-      "syntax": "dstdize charvar popvar stratavars, by(groupvars) [level(#)]",
-      "menu": "Statistics > Summaries, tables, and tests > Frequency tables > Direct standardization (dstdize)...",
-      "has_examples": true
-    },
-    {
-      "topic": "etregress",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] etregress — Endogenous treatment",
-      "syntax": "etregress depvar indepvars, treat(tvar = tvars)",
-      "menu": "Statistics > Causal inference / treatment > Endogenous treatment (etregress)...",
-      "has_examples": true
-    },
-    {
-      "topic": "firthlogit",
-      "aliases": [
-        "firth"
-      ],
-      "category": "[R] Base Reference",
-      "title": "[R] firthlogit — Firth penalized-likelihood logistic regression",
-      "syntax": "firthlogit depvar indepvars [if] [in] [, or level(#)]",
-      "menu": "Statistics > Binary outcomes > Firth logistic regression (firthlogit)...",
-      "has_examples": true
-    },
-    {
-      "topic": "fp",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] fp — Fractional polynomial regression models",
-      "syntax": "fp <varname>: regress|logit depvar ... <varname> ...",
-      "menu": "Statistics > Linear models and related > Fractional polynomials (fp)...",
-      "has_examples": true
-    },
-    {
-      "topic": "fracreg",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] fracreg — Fractional response regression (QMLE)",
-      "syntax": "fracreg {probit | logit} depvar [indepvars] [if] [in] [, robust]",
-      "menu": "Statistics > Fractional outcomes > Fractional regression",
-      "has_examples": true
-    },
-    {
-      "topic": "glm",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] glm — Generalized linear models",
-      "syntax": "glm depvar [indepvars] [if] [in] [, family(...) link(...) robust vce(...)]",
-      "menu": "Statistics > Linear models and related > Generalized linear models (glm)...",
-      "has_examples": true
-    },
-    {
-      "topic": "heckman",
-      "aliases": [
-        "biprobit",
-        "etregress"
-      ],
-      "category": "[R] Base Reference",
-      "title": "[R] heckman / biprobit / etregress — Sample selection and endogenous treatment models",
-      "syntax": "heckman depvar indepvars, select(selvar = selvars) [, twostep]\nbiprobit eq1 eq2\netregress depvar indepvars, treat(tvar = tvars)",
-      "menu": "Statistics > Sample selection models > Heckman selection model",
-      "has_examples": true
-    },
-    {
-      "topic": "icc",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] icc — Intraclass correlation coefficient",
-      "syntax": "icc depvar targetvar [, consistency level(#)]",
-      "menu": "Statistics > Summaries, tables, and tests > Frequency tables > Intraclass correlation (icc)...",
-      "has_examples": true
-    },
-    {
-      "topic": "iqreg",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] iqreg — Interquantile range reg.",
-      "syntax": "iqreg depvar [indepvars] [, quantiles(#1 #2)]",
-      "menu": "Statistics > Linear models and related > Interquantile range reg. (iqreg)...",
-      "has_examples": true
-    },
-    {
-      "topic": "ivprobit",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] ivprobit — IV probit",
-      "syntax": "ivprobit depvar [exogvars] (endogvars = instruments) [if] [in]",
-      "menu": "Statistics > Binary outcomes > IV probit (ivprobit)...",
-      "has_examples": true
-    },
-    {
-      "topic": "ivreg2",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] ivreg2 — Extended instrumental-variables / 2SLS regression",
-      "syntax": "ivreg2 depvar [exogvars] (endogvars = instruments) [if] [in] [, robust cluster(var) ...]",
-      "menu": "Statistics > Linear models and related > Extended IV / 2SLS (ivreg2)...",
-      "has_examples": true
-    },
-    {
-      "topic": "ivregress",
-      "aliases": [
-        "ivreg"
-      ],
-      "category": "[R] Base Reference",
-      "title": "[R] ivregress — Single-equation instrumental variables (2SLS) regression",
-      "syntax": "ivreg[ress] 2sls depvar [exogvars] (endogvars = instvars) [if] [in] [, robust first]",
-      "menu": "Statistics > Endogenous covariates > Single-equation instrumental-variables regression",
-      "has_examples": true
-    },
-    {
-      "topic": "ivtobit",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] ivtobit — IV Tobit",
-      "syntax": "ivtobit depvar [exogvars] (endogvars = instruments) [if] [in] [, ll(#) ul(#)]",
-      "menu": "Statistics > Censored & selection models > IV Tobit (ivtobit)...",
-      "has_examples": true
-    },
-    {
-      "topic": "jackknife",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] jackknife — Jackknife estimation",
-      "syntax": "jackknife ...",
-      "menu": "Statistics > Resampling & simulation > Jackknife estimation (jackknife)...",
-      "has_examples": false
-    },
-    {
-      "topic": "jb",
-      "aliases": [
-        "jarquebera"
-      ],
-      "category": "[R] Base Reference",
-      "title": "[R] jb — Jarque-Bera normality test",
-      "syntax": "jb varlist [if] [in]",
-      "menu": "Statistics > Summaries, tables, and tests > Nonparametric tests & normality > Jarque-Bera normality test (jb)...",
-      "has_examples": true
-    },
-    {
-      "topic": "kap",
-      "aliases": [
-        "kappa"
-      ],
-      "category": "[R] Base Reference",
-      "title": "[R] kap / kappa — Interrater agreement (Cohen's kappa)",
-      "syntax": "kap var1 var2 [, tab]",
-      "menu": "Statistics > Summaries, tables, and tests > Frequency tables > Interrater agreement (kap)...",
-      "has_examples": true
-    },
-    {
-      "topic": "kwallis",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] kwallis — Kruskal-Wallis equality-of-populations rank test",
-      "syntax": "kwallis varname [if] [in], by(groupvar)",
-      "menu": "Statistics > Summaries, tables, and tests > Nonparametric tests of hypotheses > Kruskal-Wallis rank test",
-      "has_examples": true
-    },
-    {
-      "topic": "logistic",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] logistic — Logistic, odds ratios",
-      "syntax": "logistic depvar [indepvars] [if] [in] [, robust]",
-      "menu": "Statistics > Binary outcomes > Logistic, odds ratios (logistic)...",
-      "has_examples": true
-    },
-    {
-      "topic": "logit",
-      "aliases": [
-        "logistic"
-      ],
-      "category": "[R] Base Reference",
-      "title": "[R] logit / logistic — Logistic regression (MLE)",
-      "syntax": "logit depvar [indepvars] [if] [in] [, or robust noconstant]\nlogistic depvar [indepvars] [if] [in] [, robust]",
-      "menu": "Statistics > Binary outcomes > Logistic regression",
-      "has_examples": true
-    },
-    {
-      "topic": "mean",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] mean — Means with SE & CI",
-      "syntax": "mean varlist [if] [in]",
-      "menu": "Statistics > Summaries, tables, and tests > Summary and descriptive statistics > Means with SE & CI (mean)...",
-      "has_examples": true
-    },
-    {
-      "topic": "median",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] median — K-sample median test",
-      "syntax": "median varname [if] [in], by(groupvar)",
-      "menu": "Statistics > Summaries, tables, and tests > Nonparametric tests & normality > K-sample median test (median)...",
-      "has_examples": true
-    },
-    {
-      "topic": "mfp",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] mfp — Multivariable fractional polynomial models",
-      "syntax": "mfp [, select(#) alpha(#) cycles(#)]: regress|logit depvar varlist",
-      "menu": "Statistics > Linear models and related > Multivariable fractional poly (mfp)...",
-      "has_examples": true
-    },
-    {
-      "topic": "mi",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] mi — Systems, simulation & power analysis (mi)",
-      "syntax": "mi ...",
-      "menu": "Command-line only (no menu item in this build)",
-      "has_examples": false
-    },
-    {
-      "topic": "mixed",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] mixed — Mixed-effects linear model",
-      "syntax": "mixed depvar [indepvars] || groupvar: [if] [in]",
-      "menu": "Statistics > Linear models and related > Mixed-effects linear model (mixed)...",
-      "has_examples": true
-    },
-    {
-      "topic": "mlogit",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] mlogit — Multinomial (polytomous) logistic regression",
-      "syntax": "mlogit depvar [indepvars] [if] [in] [, baseoutcome(#) rrr robust]",
-      "menu": "Statistics > Categorical outcomes > Multinomial logistic regression",
-      "has_examples": true
-    },
-    {
-      "topic": "nbreg",
-      "aliases": [
-        "zip",
-        "zinb",
-        "rreg"
-      ],
-      "category": "[R] Base Reference",
-      "title": "[R] nbreg / zip / zinb / rreg — Overdispersed count, zero-inflated, and robust regression",
-      "syntax": "nbreg depvar indepvars [, irr]\nzip depvar indepvars, inflate(infvars)\nzinb depvar indepvars, inflate(infvars)\nrreg depvar indepvars",
-      "menu": "Statistics > Count outcomes > Negative binomial / Zero-inflated models",
-      "has_examples": true
-    },
-    {
-      "topic": "nl",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] nl — Nonlinear least squares",
-      "syntax": "nl (depvar = {b0} + {b1}*exp({b2}*x)) [if] [in] [, initial(...)]",
-      "menu": "Statistics > Linear models and related > Nonlinear least squares (nl)...",
-      "has_examples": true
-    },
-    {
-      "topic": "nnmatch",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] nnmatch — Causal inference & treatment effects (nnmatch)",
-      "syntax": "nnmatch ...",
-      "menu": "Command-line only (no menu item in this build)",
-      "has_examples": false
-    },
-    {
-      "topic": "ologit",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] ologit — Ordered logistic regression",
-      "syntax": "ologit depvar [indepvars] [if] [in] [, or robust]",
-      "menu": "Statistics > Ordinal outcomes > Ordered logistic regression",
-      "has_examples": true
-    },
-    {
-      "topic": "oneway",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] oneway — One-way analysis of variance (ANOVA)",
-      "syntax": "oneway response_var factor_var [if] [in] [, tabulate bonferroni]",
-      "menu": "Statistics > Linear models and related > ANOVA/MANOVA > One-way ANOVA",
-      "has_examples": true
-    },
-    {
-      "topic": "oprobit",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] oprobit — Ordered probit regression",
-      "syntax": "oprobit depvar [indepvars] [if] [in] [, robust]",
-      "menu": "Statistics > Ordinal outcomes > Ordered probit regression",
-      "has_examples": true
-    },
-    {
-      "topic": "partcor",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] partcor — Partial and semipartial correlations",
-      "syntax": "partcor depvar indepvars [if] [in]",
-      "menu": "Statistics > Linear models and related > Partial correlations (partcor)...",
-      "has_examples": true
-    },
-    {
-      "topic": "pcorr",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] pcorr — Partial and semipartial correlation coefficients",
-      "syntax": "pcorr depvar indepvars [if] [in]",
-      "menu": "Statistics > Summaries, tables, and tests > Summary and descriptive statistics > Partial correlations",
-      "has_examples": true
-    },
-    {
-      "topic": "permute",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] permute — Systems, simulation & power analysis (permute)",
-      "syntax": "permute ...",
-      "menu": "Command-line only (no menu item in this build)",
-      "has_examples": false
-    },
-    {
-      "topic": "poisson",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] poisson — Poisson count-data regression (MLE)",
-      "syntax": "poisson depvar [indepvars] [if] [in] [, irr robust exposure(varname)]",
-      "menu": "Statistics > Count outcomes > Poisson regression",
-      "has_examples": true
-    },
-    {
-      "topic": "power",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] power — Power & sample size",
-      "syntax": "power twomeans #1 #2, sd(#) [alpha(#) power(#)]",
-      "menu": "Statistics > Power, precision, and sample size > Power & sample size (power)...",
-      "has_examples": true
-    },
-    {
-      "topic": "probit",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] probit — Probit regression (MLE)",
-      "syntax": "probit depvar [indepvars] [if] [in] [, robust noconstant]",
-      "menu": "Statistics > Binary outcomes > Probit regression",
-      "has_examples": true
-    },
-    {
-      "topic": "prop",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] prop — Estimate population proportions",
-      "syntax": "prop varlist [if] [in]",
-      "menu": "Command-line",
-      "has_examples": true
-    },
-    {
-      "topic": "proportion",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] proportion — Proportions with SE & CI",
-      "syntax": "proportion varlist [if] [in]",
-      "menu": "Statistics > Summaries, tables, and tests > Summary and descriptive statistics > Proportions with SE & CI (proportion)...",
-      "has_examples": true
-    },
-    {
-      "topic": "prtest",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] prtest — One-sample and two-sample tests of proportions",
-      "syntax": "prtest varname == # [if] [in]\nprtest varname [if] [in], by(groupvar)",
-      "menu": "Statistics > Summaries, tables, and tests > Classical tests of hypotheses > Proportion test",
-      "has_examples": true
-    },
-    {
-      "topic": "psmatch",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] psmatch — Causal inference & treatment effects (psmatch)",
-      "syntax": "psmatch ...",
-      "menu": "Command-line only (no menu item in this build)",
-      "has_examples": false
-    },
-    {
-      "topic": "psmatch2",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] psmatch2 — Propensity score matching and ATT estimation",
-      "syntax": "psmatch2 treatvar indepvars [if] [in], outcome(depvar) [neighbor(#) caliper(#) common]",
-      "menu": "Statistics > Causal / Treatment > Propensity score matching (psmatch2)",
-      "has_examples": true
-    },
-    {
-      "topic": "pwcorr",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] pwcorr — Pairwise correlation coefficients with significance",
-      "syntax": "pwcorr [varlist] [if] [in] [, sig star(#) obs print(#) bonferroni]",
-      "menu": "Statistics > Summaries, tables, and tests > Summary and descriptive statistics > Pairwise correlations",
-      "has_examples": true
-    },
-    {
-      "topic": "qreg",
-      "aliases": [
-        "iqreg",
-        "sqreg"
-      ],
-      "category": "[R] Base Reference",
-      "title": "[R] qreg / iqreg / sqreg — Quantile & median regression",
-      "syntax": "qreg depvar [indepvars] [if] [in] [, quantile(#)]\niqreg depvar [indepvars] [, quantiles(#1 #2)]\nsqreg depvar [indepvars] [, quantiles(#1 #2 ...)]",
-      "menu": "Statistics > Nonparametric analysis > Quantile regression",
       "has_examples": true
     },
     {
@@ -4370,6 +4515,24 @@
       "has_examples": true
     },
     {
+      "topic": "recast",
+      "aliases": [],
+      "category": "[D] Data Management",
+      "title": "[D] recast — Change storage type of numeric variables",
+      "syntax": "recast type varlist [, force]",
+      "menu": "Data > Create or change data > Recast variable storage type (recast)...",
+      "has_examples": true
+    },
+    {
+      "topic": "recode",
+      "aliases": [],
+      "category": "[D] Data Management",
+      "title": "[D] recode — Recode categorical or continuous numeric variables",
+      "syntax": "recode varlist (rule) [(rule) ...] [, generate(newvar)]",
+      "menu": "Data > Create or change data > Other variable-transformation commands > Recode categorical variable",
+      "has_examples": true
+    },
+    {
       "topic": "reg3",
       "aliases": [
         "sureg",
@@ -4392,6 +4555,15 @@
       "has_examples": true
     },
     {
+      "topic": "reghdfe",
+      "aliases": [],
+      "category": "[XT] Panel Data",
+      "title": "[XT] reghdfe — Linear regression absorbing multiple levels of fixed effects",
+      "syntax": "reghdfe depvar indepvars [if] [in], absorb(absvars) [vce(cluster clvar1 [clvar2]) robust]",
+      "menu": "Statistics > Linear models > High-dimensional fixed effects (reghdfe)",
+      "has_examples": true
+    },
+    {
       "topic": "regress",
       "aliases": [
         "reg",
@@ -4406,12 +4578,166 @@
       "has_examples": true
     },
     {
+      "topic": "regress_am",
+      "aliases": [
+        "አ",
+        "አስኪድ",
+        "reg",
+        "regr",
+        "regre",
+        "regres"
+      ],
+      "category": "[R] Linear Regression",
+      "title": "[R] regress (አ / አስኪድ / reg) — Ordinary Least Squares (Amharic alias)",
+      "syntax": "regress depvar indepvars [if] [in] [, robust vce(cluster var) level(#)]",
+      "menu": "Statistics > Linear models > Linear regression (regress)",
+      "has_examples": true
+    },
+    {
+      "topic": "rename",
+      "aliases": [
+        "ren",
+        "rena",
+        "renam"
+      ],
+      "category": "[D] Data Management",
+      "title": "[D] rename — Rename variable",
+      "syntax": "ren[ame] old_varname new_varname",
+      "menu": "Data > Variables Manager",
+      "has_examples": true
+    },
+    {
+      "topic": "replace",
+      "aliases": [
+        "rep",
+        "repl",
+        "repla",
+        "replac"
+      ],
+      "category": "[D] Data Management",
+      "title": "[D] replace — Change contents of an existing variable",
+      "syntax": "rep[lace] oldvar = exp [if] [in]",
+      "menu": "Data > Create or change data > Change contents of variable",
+      "has_examples": true
+    },
+    {
+      "topic": "reshape",
+      "aliases": [],
+      "category": "[D] Data Management",
+      "title": "[D] reshape — Convert data from wide to long form and vice versa",
+      "syntax": "reshape long stub, i(idvar) j(timevar)\nreshape wide stub, i(idvar) j(timevar)",
+      "menu": "Data > Create or change data > Other variable-transformation commands > Convert data between wide and long",
+      "has_examples": true
+    },
+    {
+      "topic": "restore",
+      "aliases": [],
+      "category": "[D] Data Management",
+      "title": "[D] restore — Restore preserved dataset",
+      "syntax": "restore [, not]",
+      "menu": "Data > Data utilities > Preserve and restore data",
+      "has_examples": true
+    },
+    {
+      "topic": "return",
+      "aliases": [
+        "ret",
+        "retu",
+        "retur",
+        "ereturn",
+        "eret",
+        "eretu",
+        "eretur"
+      ],
+      "category": "[P] Programming",
+      "title": "[P] return / ereturn — List stored r() and e() results",
+      "syntax": "ret[urn] list   |   eret[urn] list",
+      "menu": "Statistics > Postestimation",
+      "has_examples": true
+    },
+    {
+      "topic": "roccomp",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] roccomp — Compare ROC curves",
+      "syntax": "roccomp refvar classvar1 classvar2 [if] [in]",
+      "menu": "Statistics > Postestimation > Compare ROC curves (roccomp)...  |  Graphics > Postestimation & ROC plots > Compare ROC curves (roccomp)...",
+      "has_examples": true
+    },
+    {
+      "topic": "roctab",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] roctab — Nonparametric ROC table",
+      "syntax": "roctab refvar classvar [if] [in]",
+      "menu": "Statistics > Postestimation > Nonparametric ROC table (roctab)...  |  Graphics > Postestimation & ROC plots > Nonparametric ROC curve (roctab)...",
+      "has_examples": true
+    },
+    {
+      "topic": "rolling",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] rolling — Rolling-window estimation",
+      "syntax": "rolling [exp_list], window(#) [stepsize(#) clear]: command",
+      "menu": "Statistics > Time series > Models (regression, ARIMA, ARCH, switching) > Rolling regression (rolling)...",
+      "has_examples": true
+    },
+    {
+      "topic": "rotate",
+      "aliases": [],
+      "category": "[MVA] Multivariate",
+      "title": "[MVA] rotate — Factor / PCA rotation",
+      "syntax": "rotate [, varimax promax oblimin quartimax]",
+      "menu": "Statistics > Multivariate analysis > Factor / PCA rotation (rotate)...",
+      "has_examples": true
+    },
+    {
       "topic": "rreg",
       "aliases": [],
       "category": "[R] Base Reference",
       "title": "[R] rreg — Robust regression",
       "syntax": "rreg depvar indepvars [if] [in]",
       "menu": "Statistics > Linear models and related > Robust regression (rreg)...",
+      "has_examples": true
+    },
+    {
+      "topic": "run",
+      "aliases": [],
+      "category": "[P] Programming",
+      "title": "[P] run — Execute a .do script file silently",
+      "syntax": "run filename.do",
+      "menu": "Command-line",
+      "has_examples": true
+    },
+    {
+      "topic": "rvfplot",
+      "aliases": [
+        "avplot",
+        "cprplot",
+        "lvr2plot"
+      ],
+      "category": "[G] Graphics",
+      "title": "[G] rvfplot / avplot / cprplot / lvr2plot — Regression diagnostic plots",
+      "syntax": "rvfplot [, options]   |   avplot varname [, options]   |   cprplot varname [, options]   |   lvr2plot [, options]",
+      "menu": "Graphics > Regression diagnostic plots > Residual vs fitted (rvfplot) / Added-variable (avplot) / cprplot / lvr2plot",
+      "has_examples": true
+    },
+    {
+      "topic": "rvpplot",
+      "aliases": [],
+      "category": "[G] Graphics",
+      "title": "[G] rvpplot — Residual-vs-predictor plot",
+      "syntax": "rvpplot indepvar",
+      "menu": "Graphics > Regression diagnostic plots > Residual-vs-predictor plot (rvpplot)...",
+      "has_examples": true
+    },
+    {
+      "topic": "sample",
+      "aliases": [],
+      "category": "[D] Data Management",
+      "title": "[D] sample — Draw random sample",
+      "syntax": "sample # [if] [in] [, count by(groupvar)]",
+      "menu": "Data > Create or change data > Other variable-transformation commands > Draw random sample",
       "has_examples": true
     },
     {
@@ -4424,6 +4750,72 @@
       "has_examples": true
     },
     {
+      "topic": "sargan",
+      "aliases": [],
+      "category": "[XT] Panel Data",
+      "title": "[XT] sargan — Sargan test of overidentifying restrictions (estat sargan)",
+      "syntax": "estat sargan   |   sargan",
+      "menu": "Command-line (postestimation after xtabond / xtabond2)",
+      "has_examples": true
+    },
+    {
+      "topic": "save",
+      "aliases": [
+        "saveold"
+      ],
+      "category": "[D] Data Management",
+      "title": "[D] save — Save & Export Guide (.dta, .xlsx, .csv, .tsv, tables, graphs, results)",
+      "syntax": "save [filename] [, replace]   |   saveold [filename] [, replace]\nexport excel using file.xlsx [, replace]\nexport delimited using file.csv|.tsv [, replace]",
+      "menu": "File > Save As... (.dta / .xlsx / .csv / .tsv)  |  File > Export",
+      "has_examples": true
+    },
+    {
+      "topic": "sbknown",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] sbknown — Structural break test at known break date(s) (estat sbknown)",
+      "syntax": "estat sbknown, break(date_or_obs)",
+      "menu": "Statistics > Postestimation > Specification & diagnostic tests (estat)...",
+      "has_examples": true
+    },
+    {
+      "topic": "sbsingle",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] sbsingle — Structural break test at unknown break date (estat sbsingle)",
+      "syntax": "estat sbsingle [, trim(#)]",
+      "menu": "Statistics > Postestimation > Specification & diagnostic tests (estat)...",
+      "has_examples": true
+    },
+    {
+      "topic": "scalar",
+      "aliases": [
+        "sca",
+        "scal",
+        "scala"
+      ],
+      "category": "[P] Programming",
+      "title": "[P] scalar — Define, list, or drop named scalars",
+      "syntax": "sca[lar] name = exp   |   sca[lar] list   |   sca[lar] drop _all",
+      "menu": "Data > Other utilities > Manage scalars",
+      "has_examples": true
+    },
+    {
+      "topic": "scatter",
+      "aliases": [
+        "sc",
+        "sca",
+        "scat",
+        "scatt",
+        "scatte"
+      ],
+      "category": "[G] Graphics",
+      "title": "[G] scatter — Twoway scatterplots",
+      "syntax": "sc[atter] yvar xvar [if] [in] [, title(\"...\") xtitle(\"...\") ytitle(\"...\")]",
+      "menu": "Graphics > Twoway graph (scatter, line, etc.)",
+      "has_examples": true
+    },
+    {
       "topic": "sdtest",
       "aliases": [],
       "category": "[R] Base Reference",
@@ -4433,12 +4825,33 @@
       "has_examples": true
     },
     {
+      "topic": "search",
+      "aliases": [
+        "findit",
+        "lookup"
+      ],
+      "category": "[P] Programming",
+      "title": "[P] search — Search help documentation by keyword",
+      "syntax": "search keyword [keyword ...]   |   findit keyword",
+      "menu": "Help > Search...",
+      "has_examples": true
+    },
+    {
       "topic": "sem",
       "aliases": [],
       "category": "[R] Base Reference",
       "title": "[R] sem — Structural equation modeling",
       "syntax": "sem (path_eq1) (path_eq2) [if] [in]",
       "menu": "Statistics > SEM (structural equation modeling) > Structural equation modeling (sem)...",
+      "has_examples": true
+    },
+    {
+      "topic": "set",
+      "aliases": [],
+      "category": "[P] Programming",
+      "title": "[P] set — Set session options (obs, type, seed)",
+      "syntax": "set obs #   |   set type [byte|int|long|float|double]   |   set seed #",
+      "menu": "Edit > Preferences > Set system option (set)...  |  Data > Create or change data > Default numeric storage type (set type)...",
       "has_examples": true
     },
     {
@@ -4460,6 +4873,15 @@
       "has_examples": true
     },
     {
+      "topic": "simulate",
+      "aliases": [],
+      "category": "[P] Programming",
+      "title": "[P] simulate / program define — Monte Carlo simulation and custom Stata programs",
+      "syntax": "program define progname\n    commands\n    return scalar name = expr\nend\nsimulate [name=expr ...], reps(#) [seed(#)]: command",
+      "menu": "User > List Stored Programs (program list)",
+      "has_examples": true
+    },
+    {
       "topic": "sktest",
       "aliases": [
         "swilk",
@@ -4472,6 +4894,15 @@
       "has_examples": true
     },
     {
+      "topic": "sort",
+      "aliases": [],
+      "category": "[D] Data Management",
+      "title": "[D] sort — Sort data in ascending order",
+      "syntax": "sort varlist",
+      "menu": "Data > Sort",
+      "has_examples": true
+    },
+    {
       "topic": "spearman",
       "aliases": [],
       "category": "[R] Base Reference",
@@ -4481,12 +4912,126 @@
       "has_examples": true
     },
     {
+      "topic": "spike",
+      "aliases": [],
+      "category": "[G] Graphics",
+      "title": "[G] spike — Twoway spike plot",
+      "syntax": "twoway spike yvar xvar [, options]",
+      "menu": "Graphics > Twoway graph (scatter, line, connected, lfit, qfit)...",
+      "has_examples": true
+    },
+    {
+      "topic": "split",
+      "aliases": [],
+      "category": "[D] Data Management",
+      "title": "[D] split — Split string variable",
+      "syntax": "split strvar [if] [in] [, parse(\"char\") generate(prefix)]",
+      "menu": "Data > Create or change data > Split string variable (split)...",
+      "has_examples": true
+    },
+    {
       "topic": "sqreg",
       "aliases": [],
       "category": "[R] Base Reference",
       "title": "[R] sqreg — Simultaneous quantile reg.",
       "syntax": "sqreg depvar [indepvars] [if] [in] [, quantiles(#1 #2 ...)]",
       "menu": "Statistics > Linear models and related > Simultaneous quantile reg. (sqreg)...",
+      "has_examples": true
+    },
+    {
+      "topic": "ssc",
+      "aliases": [],
+      "category": "[P] Programming",
+      "title": "[P] ssc — Offline SSC package availability check",
+      "syntax": "ssc install pkgname [, replace]   |   ssc describe pkgname   |   ssc uninstall pkgname",
+      "menu": "Command-line only (offline package status check)",
+      "has_examples": true
+    },
+    {
+      "topic": "stcox",
+      "aliases": [],
+      "category": "[ST] Survival Analysis",
+      "title": "[ST] stcox — Cox proportional hazards",
+      "syntax": "stcox indepvars [if] [in] [, nohr robust]",
+      "menu": "Statistics > Survival analysis > Cox proportional hazards (stcox)...",
+      "has_examples": true
+    },
+    {
+      "topic": "stcrreg",
+      "aliases": [],
+      "category": "[ST] Survival Analysis",
+      "title": "[ST] stcrreg — Competing-risks regression",
+      "syntax": "stcrreg indepvars [if] [in], compete(var == #) [, noshr level(#)]",
+      "menu": "Statistics > Survival analysis > Competing-risks regression (stcrreg)...",
+      "has_examples": true
+    },
+    {
+      "topic": "stcurve",
+      "aliases": [],
+      "category": "[ST] Survival Analysis",
+      "title": "[ST] stcurve — Post-Cox survival, hazard, and cumulative hazard curves",
+      "syntax": "stcurve [, survival|hazard|cumhaz at1(var=# ...)]",
+      "menu": "Statistics > Survival analysis > Survival / hazard curve (stcurve)...",
+      "has_examples": true
+    },
+    {
+      "topic": "stem",
+      "aliases": [
+        "dotplot"
+      ],
+      "category": "[G] Graphics",
+      "title": "[G] stem / dotplot — Stem-and-leaf and dot plots",
+      "syntax": "stem varname [if] [in]   |   dotplot varname [if] [in]",
+      "menu": "Graphics > Distributional graphs",
+      "has_examples": true
+    },
+    {
+      "topic": "stphplot",
+      "aliases": [],
+      "category": "[ST] Survival Analysis",
+      "title": "[ST] stphplot — Log-log proportional-hazards plot",
+      "syntax": "stphplot, by(varname)",
+      "menu": "Statistics > Survival analysis > Log-log PH plot (stphplot)...",
+      "has_examples": true
+    },
+    {
+      "topic": "streg",
+      "aliases": [],
+      "category": "[ST] Survival Analysis",
+      "title": "[ST] streg — Parametric survival",
+      "syntax": "streg indepvars [if] [in], distribution(weibull | exponential)",
+      "menu": "Statistics > Survival analysis > Parametric survival (streg)...",
+      "has_examples": true
+    },
+    {
+      "topic": "sts",
+      "aliases": [],
+      "category": "[ST] Survival Analysis",
+      "title": "[ST] sts — Kaplan-Meier survivor plot",
+      "syntax": "sts list   |   sts graph [if] [in] [, by(groupvar)]",
+      "menu": "Graphics > Survival & multivariate graphs > Kaplan-Meier survivor plot (sts graph)  |  Statistics > Survival analysis > Kaplan-Meier survivor table (sts list)",
+      "has_examples": true
+    },
+    {
+      "topic": "stset",
+      "aliases": [
+        "stcox",
+        "streg",
+        "sts"
+      ],
+      "category": "[ST] Survival Analysis",
+      "title": "[ST] stset / stcox / streg / sts — Survival-time & hazard models",
+      "syntax": "stset timevar, failure(failvar)\nstcox indepvars\nstreg indepvars, distribution(weibull | exponential)\nsts list",
+      "menu": "Statistics > Survival analysis > Setup and utilities > Declare data to be survival-time data",
+      "has_examples": true
+    },
+    {
+      "topic": "suest",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] suest — Seemingly unrelated estimation",
+      "syntax": "suest namelist",
+      "menu": "Statistics > Postestimation > Seemingly unrelated estimation (suest)...",
       "has_examples": true
     },
     {
@@ -4516,12 +5061,48 @@
       "has_examples": true
     },
     {
+      "topic": "svmat",
+      "aliases": [],
+      "category": "[MVA] Multivariate",
+      "title": "[MVA] svmat — Matrix to variables",
+      "syntax": "svmat matname [, names(col | matcol | eqcol)]",
+      "menu": "Data > Matrices & Scalars > Matrix to variables (svmat)...",
+      "has_examples": true
+    },
+    {
+      "topic": "svyset",
+      "aliases": [],
+      "category": "[SVY] Survey Data",
+      "title": "[SVY] svyset — Declare survey design for complex survey data",
+      "syntax": "svyset [psu] [pweight=exp] [, strata(varname)]",
+      "menu": "Statistics > Survey data analysis > Setup and utilities > Declare survey design for dataset",
+      "has_examples": true
+    },
+    {
       "topic": "swilk",
       "aliases": [],
       "category": "[R] Base Reference",
       "title": "[R] swilk — Shapiro-Wilk normality test",
       "syntax": "swilk varlist [if] [in]",
       "menu": "Statistics > Summaries, tables, and tests > Nonparametric tests & normality > Shapiro-Wilk normality test (swilk)...",
+      "has_examples": true
+    },
+    {
+      "topic": "synth",
+      "aliases": [],
+      "category": "[XT] Panel Data",
+      "title": "[XT] synth — Synthetic control method for comparative case studies",
+      "syntax": "synth depvar predictorvars, trunit(#) trperiod(#) [fig]",
+      "menu": "Statistics > Causal / Treatment > Synthetic control (synth)",
+      "has_examples": true
+    },
+    {
+      "topic": "sysuse",
+      "aliases": [],
+      "category": "[D] Data Management",
+      "title": "[D] sysuse — Load built-in example dataset",
+      "syntax": "sysuse filename [, clear]   |   sysuse dir",
+      "menu": "File > Example Datasets...",
       "has_examples": true
     },
     {
@@ -4595,367 +5176,12 @@
       "has_examples": true
     },
     {
-      "topic": "tobit",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] tobit — Censored linear regression (MLE)",
-      "syntax": "tobit depvar [indepvars] [if] [in], ll[(#)] ul[(#)]",
-      "menu": "Statistics > Censored outcomes > Tobit regression",
-      "has_examples": true
-    },
-    {
-      "topic": "total",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] total — Totals with SE & CI",
-      "syntax": "total varlist [if] [in]",
-      "menu": "Statistics > Summaries, tables, and tests > Summary and descriptive statistics > Totals with SE & CI (total)...",
-      "has_examples": true
-    },
-    {
-      "topic": "ttest",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] ttest — One-sample, two-sample, and paired t-tests",
-      "syntax": "ttest varname == # [if] [in]\nttest varname1 == varname2 [if] [in]\nttest varname [if] [in], by(groupvar) [unequal welch]",
-      "menu": "Statistics > Summaries, tables, and tests > Classical tests of hypotheses > t test (mean-comparison test)",
-      "has_examples": true
-    },
-    {
-      "topic": "zinb",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] zinb — Zero-inflated neg. binomial",
-      "syntax": "zinb depvar [indepvars], inflate(infvars)",
-      "menu": "Statistics > Count outcomes > Zero-inflated neg. binomial (zinb)...",
-      "has_examples": true
-    },
-    {
-      "topic": "zip",
-      "aliases": [],
-      "category": "[R] Base Reference",
-      "title": "[R] zip — Zero-inflated Poisson",
-      "syntax": "zip depvar [indepvars], inflate(infvars)",
-      "menu": "Statistics > Count outcomes > Zero-inflated Poisson (zip)...",
-      "has_examples": true
-    },
-    {
-      "topic": "regress_am",
-      "aliases": [
-        "አ",
-        "አስኪድ",
-        "reg",
-        "regr",
-        "regre",
-        "regres"
-      ],
-      "category": "[R] Linear Regression",
-      "title": "[R] regress (አ / አስኪድ / reg) — Ordinary Least Squares (Amharic alias)",
-      "syntax": "regress depvar indepvars [if] [in] [, robust vce(cluster var) level(#)]",
-      "menu": "Statistics > Linear models > Linear regression (regress)",
-      "has_examples": true
-    },
-    {
-      "topic": "bgodfrey",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] bgodfrey — Breusch-Godfrey LM test for higher-order serial correlation",
-      "syntax": "bgodfrey [, lags(numlist)]",
-      "menu": "Statistics > Time series > Tests > Breusch-Godfrey LM test for autocorrelation",
-      "has_examples": true
-    },
-    {
-      "topic": "boottest",
-      "aliases": [
-        "wildbootstrap"
-      ],
-      "category": "[R] Postestimation",
-      "title": "[R] boottest — Wild cluster bootstrap-t inference (Roodman et al. 2019)",
-      "syntax": "boottest varname [, cluster(clvar) reps(#) seed(#) null(#) weighttype(rademacher|webb|mammen)]",
-      "menu": "Statistics > Postestimation > Wild cluster bootstrap-t (boottest)",
-      "has_examples": true
-    },
-    {
-      "topic": "collin",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] collin — Collinearity diagnostics (VIF, tolerance, condition number)",
-      "syntax": "collin [varlist] [if] [in] [, corr]",
-      "menu": "Statistics > Linear models and related > Collinearity diagnostics (collin)...",
-      "has_examples": true
-    },
-    {
-      "topic": "dfbeta",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] dfbeta — Influence statistics for regression coefficients",
-      "syntax": "predict newvar, dfbeta(varname)   |   dfbeta [varlist]",
-      "menu": "Statistics > Postestimation > Obtain predictions, residuals, etc. (predict)...",
-      "has_examples": true
-    },
-    {
-      "topic": "durbinalt",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] durbinalt — Durbin's alternative test for serial correlation",
-      "syntax": "durbinalt [, lags(numlist) robust]",
-      "menu": "Statistics > Time series > Tests > Durbin's alternative test for autocorrelation",
-      "has_examples": true
-    },
-    {
-      "topic": "dwatson",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] dwatson — Durbin-Watson d-statistic for first-order serial correlation",
-      "syntax": "dwatson",
-      "menu": "Statistics > Time series > Tests > Durbin-Watson statistic",
-      "has_examples": true
-    },
-    {
-      "topic": "ereturn",
-      "aliases": [
-        "eret",
-        "eretu",
-        "eretur"
-      ],
-      "category": "[R] Postestimation",
-      "title": "[R] ereturn — Stored results",
-      "syntax": "ereturn ...",
-      "menu": "Statistics > Postestimation > Stored results (return list / ereturn list)  |  User > Programming & stored results > Stored results (return / ereturn list)",
-      "has_examples": true
-    },
-    {
-      "topic": "estat",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] estat — Postestimation statistics and diagnostic tests",
-      "syntax": "estat {vif | hettest | ovtest | dwatson | bgodfrey | durbinalt | imtest | ic | vce | classification | gof | firststage | endogenous | overid | vargranger | varstable}",
-      "menu": "Statistics > Postestimation > Specification, diagnostic, and goodness-of-fit analysis",
-      "has_examples": true
-    },
-    {
-      "topic": "estatclassification",
-      "aliases": [
-        "classification"
-      ],
-      "category": "[R] Postestimation",
-      "title": "[R] estatclassification — Binary classification table (estatclassification)",
-      "syntax": "estat classification",
-      "menu": "Command-line (postestimation after logit / probit)",
-      "has_examples": true
-    },
-    {
-      "topic": "estimates",
-      "aliases": [
-        "est",
-        "esti",
-        "estim",
-        "estima",
-        "estimat"
-      ],
-      "category": "[R] Postestimation",
-      "title": "[R] estimates — Store, restore, list, and compare estimation results",
-      "syntax": "est[imates] store name\nest[imates] restore name\nest[imates] table [namelist] [, b(%fmt) se p stats(N r2 r2_a aic bic)]\nest[imates] dir",
-      "menu": "Statistics > Postestimation > Manage estimation results",
-      "has_examples": true
-    },
-    {
-      "topic": "estout",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] estout — Publication regression tables (estout)",
-      "syntax": "estout ...",
-      "menu": "Command-line only (no menu item in this build)",
-      "has_examples": false
-    },
-    {
-      "topic": "eststo",
-      "aliases": [
-        "esttab",
-        "estout",
-        "outreg2"
-      ],
-      "category": "[R] Postestimation",
-      "title": "[R] eststo / esttab / estout / outreg2 — Publication regression tables",
-      "syntax": "eststo [name]: command\nesttab [namelist] [, se p r2 ar2 star(* 0.10 ** 0.05 *** 0.01)]\noutreg2 [namelist] using filename [, replace]",
-      "menu": "Statistics > Postestimation > Manage estimation results",
-      "has_examples": true
-    },
-    {
-      "topic": "esttab",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] esttab — Publication regression table",
-      "syntax": "esttab [namelist] [, se p r2 ar2 star(* 0.10 ** 0.05 *** 0.01)]",
-      "menu": "Statistics > Postestimation > Publication regression table (esttab)",
-      "has_examples": true
-    },
-    {
-      "topic": "fitstat",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] fitstat — Scalar measures of fit for regression models",
-      "syntax": "fitstat",
-      "menu": "Statistics > Linear models and related > Fit statistics (fitstat)",
-      "has_examples": true
-    },
-    {
-      "topic": "hettest",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] hettest — Breusch-Pagan / Cook-Weisberg test for heteroskedasticity",
-      "syntax": "hettest [varlist] [, rhs]",
-      "menu": "Statistics > Linear models and related > Regression diagnostics > Specification tests, etc.",
-      "has_examples": true
-    },
-    {
-      "topic": "imtest",
-      "aliases": [
-        "whitetst"
-      ],
-      "category": "[R] Postestimation",
-      "title": "[R] imtest — White's general test for heteroskedasticity (imtest)",
-      "syntax": "imtest [, white]   |   whitetst",
-      "menu": "Statistics > Linear models and related > Regression diagnostics > Specification tests, etc.",
-      "has_examples": true
-    },
-    {
-      "topic": "lincom",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] lincom — Linear combinations of estimators",
-      "syntax": "lincom exp [, level(#) or irr]",
-      "menu": "Statistics > Postestimation > Linear combinations of estimates",
-      "has_examples": true
-    },
-    {
-      "topic": "linktest",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] linktest — Pregibon specification link test",
-      "syntax": "linktest",
-      "menu": "Statistics > Postestimation > Specification, diagnostic, and goodness-of-fit analysis",
-      "has_examples": true
-    },
-    {
-      "topic": "lroc",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] lroc — ROC curve and Area Under the Curve (AUC)",
-      "syntax": "lroc [, nograph]",
-      "menu": "Statistics > Binary outcomes > Postestimation > ROC curve after logistic/logit/probit",
-      "has_examples": true
-    },
-    {
-      "topic": "lstat",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] lstat — Binary classification table (lstat)",
-      "syntax": "lstat   |   estat classification",
-      "menu": "Statistics > Binary outcomes > Postestimation > Classification table",
-      "has_examples": true
-    },
-    {
-      "topic": "margins",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] margins — Marginal means, predictive margins, and marginal effects",
-      "syntax": "margins [marginlist] [if] [in] [, dydx(varlist | *) eyex(varlist) atmeans at(spec)]",
-      "menu": "Statistics > Postestimation > Marginal effects, estimated means, interactions, ...",
-      "has_examples": true
-    },
-    {
-      "topic": "mfx",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] mfx — Marginal effects at means",
-      "syntax": "mfx [, dydx|eyex|eydx|dyex at(var=# ...) level(#)]",
-      "menu": "Statistics > Linear models and related > Marginal effects (mfx)",
-      "has_examples": true
-    },
-    {
-      "topic": "nlcom",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] nlcom — Nonlinear combinations of estimators (Delta Method)",
-      "syntax": "nlcom [name:] exp [, level(#)]",
-      "menu": "Statistics > Postestimation > Nonlinear combinations of estimates",
-      "has_examples": true
-    },
-    {
-      "topic": "outreg2",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] outreg2 — Export regression table",
-      "syntax": "outreg2 [namelist] using filename [, replace]",
-      "menu": "Statistics > Postestimation > Export regression table (outreg2)...",
-      "has_examples": true
-    },
-    {
-      "topic": "ovtest",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] ovtest — Ramsey RESET test for omitted variables / functional form",
-      "syntax": "ovtest [, rhs]",
-      "menu": "Statistics > Linear models and related > Regression diagnostics > Specification tests, etc.",
-      "has_examples": true
-    },
-    {
-      "topic": "predict",
-      "aliases": [
-        "pred",
-        "predi",
-        "predic"
-      ],
-      "category": "[R] Postestimation",
-      "title": "[R] predict — Obtain predictions, residuals, and probabilities after estimation",
-      "syntax": "pred[ict] [type] newvar [if] [in] [, xb residuals rstandard hat pr]",
-      "menu": "Statistics > Postestimation > Predictions, residuals, etc.",
-      "has_examples": true
-    },
-    {
-      "topic": "prvalue",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] prvalue — Predicted probabilities and values with CIs",
-      "syntax": "prvalue [, x(var=# ...) rest(mean|median) level(#)]",
-      "menu": "Statistics > Postestimation > Predicted values & CI (prvalue)...",
-      "has_examples": true
-    },
-    {
-      "topic": "roccomp",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] roccomp — Compare ROC curves",
-      "syntax": "roccomp refvar classvar1 classvar2 [if] [in]",
-      "menu": "Statistics > Postestimation > Compare ROC curves (roccomp)...  |  Graphics > Postestimation & ROC plots > Compare ROC curves (roccomp)...",
-      "has_examples": true
-    },
-    {
-      "topic": "roctab",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] roctab — Nonparametric ROC table",
-      "syntax": "roctab refvar classvar [if] [in]",
-      "menu": "Statistics > Postestimation > Nonparametric ROC table (roctab)...  |  Graphics > Postestimation & ROC plots > Nonparametric ROC curve (roctab)...",
-      "has_examples": true
-    },
-    {
-      "topic": "suest",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] suest — Seemingly unrelated estimation",
-      "syntax": "suest namelist",
-      "menu": "Statistics > Postestimation > Seemingly unrelated estimation (suest)...",
-      "has_examples": true
-    },
-    {
       "topic": "test",
       "aliases": [
         "testparm"
       ],
       "category": "[R] Postestimation",
-      "title": "[R] test — Linear hypothesis test",
+      "title": "[R] test / testparm — Wald test of linear hypotheses",
       "syntax": "test coeflist   |   test exp1 = exp2   |   testparm varlist",
       "menu": "Statistics > Postestimation > Tests > Test linear hypotheses",
       "has_examples": true
@@ -4970,436 +5196,37 @@
       "has_examples": true
     },
     {
-      "topic": "testparm",
+      "topic": "tobit",
       "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] testparm — Joint Wald test",
-      "syntax": "testparm ...",
-      "menu": "Statistics > Postestimation > Joint Wald test (testparm)...",
-      "has_examples": false
+      "category": "[R] Base Reference",
+      "title": "[R] tobit — Censored linear regression (MLE)",
+      "syntax": "tobit depvar [indepvars] [if] [in], ll[(#)] ul[(#)]",
+      "menu": "Statistics > Censored outcomes > Tobit regression",
+      "has_examples": true
     },
     {
-      "topic": "vce",
+      "topic": "tostring",
       "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] vce — Variance-covariance matrix of estimates (estat vce)",
-      "syntax": "estat vce",
-      "menu": "Statistics > Postestimation > Specification & diagnostic tests (estat)...",
+      "category": "[D] Data Management",
+      "title": "[D] tostring — Convert numeric variables to string variables",
+      "syntax": "tostring varlist, {generate(newvarlist) | replace} [, format(%fmt)]",
+      "menu": "Data > Create or change data > Other variable-transformation commands > Convert variables from numeric to string",
       "has_examples": true
     },
     {
-      "topic": "vif",
+      "topic": "total",
       "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] vif — Variance inflation factors for multicollinearity",
-      "syntax": "vif",
-      "menu": "Statistics > Linear models and related > Regression diagnostics > Specification tests, etc.",
-      "has_examples": true
-    },
-    {
-      "topic": "white",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] white — White's test for heteroskedasticity (estat imtest, white)",
-      "syntax": "estat imtest, white   |   white",
-      "menu": "Command-line (postestimation after regress)",
-      "has_examples": true
-    },
-    {
-      "topic": "whitetst",
-      "aliases": [],
-      "category": "[R] Postestimation",
-      "title": "[R] whitetst — White's general test for heteroskedasticity (whitetst)",
-      "syntax": "whitetst [, group(var)]",
-      "menu": "Command-line only (no menu item in this build)",
-      "has_examples": true
-    },
-    {
-      "topic": "mds",
-      "aliases": [],
-      "category": "[ST] Survival Analysis",
-      "title": "[ST] mds — Multidimensional scaling",
-      "syntax": "mds varlist [if] [in] [, method(...) dim(#)]",
-      "menu": "Statistics > Multivariate analysis > Multidimensional scaling (mds)...  |  Graphics > Survival & multivariate graphs > Multidimensional scaling (mds)...",
-      "has_examples": true
-    },
-    {
-      "topic": "phtest",
-      "aliases": [],
-      "category": "[ST] Survival Analysis",
-      "title": "[ST] phtest — Proportional-hazards test (Schoenfeld residuals)",
-      "syntax": "phtest [, rank|log|km]",
-      "menu": "Statistics > Survival analysis > Proportional-hazards test (phtest)...",
-      "has_examples": true
-    },
-    {
-      "topic": "stcox",
-      "aliases": [],
-      "category": "[ST] Survival Analysis",
-      "title": "[ST] stcox — Cox proportional hazards",
-      "syntax": "stcox indepvars [if] [in] [, nohr robust]",
-      "menu": "Statistics > Survival analysis > Cox proportional hazards (stcox)...",
-      "has_examples": true
-    },
-    {
-      "topic": "stcrreg",
-      "aliases": [],
-      "category": "[ST] Survival Analysis",
-      "title": "[ST] stcrreg — Competing-risks regression",
-      "syntax": "stcrreg indepvars [if] [in], compete(var == #) [, noshr level(#)]",
-      "menu": "Statistics > Survival analysis > Competing-risks regression (stcrreg)...",
-      "has_examples": true
-    },
-    {
-      "topic": "stcurve",
-      "aliases": [],
-      "category": "[ST] Survival Analysis",
-      "title": "[ST] stcurve — Post-Cox survival, hazard, and cumulative hazard curves",
-      "syntax": "stcurve [, survival|hazard|cumhaz at1(var=# ...)]",
-      "menu": "Statistics > Survival analysis > Survival / hazard curve (stcurve)...",
-      "has_examples": true
-    },
-    {
-      "topic": "stphplot",
-      "aliases": [],
-      "category": "[ST] Survival Analysis",
-      "title": "[ST] stphplot — Log-log proportional-hazards plot",
-      "syntax": "stphplot, by(varname)",
-      "menu": "Statistics > Survival analysis > Log-log PH plot (stphplot)...",
-      "has_examples": true
-    },
-    {
-      "topic": "streg",
-      "aliases": [],
-      "category": "[ST] Survival Analysis",
-      "title": "[ST] streg — Parametric survival",
-      "syntax": "streg indepvars [if] [in], distribution(weibull | exponential)",
-      "menu": "Statistics > Survival analysis > Parametric survival (streg)...",
-      "has_examples": true
-    },
-    {
-      "topic": "sts",
-      "aliases": [],
-      "category": "[ST] Survival Analysis",
-      "title": "[ST] sts — Kaplan-Meier survivor plot",
-      "syntax": "sts list   |   sts graph [if] [in] [, by(groupvar)]",
-      "menu": "Graphics > Survival & multivariate graphs > Kaplan-Meier survivor plot (sts graph)  |  Statistics > Survival analysis > Kaplan-Meier survivor table (sts list)",
-      "has_examples": true
-    },
-    {
-      "topic": "stset",
-      "aliases": [
-        "stcox",
-        "streg",
-        "sts"
-      ],
-      "category": "[ST] Survival Analysis",
-      "title": "[ST] stset / stcox / streg / sts — Survival-time & hazard models",
-      "syntax": "stset timevar, failure(failvar)\nstcox indepvars\nstreg indepvars, distribution(weibull | exponential)\nsts list",
-      "menu": "Statistics > Survival analysis > Setup and utilities > Declare data to be survival-time data",
-      "has_examples": true
-    },
-    {
-      "topic": "svyset",
-      "aliases": [],
-      "category": "[SVY] Survey Data",
-      "title": "[SVY] svyset — Declare survey design for complex survey data",
-      "syntax": "svyset [psu] [pweight=exp] [, strata(varname)]",
-      "menu": "Statistics > Survey data analysis > Setup and utilities > Declare survey design for dataset",
-      "has_examples": true
-    },
-    {
-      "topic": "arch",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] arch — Univariate ARCH / GARCH",
-      "syntax": "arch depvar [indepvars], arch(1) garch(1)",
-      "menu": "Statistics > Time series > Models (regression, ARIMA, ARCH, switching) > Univariate ARCH / GARCH (arch)...",
-      "has_examples": true
-    },
-    {
-      "topic": "archlm",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] archlm — Engle's ARCH LM test (estat archlm)",
-      "syntax": "estat archlm [, lags(#)]   |   archlm [, lags(#)]",
-      "menu": "Statistics > Postestimation > Specification & diagnostic tests (estat)...",
-      "has_examples": true
-    },
-    {
-      "topic": "ardl",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] ardl — Autoregressive distributed lag (ARDL) & bounds cointegration",
-      "syntax": "ardl depvar indepvars [if] [in] [, lags(p q1 ...) maxlags(p q1 ...)]",
-      "menu": "Statistics > Time series > Models (regression, ARIMA, ARCH, switching) > ARDL bounds cointegration (ardl)...",
-      "has_examples": true
-    },
-    {
-      "topic": "arima",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] arima — ARIMA model",
-      "syntax": "arima depvar [, arima(p,d,q)]",
-      "menu": "Statistics > Time series > Models (regression, ARIMA, ARCH, switching) > ARIMA model (arima)...",
-      "has_examples": true
-    },
-    {
-      "topic": "bounds",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] bounds — Pesaran-Shin-Smith ARDL bounds cointegration test",
-      "syntax": "bounds [, case(1|2|3|4|5)]",
-      "menu": "Statistics > Time series > Models (regression, ARIMA, ARCH, switching) > ARDL bounds test (bounds)",
-      "has_examples": true
-    },
-    {
-      "topic": "clemao1",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] clemao1 — Clemente-Reyes AO break test",
-      "syntax": "clemao1 varname [if] [in] [, maxlag(#) trim(#)]",
-      "menu": "Statistics > Time series > Tests (unit root, stationarity, WN) > Clemente-Reyes AO break test (clemao1)...",
-      "has_examples": true
-    },
-    {
-      "topic": "clemao2",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] clemao2 — Clemente-Montanes-Reyes 2-break unit-root test (AO2)",
-      "syntax": "clemao2 varname [if] [in] [, maxlag(#) lags(#) trim(#)]",
-      "menu": "Command-line only (no menu item in this build)",
-      "has_examples": true
-    },
-    {
-      "topic": "clemio1",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] clemio1 — Clemente-Reyes IO break test",
-      "syntax": "clemio1 varname [if] [in] [, maxlag(#) trim(#)]",
-      "menu": "Statistics > Time series > Tests (unit root, stationarity, WN) > Clemente-Reyes IO break test (clemio1)...",
-      "has_examples": true
-    },
-    {
-      "topic": "clemio2",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] clemio2 — Clemente-Montanes-Reyes 2-break unit-root test (IO2)",
-      "syntax": "clemio2 varname [if] [in] [, maxlag(#) lags(#) trim(#)]",
-      "menu": "Command-line only (no menu item in this build)",
-      "has_examples": true
-    },
-    {
-      "topic": "corrgram",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] corrgram — Correlogram & Q-stats table",
-      "syntax": "corrgram varname [, lags(#)]",
-      "menu": "Statistics > Time series > Tests (unit root, stationarity, WN) > Correlogram & Q-stats table (corrgram)...",
-      "has_examples": true
-    },
-    {
-      "topic": "dfgls",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] dfgls — DF-GLS unit-root test",
-      "syntax": "dfgls varname [, maxlag(#)]",
-      "menu": "Statistics > Time series > Tests (unit root, stationarity, WN) > DF-GLS unit-root test (dfgls)...",
-      "has_examples": true
-    },
-    {
-      "topic": "dfuller",
-      "aliases": [
-        "pperron",
-        "kpss"
-      ],
-      "category": "[TS] Time Series",
-      "title": "[TS] dfuller — Augmented Dickey-Fuller unit-root test",
-      "syntax": "dfuller varname [if] [in] [, lags(#) trend noconstant drift]",
-      "menu": "Statistics > Time series > Tests > Augmented Dickey-Fuller unit-root test",
-      "has_examples": true
-    },
-    {
-      "topic": "ectest",
-      "aliases": [
-        "btest"
-      ],
-      "category": "[TS] Time Series",
-      "title": "[TS] estat ectest — ARDL bounds cointegration test",
-      "syntax": "estat ectest [, case(1..5)]",
-      "menu": "Statistics > Postestimation > ARDL bounds test (estat ectest)",
-      "has_examples": true
-    },
-    {
-      "topic": "egarch",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] egarch — Exponential GARCH(1,1) volatility model",
-      "syntax": "egarch depvar [indepvars] [if] [in] [, level(#)]",
-      "menu": "Statistics > Time series > Models (regression, ARIMA, ARCH, switching) > EGARCH(1,1) model (egarch)...",
-      "has_examples": true
-    },
-    {
-      "topic": "fcast",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] fcast — Dynamic forecasts",
-      "syntax": "fcast compute prefix_ [, step(#)]   |   fcast graph varlist",
-      "menu": "Statistics > Time series > Multivariate time series (VAR / VEC) > Dynamic forecasts (fcast)...  |  Graphics > Time-series graphs > Dynamic forecast graph (fcast graph)...",
-      "has_examples": true
-    },
-    {
-      "topic": "fevd",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] fevd — Cholesky forecast error variance decomposition",
-      "syntax": "fevd [varlist] [, step(#) graph]",
-      "menu": "Statistics > Time series > Forecast error variance decomp. (fevd)",
-      "has_examples": true
-    },
-    {
-      "topic": "gregoryhansen",
-      "aliases": [
-        "ghansen"
-      ],
-      "category": "[TS] Time Series",
-      "title": "[TS] gregoryhansen — Gregory-Hansen cointegration test with structural break",
-      "syntax": "gregoryhansen depvar xvars [, model(level|trend|regime) trim(#) lags(#)]",
-      "menu": "Statistics > Time series > Models (regression, ARIMA, ARCH, switching) > Gregory-Hansen coint. (gregoryhansen)...",
-      "has_examples": true
-    },
-    {
-      "topic": "irf",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] irf — Impulse-response tables",
-      "syntax": "irf create irfname [, step(#) replace]   |   irf table irf",
-      "menu": "Statistics > Time series > Multivariate time series (VAR / VEC) > Impulse-response tables (irf)...  |  Graphics > Time-series graphs > Impulse-response graph (irf graph)...",
-      "has_examples": true
-    },
-    {
-      "topic": "johansen",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] johansen — Johansen cointegration rank test",
-      "syntax": "johansen varlist [, lags(#) | lags(1/#)]",
-      "menu": "Statistics > Time series > Multivariate time series (VAR / VEC) > Johansen cointegration (johansen)...",
-      "has_examples": true
-    },
-    {
-      "topic": "kpss",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] kpss — KPSS stationarity test",
-      "syntax": "kpss varname [, trend maxlag(#)]",
-      "menu": "Statistics > Time series > Tests (unit root, stationarity, WN) > KPSS stationarity test (kpss)...",
-      "has_examples": true
-    },
-    {
-      "topic": "lsunit",
-      "aliases": [
-        "leestrazicich",
-        "lmls",
-        "ls2"
-      ],
-      "category": "[TS] Time Series",
-      "title": "[TS] lsunit — Lee-Strazicich Minimum LM unit-root test (1 or 2 breaks)",
-      "syntax": "lsunit varname [if] [in] [, breaks(1|2) model(crash|break) maxlag(#)]",
-      "menu": "Command-line only (no menu item in this build)",
-      "has_examples": true
-    },
-    {
-      "topic": "mgarch",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] mgarch — Multivariate DCC and CCC GARCH(1,1) volatility models",
-      "syntax": "mgarch {dcc | ccc} (depvars [= indepvars]) [if] [in] [, arch(1) garch(1)]",
-      "menu": "Statistics > Time series > Multivariate DCC-GARCH (mgarch dcc)",
-      "has_examples": true
-    },
-    {
-      "topic": "mswitch",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] mswitch — Markov-switching dynamic regression and autoregression",
-      "syntax": "mswitch {dr | ar} depvar [indepvars] [if] [in] [, states(2)]",
-      "menu": "Statistics > Time series > Markov-switching regression (mswitch dr)",
-      "has_examples": true
-    },
-    {
-      "topic": "nardl",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] nardl — Nonlinear asymmetric ARDL model",
-      "syntax": "nardl depvar xvars [, lags(p q) asym(varlist)]",
-      "menu": "Statistics > Time series > Models (regression, ARIMA, ARCH, switching) > Nonlinear ARDL (nardl)...",
-      "has_examples": true
-    },
-    {
-      "topic": "newey",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] newey — Regression with Newey-West HAC standard errors",
-      "syntax": "newey depvar [indepvars] [if] [in], lag(#)",
-      "menu": "Statistics > Time series > Regression with Newey-West std. errors",
-      "has_examples": true
-    },
-    {
-      "topic": "pperron",
-      "aliases": [
-        "kpss",
-        "dfgls",
-        "arch"
-      ],
-      "category": "[TS] Time Series",
-      "title": "[TS] pperron / kpss / dfgls / arch — Unit-root & volatility models",
-      "syntax": "pperron varname [, trend lags(#)]\nkpss varname [, trend maxlag(#)]\ndfgls varname [, maxlag(#)]\narch depvar [indepvars], arch(1) garch(1)",
-      "menu": "Statistics > Time series > Tests / ARCH-GARCH volatility models",
-      "has_examples": true
-    },
-    {
-      "topic": "prais",
-      "aliases": [
-        "corc"
-      ],
-      "category": "[TS] Time Series",
-      "title": "[TS] prais — Prais-Winsten and Cochrane-Orcutt AR(1) regression",
-      "syntax": "prais depvar [indepvars] [if] [in] [, corc]",
-      "menu": "Statistics > Time series > Prais-Winsten regression",
-      "has_examples": true
-    },
-    {
-      "topic": "rolling",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] rolling — Rolling-window estimation",
-      "syntax": "rolling [exp_list], window(#) [stepsize(#) clear]: command",
-      "menu": "Statistics > Time series > Models (regression, ARIMA, ARCH, switching) > Rolling regression (rolling)...",
-      "has_examples": true
-    },
-    {
-      "topic": "sbknown",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] sbknown — Structural break test at known break date(s) (estat sbknown)",
-      "syntax": "estat sbknown, break(date_or_obs)",
-      "menu": "Statistics > Postestimation > Specification & diagnostic tests (estat)...",
-      "has_examples": true
-    },
-    {
-      "topic": "sbsingle",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] sbsingle — Structural break test at unknown break date (estat sbsingle)",
-      "syntax": "estat sbsingle [, trim(#)]",
-      "menu": "Statistics > Postestimation > Specification & diagnostic tests (estat)...",
+      "category": "[R] Base Reference",
+      "title": "[R] total — Totals with SE & CI",
+      "syntax": "total varlist [if] [in]",
+      "menu": "Statistics > Summaries, tables, and tests > Summary and descriptive statistics > Totals with SE & CI (total)...",
       "has_examples": true
     },
     {
       "topic": "tsfill",
       "aliases": [],
       "category": "[TS] Time Series",
-      "title": "[TS] tsfill — Fill gaps in time variable",
+      "title": "[TS] tsfill — Fill gaps in time-series or panel index",
       "syntax": "tsfill [, full]",
       "menu": "Statistics > Time series > Setup and utilities > Fill gaps in time variable (tsfill)  |  Data > Sort & reshape > Fill gaps in time variable (tsfill)",
       "has_examples": true
@@ -5423,21 +5250,44 @@
       "has_examples": true
     },
     {
-      "topic": "tsreport",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] tsreport — Report time-series structure",
-      "syntax": "tsreport ...",
-      "menu": "Statistics > Time series > Setup and utilities > Report time-series structure (tsreport)",
-      "has_examples": false
-    },
-    {
       "topic": "tsset",
       "aliases": [],
       "category": "[TS] Time Series",
       "title": "[TS] tsset — Declare dataset to be time-series data",
       "syntax": "tsset timevar [, yearly quarterly monthly daily]",
       "menu": "Statistics > Time series > Setup and utilities > Declare dataset to be time-series data",
+      "has_examples": true
+    },
+    {
+      "topic": "ttest",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] ttest — One-sample, two-sample, and paired t-tests",
+      "syntax": "ttest varname == # [if] [in]\nttest varname1 == varname2 [if] [in]\nttest varname [if] [in], by(groupvar) [unequal welch]",
+      "menu": "Statistics > Summaries, tables, and tests > Classical tests of hypotheses > t test (mean-comparison test)",
+      "has_examples": true
+    },
+    {
+      "topic": "twoway",
+      "aliases": [
+        "tw",
+        "two",
+        "twow",
+        "twowa"
+      ],
+      "category": "[G] Graphics",
+      "title": "[G] graph twoway — Two-way scatter, line, and fitted curve plots",
+      "syntax": "tw[oway] (plottype y x [, layer_opts]) [...] [, options]",
+      "menu": "Graphics > Twoway graph (scatter, line, connected, lfit, qfit)...",
+      "has_examples": true
+    },
+    {
+      "topic": "use",
+      "aliases": [],
+      "category": "[D] Data Management",
+      "title": "[D] use — Load Stata-format (.dta) dataset",
+      "syntax": "use filename [, clear]",
+      "menu": "File > Open... (Ctrl+O)",
       "has_examples": true
     },
     {
@@ -5449,7 +5299,7 @@
         "vecrank"
       ],
       "category": "[TS] Time Series",
-      "title": "[TS] var — Vector autoregression",
+      "title": "[TS] var / ardl / arima / vecm — Multivariate & univariate time-series models",
       "syntax": "var depvarlist [if] [in] [, lags(1/#)]\nardl depvar indepvars [, lags(p q1 q2 ...)]\narima depvar [, arima(p,d,q)]\nvecm depvarlist [, lags(#) rank(#)]",
       "menu": "Statistics > Time series > Vector autoregression (VAR)",
       "has_examples": true
@@ -5458,7 +5308,7 @@
       "topic": "vargranger",
       "aliases": [],
       "category": "[TS] Time Series",
-      "title": "[TS] vargranger — VAR Granger causality",
+      "title": "[TS] vargranger — Granger causality Wald tests after var",
       "syntax": "vargranger",
       "menu": "Statistics > Time series > Multivariate time series (VAR / VEC) > VAR Granger causality (vargranger)",
       "has_examples": true
@@ -5471,15 +5321,6 @@
       "syntax": "varlmar [, mlag(#)]",
       "menu": "Statistics > Time series > Multivariate time series (VAR / VEC) > VAR LM autocorrelation (varlmar)",
       "has_examples": true
-    },
-    {
-      "topic": "varnorm",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] varnorm — VAR normality test",
-      "syntax": "varnorm ...",
-      "menu": "Statistics > Time series > Multivariate time series (VAR / VEC) > VAR normality test (varnorm)",
-      "has_examples": false
     },
     {
       "topic": "varsoc",
@@ -5506,19 +5347,19 @@
       "topic": "varstable",
       "aliases": [],
       "category": "[TS] Time Series",
-      "title": "[TS] varstable — VAR stability condition",
+      "title": "[TS] varstable — VAR eigenvalue stability condition",
       "syntax": "varstable",
       "menu": "Statistics > Time series > Multivariate time series (VAR / VEC) > VAR stability condition (varstable)",
       "has_examples": true
     },
     {
-      "topic": "varwle",
+      "topic": "vce",
       "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] varwle — VAR lag-exclusion test",
-      "syntax": "varwle ...",
-      "menu": "Statistics > Time series > Multivariate time series (VAR / VEC) > VAR lag-exclusion test (varwle)",
-      "has_examples": false
+      "category": "[R] Postestimation",
+      "title": "[R] vce — Variance-covariance matrix of estimates (estat vce)",
+      "syntax": "estat vce",
+      "menu": "Statistics > Postestimation > Specification & diagnostic tests (estat)...",
+      "has_examples": true
     },
     {
       "topic": "vec",
@@ -5569,9 +5410,57 @@
       "topic": "vecstable",
       "aliases": [],
       "category": "[TS] Time Series",
-      "title": "[TS] vecstable — VECM stability condition",
+      "title": "[TS] vecstable — VECM eigenvalue stability condition",
       "syntax": "vecstable",
       "menu": "Statistics > Time series > Multivariate time series (VAR / VEC) > VECM stability condition (vecstable)",
+      "has_examples": true
+    },
+    {
+      "topic": "vif",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] vif — Variance inflation factors for multicollinearity",
+      "syntax": "vif",
+      "menu": "Statistics > Linear models and related > Regression diagnostics > Specification tests, etc.",
+      "has_examples": true
+    },
+    {
+      "topic": "whatsnew",
+      "aliases": [
+        "whats_new",
+        "news"
+      ],
+      "category": "[GS] Getting Started",
+      "title": "[GS] What's New — Bahirab Stats 1.0 Release Notes",
+      "syntax": "about   |   version   |   sysuse dir",
+      "menu": "Help > What's New",
+      "has_examples": true
+    },
+    {
+      "topic": "while",
+      "aliases": [],
+      "category": "[P] Programming",
+      "title": "[P] while — Conditional loop block",
+      "syntax": "while exp { ... }",
+      "menu": "Command-line / Do-file Editor",
+      "has_examples": true
+    },
+    {
+      "topic": "white",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] white — White's test for heteroskedasticity (estat imtest, white)",
+      "syntax": "estat imtest, white   |   white",
+      "menu": "Command-line (postestimation after regress)",
+      "has_examples": true
+    },
+    {
+      "topic": "whitetst",
+      "aliases": [],
+      "category": "[R] Postestimation",
+      "title": "[R] whitetst — White's general test for heteroskedasticity (whitetst)",
+      "syntax": "whitetst [, group(var)]",
+      "menu": "Command-line only (no menu item in this build)",
       "has_examples": true
     },
     {
@@ -5581,96 +5470,6 @@
       "title": "[TS] wntestq — Portmanteau white-noise test",
       "syntax": "wntestq varname [, lags(#)]",
       "menu": "Statistics > Time series > Tests (unit root, stationarity, WN) > Portmanteau white-noise test (wntestq)...",
-      "has_examples": true
-    },
-    {
-      "topic": "zandrews",
-      "aliases": [],
-      "category": "[TS] Time Series",
-      "title": "[TS] zandrews — Zivot-Andrews break unit root",
-      "syntax": "zandrews varname [if] [in] [, break(intercept | trend | both) trim(#)]",
-      "menu": "Statistics > Time series > Tests (unit root, stationarity, WN) > Zivot-Andrews break unit root (zandrews)...",
-      "has_examples": true
-    },
-    {
-      "topic": "abond",
-      "aliases": [],
-      "category": "[XT] Panel Data",
-      "title": "[XT] abond — Arellano-Bond autocorrelation test (estat abond)",
-      "syntax": "estat abond   |   abond",
-      "menu": "Command-line (postestimation after xtabond / xtabond2)",
-      "has_examples": true
-    },
-    {
-      "topic": "csdid",
-      "aliases": [],
-      "category": "[XT] Panel Data",
-      "title": "[XT] csdid — Callaway and Sant'Anna (2021) staggered difference-in-differences",
-      "syntax": "csdid depvar [indepvars] [if] [in], ivar(panelvar) time(timevar) gvar(cohortvar) [method(drimp|reg|ipw) notyet event]",
-      "menu": "Statistics > Causal / Treatment > Staggered DiD (csdid — Callaway-Sant'Anna)",
-      "has_examples": true
-    },
-    {
-      "topic": "did_imputation",
-      "aliases": [],
-      "category": "[XT] Panel Data",
-      "title": "[XT] did_imputation — Borusyak, Jaravel, and Spiess (2024) imputation DiD estimator",
-      "syntax": "did_imputation depvar ivar tvar gvar [if] [in] [, horizons(0/H) controls(varlist)]",
-      "menu": "Statistics > Causal / Treatment > Imputation DiD (did_imputation — Borusyak)",
-      "has_examples": true
-    },
-    {
-      "topic": "eventdd",
-      "aliases": [],
-      "category": "[XT] Panel Data",
-      "title": "[XT] eventdd — Panel event-study difference-in-differences estimation and plotting",
-      "syntax": "eventdd depvar [indepvars] [if] [in], timevar(reltimevar) [baseline(#) leads(#) lags(#) accum method(fe|ols)]",
-      "menu": "Statistics > Causal / Treatment > Panel event study (eventdd)",
-      "has_examples": true
-    },
-    {
-      "topic": "hausman",
-      "aliases": [],
-      "category": "[XT] Panel Data",
-      "title": "[XT] hausman — Hausman specification test (FE vs. RE / IV vs. OLS)",
-      "syntax": "hausman name_consistent name_efficient",
-      "menu": "Statistics > Postestimation > Tests > Hausman specification test",
-      "has_examples": true
-    },
-    {
-      "topic": "ivreghdfe",
-      "aliases": [],
-      "category": "[XT] Panel Data",
-      "title": "[XT] ivreghdfe — Instrumental-variables (2SLS) regression with high-dimensional fixed effects",
-      "syntax": "ivreghdfe depvar [exogvars] (endogvars = instruments) [if] [in], absorb(absvars)",
-      "menu": "Statistics > Linear models > IV with high-dim fixed effects (ivreghdfe)",
-      "has_examples": true
-    },
-    {
-      "topic": "reghdfe",
-      "aliases": [],
-      "category": "[XT] Panel Data",
-      "title": "[XT] reghdfe — Linear regression absorbing multiple levels of fixed effects",
-      "syntax": "reghdfe depvar indepvars [if] [in], absorb(absvars) [vce(cluster clvar1 [clvar2]) robust]",
-      "menu": "Statistics > Linear models > High-dimensional fixed effects (reghdfe)",
-      "has_examples": true
-    },
-    {
-      "topic": "sargan",
-      "aliases": [],
-      "category": "[XT] Panel Data",
-      "title": "[XT] sargan — Sargan test of overidentifying restrictions (estat sargan)",
-      "syntax": "estat sargan   |   sargan",
-      "menu": "Command-line (postestimation after xtabond / xtabond2)",
-      "has_examples": true
-    },
-    {
-      "topic": "synth",
-      "aliases": [],
-      "category": "[XT] Panel Data",
-      "title": "[XT] synth — Synthetic control method for comparative case studies",
-      "syntax": "synth depvar predictorvars, trunit(#) trperiod(#) [fig]",
-      "menu": "Statistics > Causal / Treatment > Synthetic control (synth)",
       "has_examples": true
     },
     {
@@ -5704,24 +5503,6 @@
       "has_examples": true
     },
     {
-      "topic": "xtcsd",
-      "aliases": [],
-      "category": "[XT] Panel Data",
-      "title": "[XT] xtcsd — Pesaran CD dependence test",
-      "syntax": "xtcsd ...",
-      "menu": "Statistics > Longitudinal / panel data > Panel tests & model comparison > Pesaran CD dependence test (xtcsd)",
-      "has_examples": true
-    },
-    {
-      "topic": "xtdes",
-      "aliases": [],
-      "category": "[XT] Panel Data",
-      "title": "[XT] xtdes — Bahirab Stats command (XtDescribe)",
-      "syntax": "xtdes ...",
-      "menu": "Command-line only (no menu item in this build)",
-      "has_examples": false
-    },
-    {
       "topic": "xtdescribe",
       "aliases": [
         "xtdes",
@@ -5729,7 +5510,7 @@
         "xttab"
       ],
       "category": "[XT] Panel Data",
-      "title": "[XT] xtdescribe — Describe panel pattern",
+      "title": "[XT] xtdescribe / xtsum / xttab — Panel data structure and decomposition",
       "syntax": "xtdescribe   |   xtsum [varlist]   |   xttab varname",
       "menu": "Statistics > Longitudinal/panel data > Setup and utilities > Describe pattern of panel data",
       "has_examples": true
@@ -5777,6 +5558,15 @@
       "title": "[XT] xthausman — Panel Hausman specification test (FE vs RE)",
       "syntax": "xthausman [est_fe est_re]",
       "menu": "Statistics > Longitudinal / panel data > Panel tests & model comparison > Panel Hausman test (xthausman)",
+      "has_examples": true
+    },
+    {
+      "topic": "xtile",
+      "aliases": [],
+      "category": "[D] Data Management",
+      "title": "[D] xtile — Create variable containing quantile categories",
+      "syntax": "xtile newvar = exp [if] [in] [, nquantiles(#)]",
+      "menu": "Data > Create or change data > Other variable-transformation commands > Create quantile categories",
       "has_examples": true
     },
     {
@@ -5985,14 +5775,41 @@
         "xtpedroni"
       ],
       "category": "[XT] Panel Data",
-      "title": "[XT] xtwest — Westerlund panel cointegration",
+      "title": "[XT] xtwest / xtpedroni — Panel error-correction and residual cointegration tests",
       "syntax": "xtwest depvar indepvars [if] [in]\nxtpedroni depvar indepvars [if] [in]",
       "menu": "Statistics > Panel data > Westerlund panel cointegration (xtwest)",
+      "has_examples": true
+    },
+    {
+      "topic": "zandrews",
+      "aliases": [],
+      "category": "[TS] Time Series",
+      "title": "[TS] zandrews — Zivot-Andrews break unit root",
+      "syntax": "zandrews varname [if] [in] [, break(intercept | trend | both) trim(#)]",
+      "menu": "Statistics > Time series > Tests (unit root, stationarity, WN) > Zivot-Andrews break unit root (zandrews)...",
+      "has_examples": true
+    },
+    {
+      "topic": "zinb",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] zinb — Zero-inflated neg. binomial",
+      "syntax": "zinb depvar [indepvars], inflate(infvars)",
+      "menu": "Statistics > Count outcomes > Zero-inflated neg. binomial (zinb)...",
+      "has_examples": true
+    },
+    {
+      "topic": "zip",
+      "aliases": [],
+      "category": "[R] Base Reference",
+      "title": "[R] zip — Zero-inflated Poisson",
+      "syntax": "zip depvar [indepvars], inflate(infvars)",
+      "menu": "Statistics > Count outcomes > Zero-inflated Poisson (zip)...",
       "has_examples": true
     }
   ],
   "help_docs_url": "https://bahirabstats.software/help_docs.json",
-  "generated_date": "2026-12-27",
+  "generated_date": "2026-12-29",
   "token_breakdown": {
     "total_unique_tokens": 770,
     "commands_and_routines": 310,
