@@ -261,7 +261,8 @@
       "description": "Replaces the active dataset in memory with unique combinations of varlist alongside frequency counts (_freq) and optional percents. Wrap in 'preserve' / 'restore' if you need to keep the original microdata.",
       "options": "Accepts standard [if] and [in] sample restrictions. Save your dataset or use preserve/restore first.",
       "examples": [
-        "contract group"
+        "sysuse eth_wages, clear",
+        "contract urban"
       ],
       "storedResults": "Replaces active dataset with frequency summary table.",
       "alsoSee": [
@@ -692,8 +693,12 @@
       "description": "Arranges two or more previously generated graphs stored in memory via name(...) or saving(...) nodraw into a single multi-panel figure.",
       "options": "cols(#) — number of columns in the combined grid.\nCommon graph options: title(), subtitle(), note(), caption(), scheme(s1color|s1rcolor|s2mono|s1mono|economist|sj|stcolor), name(), saving(), nodraw.",
       "examples": [
-        "twoway scatter y_val x_raw, saving(g_bg) nodraw",
-        "graph combine t_sorted g_bg k1 gb1, cols(2) title(\"Combined Check\") note(\"Combined note\") caption(\"Combined cap\") scheme(s2mono) name(gc1)"
+        "sysuse eth_wages, clear",
+        "twoway scatter lwage educ, saving(g1) nodraw",
+        "twoway (scatter lwage exper) (lfit lwage exper), saving(g2) nodraw",
+        "twoway scatter wage dist_uni, saving(g3) nodraw",
+        "twoway scatter wage exper, saving(g4) nodraw",
+        "graph combine g1 g2 g3 g4, cols(2) title(\"Combined Check\") note(\"Combined note\") caption(\"Combined cap\") scheme(s2mono) name(gc1)"
       ],
       "storedResults": "None",
       "alsoSee": [
@@ -1238,9 +1243,11 @@
       "description": "Changes the storage type of one or more existing numeric variables to byte, int, long, float, or double. Supports '_all' and variable wildcards. Without 'force', variables that would lose precision or overflow into missing values are left unchanged.",
       "options": "type — byte, int, long, float, or double.\nforce — allow changing/truncating values (out-of-range values become missing).\nReturn codes: r(198) invalid syntax/type, r(111) variable not found, r(109) string variable.",
       "examples": [
-        "recast float y_val",
-        "recast int grp",
-        "recast byte passed, force"
+        "sysuse eth_wages, clear",
+        "recast float wage",
+        "recast int educ",
+        "recast byte urban",
+        "recast int wage, force"
       ],
       "storedResults": "None",
       "alsoSee": [
@@ -1711,7 +1718,8 @@
       "description": "Draws a filled area chart under the line connecting (xvar, yvar) points down to the horizontal baseline inside the Graph window. Helpful for highlighting cumulative magnitudes, deficits, or macro indices over time.",
       "options": "Use inside 'twoway area ...' or combined with other twoway plots.",
       "examples": [
-        "twoway area y year"
+        "sysuse eth_macro, clear",
+        "twoway area inf year"
       ],
       "storedResults": "Plot shown in the Graph window.",
       "alsoSee": [
@@ -1772,7 +1780,8 @@
       "description": "Plots categorical summary bar charts via 'graph bar (mean|sum|count) varlist, over(group)' or coordinate-based vertical bars via 'twoway bar yvar xvar'. Useful for comparing averages, totals, or counts across groups.",
       "options": "Combine with over(varname) for grouped bars or standard graph labels/titles.",
       "examples": [
-        "twoway bar y x"
+        "sysuse eth_macro, clear",
+        "twoway bar inf year"
       ],
       "storedResults": "Plot shown in the Graph window.",
       "alsoSee": [
@@ -1878,7 +1887,8 @@
       "description": "Displays a stacked dot distribution plot showing every observation along the vertical scale, making clusters, skewness, gaps, and outliers easy to spot in small-to-medium samples.",
       "options": "Common graph options: color(), title(), subtitle(), xtitle(), ytitle(), note(), caption(), scheme(s1color|s1rcolor|s2mono|s1mono|economist|sj|stcolor), name(), saving(), nodraw.\n\nReturn codes:\n  - r(100): varname required\n  - r(111): variable <arg> not found\n  - r(2000): no observations",
       "examples": [
-        "dotplot fertilizer_amount, color(purple) title(\"Dotplot custom\") name(dp1)"
+        "sysuse eth_wages, clear",
+        "dotplot wage, color(purple) title(\"Dotplot custom\") name(dp1)"
       ],
       "storedResults": "Run 'return list' or 'ereturn list' after execution to inspect stored results.",
       "alsoSee": [
@@ -1903,10 +1913,11 @@
       "description": "Creates summary charts (graph box, graph hbox, graph bar, graph hbar, graph pie, graph matrix), combines saved/named graphs (graph combine), and exports images via 'graph export file.png|pdf'.\n\nPrerequisites & behavior:\n  - Supports Stata [if] and [in] sample qualifiers.\n  - Expects numeric variable(s) where specified (raises r(109) on string mismatch).",
       "options": "over(groupvar) — group by category; blabel(bar) / plabel(all percent) — value/percent labels.\nyscale(log) / yscale(reverse) — log (base-10 original ticks; r(2000) if no positive values) and reversed axis on box/hbox.\nCommon graph options: color(), title(), subtitle(), xtitle(), ytitle(), note(), caption(), legend(off), xline(), yline(), xlabel(), ylabel(), xscale(), yscale(), scheme(s1color|s1rcolor|s2mono|s1mono|economist|sj|stcolor), name(), saving(), nodraw.\n\nReturn codes:\n  - r(100)\n  - r(109)\n  - r(111)\n  - r(198)",
       "examples": [
-        "graph bar (mean) y_val fertilizer_amount, over(grp) blabel(bar) yline(100) scheme(s1color)",
-        "graph hbar (median) y_val, over(grp) blabel(bar) color(sienna)",
-        "graph box skewed_inc, over(grp) yscale(log) yline(1000)",
-        "graph hbox skewed_inc, over(grp) yscale(log reverse) color(dkorange)"
+        "sysuse eth_wages, clear",
+        "graph bar (mean) educ exper, over(urban) blabel(bar) yline(12) scheme(s1color)",
+        "graph hbar (median) wage, over(female) blabel(bar) color(sienna)",
+        "graph box wage, over(urban) yscale(log) yline(10000)",
+        "graph hbox wage, over(female) yscale(log reverse) color(dkorange)"
       ],
       "storedResults": "None",
       "alsoSee": [
@@ -1935,9 +1946,10 @@
       "description": "Computes optimal bin widths and plots density, fraction, percentage, or frequency histograms with optional normal and kernel density overlays, bar labels, discrete bins, and by() panels.\n\nPrerequisites & behavior:\n  - Supports Stata [if] and [in] sample qualifiers.",
       "options": "bin(#) / discrete / barwidth(#) / gap(#) — bin count, discrete categories, and spacing.\nfraction / percent / frequency / density — y-axis scaling.\nnormal / kdensity — density curve overlays; addlabels — print bar heights.\nby(groupvar) — draw sub-histograms per group.\nCommon graph options: color(), title(), subtitle(), xtitle(), ytitle(), note(), caption(), legend(off), xline(), yline(), xlabel(), ylabel(), xscale(), yscale(), scheme(s1color|s1rcolor|s2mono|s1mono|economist|sj|stcolor), name(), saving(), nodraw.\n\nReturn codes:\n  - r(100)\n  - r(111)\n  - r(2000)",
       "examples": [
-        "histogram fertilizer_amount, fraction normal kdensity addlabels gap(10) color(eltblue)",
-        "histogram disc_var, discrete frequency addlabels barwidth(0.8)",
-        "histogram fertilizer_amount, by(grp) normal scheme(economist)"
+        "sysuse eth_wages, clear",
+        "histogram wage, fraction normal kdensity addlabels gap(10) color(eltblue)",
+        "histogram educ, discrete frequency addlabels barwidth(0.8)",
+        "histogram wage, by(urban) normal scheme(economist)"
       ],
       "storedResults": "None",
       "alsoSee": [
@@ -1961,9 +1973,10 @@
       "description": "Estimates and plots a smooth kernel density curve with optional Normal and Student-t overlays, saved evaluation grid/density variables, addplot() overlay, and Stata-style by() paneling.",
       "options": "kernel(k) / bwidth(#) / n(#) — kernel function, bandwidth, and evaluation points.\nat(var) / gen(gx gd) / nograph — evaluate at var values, store grid & density variables, and suppress plotting.\nnormal / student(df) — overlay matching normal or Student-t density.\naddplot(scatter|line|connected|area|bar|spike|lfit|qfit y x [, opts]) — overlay a layer on the shared Y-axis (default fit colors: lfit #0F766E, qfit #C2410C; note that large Y scales compress low density curves).\nby(var [, total cols(#) rows(#) rescale xrescale yrescale missing]) — group panels.\nCommon graph options: color(), lwidth()/lw(), lpattern()/lp(), title(), subtitle(), xtitle(), ytitle(), note(), caption(), legend(off), scheme(s1color|s1rcolor|s2mono|s1mono|economist|sj|stcolor), name(), saving(), nodraw.\n\nReturn codes:\n  - r(100)\n  - r(111)\n  - r(2001)",
       "examples": [
-        "kdensity fertilizer_amount, normal student(5) kernel(gaussian) bwidth(15) n(60) color(navy) lp(dash) gen(kx kd) name(k1)",
-        "kdensity fertilizer_amount, at(x_raw) gen(kx_at kd_at) nograph",
-        "kdensity fertilizer_amount, by(grp, total cols(2)) normal"
+        "sysuse eth_wages, clear",
+        "kdensity wage, normal student(5) kernel(gaussian) bwidth(1500) n(60) color(navy) lp(dash) gen(kx kd) name(k1)",
+        "kdensity wage, at(wage) gen(kx_at kd_at) nograph",
+        "kdensity wage, by(urban, total cols(2)) normal"
       ],
       "storedResults": "None",
       "alsoSee": [
@@ -2026,8 +2039,9 @@
       "description": "Computes and plots a locally weighted regression smooth (Cleveland's LOWESS) of yvar on xvar without forcing a rigid linear or quadratic shape. Helpful for exploring nonlinear relationships before choosing functional form.",
       "options": "bwidth(#) or bw(#) — smoothing bandwidth fraction; mean — local mean instead of local linear; generate(newvar) — save smoothed values.",
       "examples": [
-        "lowess y x",
-        "lowess y x, bwidth(0.8) gen(y_sm)"
+        "sysuse eth_wages, clear",
+        "lowess lwage educ",
+        "lowess lwage educ, bwidth(0.8) gen(y_sm)"
       ],
       "storedResults": "Plot shown in the Graph window; optional smoothed variable created.",
       "alsoSee": [
@@ -2047,8 +2061,9 @@
       "description": "Estimates and plots a kernel-weighted local polynomial smooth of yvar on xvar across an evaluation grid with optional confidence bands.",
       "options": "degree(#) or deg(#) — polynomial degree (default 0); bwidth(#) or bw(#) — bandwidth; n(#) — grid points (default 50); kernel(name) — default epanechnikov; ci — display confidence interval.",
       "examples": [
-        "lpoly y x",
-        "lpoly y x, degree(1) ci"
+        "sysuse eth_wages, clear",
+        "lpoly lwage educ",
+        "lpoly lwage educ, degree(1) ci"
       ],
       "storedResults": "Plot shown in the Graph window.",
       "alsoSee": [
@@ -2201,7 +2216,8 @@
       "description": "Plots empirical quantiles of var1 against empirical quantiles of var2 with a 45-degree reference line to compare their distributions.",
       "options": "Requires two numeric variables.",
       "examples": [
-        "qqplot y1 y2"
+        "sysuse eth_macro, clear",
+        "qqplot ln_gdp ln_m2"
       ],
       "storedResults": "Plot shown in the Graph window.",
       "alsoSee": [
@@ -2225,9 +2241,10 @@
       "description": "Generates postestimation diagnostic plots after 'regress': residuals vs. fitted values (rvfplot), added-variable partial regression plot (avplot), component-plus-residual plot (cprplot), and leverage vs. squared residual plot (lvr2plot). All route through the standard graph option dispatcher.",
       "options": "Common graph options: color(), yline(), xline(), title(), subtitle(), xtitle(), ytitle(), note(), caption(), legend(off), xlabel(), ylabel(), xscale(), yscale(), scheme(s1color|s1rcolor|s2mono|s1mono|economist|sj|stcolor), name(), saving(), nodraw.",
       "examples": [
-        "regress y_val x_raw",
+        "sysuse eth_wages, clear",
+        "regress lwage educ exper",
         "rvfplot, yline(0) color(cranberry) title(\"RVF custom\") note(\"check\") name(r1)",
-        "avplot x_raw, color(olive) yline(0) title(\"AVPlot custom\") name(av1)"
+        "avplot educ, color(olive) yline(0) title(\"AVPlot custom\") name(av1)"
       ],
       "storedResults": "None",
       "alsoSee": [
@@ -2297,7 +2314,8 @@
       "description": "Plots vertical spikes rising from zero (or a baseline) to each (xvar, yvar) observation inside a twoway graph. Well suited for discrete impulse responses, residuals over time, or sparse event counts.",
       "options": "Use inside 'twoway spike ...' or layer with line/scatter plots.",
       "examples": [
-        "twoway spike y year"
+        "sysuse eth_macro, clear",
+        "twoway spike inf year"
       ],
       "storedResults": "Plot shown in the Graph window.",
       "alsoSee": [
@@ -2347,10 +2365,14 @@
       "description": "Renders Stata-style two-way graphics with overlaid layers (scatter, line, connected, area, bar, spike, lfit, qfit), Stata-style by() paneling, log/reversed axes, reference lines, schemes, and export to .PNG, .PDF, and Word (.docx).\n\nPrerequisites & behavior:\n  - Only 'tsline' layers require time-series setup ('tsset timevar').\n  - Supports Stata [if] and [in] sample qualifiers.",
       "options": "Layer options: color()/lcolor()/lc()/mcolor()/mc(), lwidth()/lw(), lpattern()/lp(), msymbol()/ms(), msize()/size(), sort.\nAxes & lines: xtitle(), ytitle(), xlabel(), ylabel(), xline(), yline(), xscale(range(# #) log reverse), yscale(range(# #) log reverse).\nPaneling: by(var [, total cols(#) rows(#) rescale xrescale yrescale missing]).\nTitles & output: title(), subtitle(), note(), caption(), legend(off|label(...)), scheme(s1color|s1rcolor|s2mono|s1mono|economist|sj|stcolor), name(), saving(), nodraw (saves graph in memory without drawing when used with saving()).\n\nReturn codes:\n  - r(111)\n  - r(198)\n  - r(2000)",
       "examples": [
-        "twoway (scatter y_val x_raw, ms(dh) color(maroon)) (line yhat x_raw, sort lw(medthick) lp(dash) color(navy)), yline(100) note(\"Note\") caption(\"Cap\") scheme(economist) name(t1)",
-        "twoway (scatter y_val x_raw) (qfit y_val x_raw), by(grp, total cols(2))",
-        "twoway (scatter skewed_inc x_raw), yscale(log) xscale(reverse)",
-        "twoway scatter y_val x_raw, saving(g_bg) nodraw"
+        "sysuse eth_wages, clear",
+        "regress lwage educ",
+        "capture drop yhat",
+        "predict yhat",
+        "twoway (scatter lwage educ, ms(dh) color(maroon)) (line yhat educ, sort lw(medthick) lp(dash) color(navy)), yline(9.3) note(\"Note\") caption(\"Cap\") scheme(economist) name(t1)",
+        "twoway (scatter lwage educ) (qfit lwage educ), by(urban, total cols(2))",
+        "twoway (scatter wage dist_uni), yscale(log) xscale(reverse)",
+        "twoway scatter lwage educ, saving(g_bg) nodraw"
       ],
       "storedResults": "None",
       "alsoSee": [
@@ -4649,7 +4671,8 @@
       "description": "Computes crude and directly standardized rates across groups weighted by a common reference population structure, removing confounding from differing age or stratum distributions across regions or cohorts.",
       "options": "by(groupvars) — required grouping variable(s); level(#) — confidence level (default 95).",
       "examples": [
-        "dstdize deaths pop agegrp, by(region)"
+        "sysuse eth_wages, clear",
+        "dstdize urban educ female, by(region)"
       ],
       "storedResults": "Displays crude rates, adjusted rates, standard errors, and confidence intervals.",
       "alsoSee": [
@@ -4796,8 +4819,9 @@
       "description": "Estimates intraclass correlation coefficients and confidence intervals for measuring reliability/agreement within grouped targets.",
       "options": "consistency (or cons) — consistency definition instead of absolute agreement; level(#) — confidence level (default 95).",
       "examples": [
-        "icc score subject",
-        "icc score subject, consistency level(95)"
+        "sysuse eth_wages, clear",
+        "icc lwage region",
+        "icc lwage region, consistency level(95)"
       ],
       "storedResults": "Displays ICC estimate, F-test, and confidence interval.",
       "alsoSee": [
@@ -4969,8 +4993,9 @@
       "description": "Computes observed agreement, expected agreement, Cohen's kappa, standard error, z statistic, and p-value between two rater variables.",
       "options": "tab — also display the cross-tabulation of ratings.",
       "examples": [
-        "kap rater1 rater2",
-        "kappa rater1 rater2, tab"
+        "sysuse eth_wages, clear",
+        "kap urban female",
+        "kappa urban female, tab"
       ],
       "storedResults": "Displays agreement table and kappa statistic.",
       "alsoSee": [
@@ -5225,7 +5250,8 @@
       "description": "Member of the [R] didregress / teffects / psmatch / nnmatch group. Estimates Average Treatment Effects on the Treated (ATET) and Average Treatment Effects (ATE) using Difference-in-Differences ('didregress' / 'xtdidregress'), Regression Adjustment ('teffects ra'), Inverse-Probability Weighting ('teffects ipw'), Propensity-Score Matching ('psmatch'), and Nearest-Neighbor Matching ('nnmatch').",
       "options": "No extra option flags were detected in this command's handler.",
       "examples": [
-        "teffects nnmatch (y x1 x2) (treat)"
+        "sysuse eth_wages, clear",
+        "teffects nnmatch (lwage educ exper) (urban)"
       ],
       "storedResults": "Run 'return list' or 'ereturn list' after execution to inspect stored results.",
       "alsoSee": [
@@ -5515,7 +5541,8 @@
       "description": "Member of the [R] didregress / teffects / psmatch / nnmatch group. Estimates Average Treatment Effects on the Treated (ATET) and Average Treatment Effects (ATE) using Difference-in-Differences ('didregress' / 'xtdidregress'), Regression Adjustment ('teffects ra'), Inverse-Probability Weighting ('teffects ipw'), Propensity-Score Matching ('psmatch'), and Nearest-Neighbor Matching ('nnmatch').",
       "options": "No extra option flags were detected in this command's handler.",
       "examples": [
-        "psmatch2 treat x1 x2, outcome(y)"
+        "sysuse eth_wages, clear",
+        "psmatch2 urban educ exper, outcome(lwage)"
       ],
       "storedResults": "Run 'return list' or 'ereturn list' after execution to inspect stored results.",
       "alsoSee": [
@@ -6266,8 +6293,9 @@
       "description": "Amharic and shorthand aliases ('አ', 'አስኪድ', 'reg') route directly to 'regress' for quick mobile typing, supporting the same options (robust, cluster, beta, level), stored e() results, and postestimation commands.",
       "options": "robust           Huber-White robust SE\n  vce(cluster var) cluster-robust SE\n  level(#)         confidence level",
       "examples": [
-        "reg expenditure income age gender",
-        "አ expenditure income age gender"
+        "sysuse eth_wages, clear",
+        "reg lwage educ exper",
+        "አ lwage educ exper"
       ],
       "storedResults": "e(N), e(df_m), e(df_r), e(F), e(r2), e(r2_a), e(rmse), e(rank), e(b), e(V)",
       "alsoSee": [
@@ -7260,8 +7288,9 @@
       "description": "Draws log-log survival plots (-ln(-ln(S(t))) against ln(t)) across groups after 'stset' to visually assess the proportional-hazards assumption required by Cox regression. Parallel curves support proportionality.",
       "options": "by(varname) — grouping variable defining separate Kaplan-Meier curves.",
       "examples": [
-        "stset time, failure(event)",
-        "stphplot, by(group)"
+        "sysuse credit_default, clear",
+        "stset biz_years, failure(default)",
+        "stphplot, by(collateral)"
       ],
       "storedResults": "Displays log-log survival plot in the Graph window.",
       "alsoSee": [
@@ -7721,8 +7750,10 @@
       "description": "Tests for cointegration with an endogenous structural break using ADF*, Zt*, and Za* statistics across candidate break dates. Also invocable as ghansen.",
       "options": "model(level|trend|regime) — break specification (default level); trim(#) — trimming fraction; lags(#) — max lag order (default 2). Requires tsset.",
       "examples": [
-        "gregoryhansen y x, model(regime)",
-        "ghansen y x, model(trend) trim(0.15) lags(2)"
+        "sysuse eth_macro, clear",
+        "tsset year",
+        "gregoryhansen ln_gdp ln_m2, model(regime)",
+        "ghansen ln_gdp ln_m2, model(trend) trim(0.15) lags(2)"
       ],
       "storedResults": "Displays minimum ADF*, Zt*, Za* statistics, estimated break point, and critical values.",
       "alsoSee": [
@@ -7978,8 +8009,10 @@
       "description": "Runs an estimation command repeatedly across moving windows of width window(#) and collects expressions such as _b[x] and _se[x].",
       "options": "window(#) — required window length; stepsize(#) — step between windows (default 1); clear — replace dataset in memory with rolling results.",
       "examples": [
-        "rolling _b[x1] _se[x1], window(12): regress y x1 x2",
-        "rolling, window(20) stepsize(2) clear: regress y x1"
+        "sysuse eth_macro, clear",
+        "tsset year",
+        "rolling _b[ln_m2] _se[ln_m2], window(12): regress ln_gdp ln_m2 inf",
+        "rolling, window(20) stepsize(2) clear: regress ln_gdp ln_m2"
       ],
       "storedResults": "Displays summary table of rolling estimates (and saves to memory when clear is specified).",
       "alsoSee": [
@@ -8039,6 +8072,7 @@
       "description": "Runs 'tsfill' (Fill gaps in time variable) in Bahirab Stats.\n\nPrerequisites & behavior:\n  - Requires time-series setup first: run 'tsset timevar'.\n  - Expects numeric variable(s) where specified (raises r(109) on string mismatch).",
       "options": "Requires tsset or xtset before running.",
       "examples": [
+        "sysuse eth_macro, clear",
         "tsset year",
         "tsfill"
       ],
@@ -8103,7 +8137,8 @@
       "description": "Runs 'tsreport' (Report time-series structure) in Bahirab Stats.\n\nPrerequisites & behavior:\n  - Requires time-series setup first: run 'tsset timevar'.\n  - Requires panel setup first: run 'xtset panelvar [timevar]'.",
       "options": "Return codes:\n  - r(111): time variable not set; use tsset\n  - r(2000): no observations",
       "examples": [
-        "tsset time_var",
+        "sysuse eth_macro, clear",
+        "tsset year",
         "tsreport"
       ],
       "storedResults": "Run 'return list' or 'ereturn list' after execution to inspect stored results.",
@@ -8234,8 +8269,9 @@
       "description": "Runs 'varnorm' (VAR normality test) in Bahirab Stats.\n\nPrerequisites & behavior:\n  - Postestimation command: fit a compatible model first (raises r(301) otherwise).",
       "options": "Return codes:\n  - r(301): varnorm requires active var estimates",
       "examples": [
-        "tsset time_var",
-        "var y1 y2, lags(1/2)",
+        "sysuse eth_macro, clear",
+        "tsset year",
+        "var ln_gdp ln_m2, lags(1/2)",
         "varnorm"
       ],
       "storedResults": "Run 'return list' or 'ereturn list' after execution to inspect stored results.",
@@ -8326,8 +8362,9 @@
       "description": "Runs 'varwle' (VAR lag-exclusion test) in Bahirab Stats.\n\nPrerequisites & behavior:\n  - Postestimation command: fit a compatible model first (raises r(301) otherwise).",
       "options": "Return codes:\n  - r(301): varwle requires active var estimates",
       "examples": [
-        "tsset time_var",
-        "var y1 y2, lags(1/2)",
+        "sysuse eth_macro, clear",
+        "tsset year",
+        "var ln_gdp ln_m2, lags(1/2)",
         "varwle"
       ],
       "storedResults": "Run 'return list' or 'ereturn list' after execution to inspect stored results.",
@@ -8820,7 +8857,8 @@
       "description": "Executes the 'xtdes' command in Bahirab Stats.\n\nPrerequisites & behavior:\n  - Requires time-series setup first: run 'tsset timevar'.\n  - Requires panel setup first: run 'xtset panelvar [timevar]'.",
       "options": "Return codes:\n  - r(111): variable <arg> not found\n  - r(459): panel variable not set; use xtset",
       "examples": [
-        "xtset id time_var",
+        "sysuse firm_panel, clear",
+        "xtset firm_id year",
         "xtdescribe"
       ],
       "storedResults": "Run 'return list' or 'ereturn list' after execution to inspect stored results.",

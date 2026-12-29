@@ -3,7 +3,7 @@
 > Bahirab Stats is an independent, offline Stata-compatible statistical and econometric workstation for Android (minSdk 21, targetSdk 34), developed by Abraham Amsalu Goshu (Bahirab).
 
 ## Verified Architecture & Privacy (v1.0.0, updated 2026-12-29)
-- **Package ID**: `com.bahirab.stats` | **Codebase**: 18 Kotlin source files (72,207 lines)
+- **Package ID**: `com.bahirab.stats` | **Codebase**: 18 Kotlin source files (72,224 lines)
 - **Clean Dependencies**: Only 6 Gradle dependencies (AndroidX Core/AppCompat, Material, `junrar`, `xz`, `commons-compress`). No ad SDKs and no third-party analytics/tracker SDKs.
 - **Offline Execution**: Statistical computation, graphing, data editing, and `.do` scripts run locally on-device with no Python, R, or Termux required. Internet is used for license checks, live pricing sync, optional CBE FT / receipt verification, and support messages.
 - **First-Party Web Analytics Transparency**: The website logs minimal first-party visit metrics (`POST https://bahirab-license-server.abrhamamsalu248.workers.dev/api/web/visit`, crawlers excluded; stores only a truncated SHA-256 network hash, never raw IPs). Optional first-party browser linking via Access Code uses `POST .../api/web/link-code` and returns only an opaque token (no name/device ID exposed). Links opened from inside the app pass `?uid=` for aggregate app-to-web visit counts; the website stores it locally and immediately strips `?uid=` from the address bar via `history.replaceState`.
