@@ -5382,7 +5382,7 @@ window.addEventListener('hashchange',function(){oh(location.hash);});if(location
   function setCk(n,v){
     try{document.cookie=n+"="+encodeURIComponent(v)+"; max-age=31536000; path=/; SameSite=Lax; Secure";}catch(e){}
   }
-  function sendVisit(did,tok,src,pg){
+  function postVisit(did,tok,src,pg,mdl){
     fetch("https://bahirab-license-server.abrhamamsalu248.workers.dev/api/web/visit",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
@@ -5392,9 +5392,24 @@ window.addEventListener('hashchange',function(){oh(location.hash);});if(location
         link_token:(tok||"").slice(0,100),
         src:(src||"").slice(0,32),
         page:(pg||"/").slice(0,120),
-        referrer:(document.referrer||"").slice(0,160)
+        referrer:(document.referrer||"").slice(0,160),
+        ua_model:(mdl||"").slice(0,48)
       })
     }).catch(function(){});
+  }
+  function sendVisit(did,tok,src,pg){
+    var uad=navigator.userAgentData;
+    if(uad&&typeof uad.getHighEntropyValues==="function"){
+      var done=false;
+      var t=setTimeout(function(){if(!done){done=true;postVisit(did,tok,src,pg,"");}},250);
+      uad.getHighEntropyValues(["model"]).then(function(v){
+        if(!done){done=true;clearTimeout(t);postVisit(did,tok,src,pg,(v&&v.model)||"");}
+      }).catch(function(){
+        if(!done){done=true;clearTimeout(t);postVisit(did,tok,src,pg,"");}
+      });
+    }else{
+      postVisit(did,tok,src,pg,"");
+    }
   }
   try{
     var u=new URLSearchParams(window.location.search);
