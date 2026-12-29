@@ -70,16 +70,17 @@
         "name": "Abraham Amsalu Goshu",
         "alternateName": "Bahirab"
       },
-      "description": "Independent, offline Stata-compatible statistical and econometric workstation for Android (18 Kotlin files, 73,068 lines, 6 dependencies, no ad/tracker SDKs). Recognizes 770 unique tokens (310 commands, 144 aliases, 128 functions, 64 graph styles, 119 options/subcommands, 5 sample datasets) and 408 published help sheets (386 merged in-app: 341 command/topic + 43 return codes + 2 guides). Native import: .dta, .xlsx, .xls, .ods, .csv, .tsv, .txt, .sav/.zsav, .json/.jsonl/.ndjson, .xml, .do & archives (.zip, .rar, .7z, .tar, .gz, .bz2, .xz). Native save/export: .dta (118 & 114/saveold), .xlsx (export excel), .csv, .tsv, formatted esttab/outreg2 tables (.tex, .rtf/.doc, .html, .csv, .tsv, .txt), .png, vector .pdf, .gph, Results .txt, .log/.smcl & .do. Not affiliated with StataCorp LLC or any university.",
+      "description": "Independent, offline Stata-compatible statistical and econometric workstation for Android (18 Kotlin files, 73,068 lines, 6 dependencies, no ad/tracker SDKs). Recognizes 770 unique tokens (310 commands, 144 aliases, 128 functions, 64 graph styles, 119 options/subcommands, 5 sample datasets) and 408 published help sheets (386 merged in-app: 341 command/topic + 43 return codes + 2 guides). Native import: .dta, .xlsx, .xls, .ods, .csv, .tsv, .txt, .sav/.zsav, .json/.jsonl/.ndjson, .xml, .do & archives (.zip, .rar, .7z, .tar, .gz, .bz2, .xz). Native save/export: .dta (118 & 114/saveold), .xlsx (export excel), .csv, .tsv, formatted esttab/outreg2 tables (.tex, .rtf/.doc, .html, .csv, .tsv, .txt), .png, vector .pdf, .gph, editable Word (.docx, A4 default, 1.0\" PC-default margins, 7 command colors, 4 boldness modes, Dashed/Solid rules, long-command wrap, up to 50 paired graphs), Results .txt, .log/.smcl & .do. Not affiliated with StataCorp LLC or any university.",
       "featureList": [
         "770 unique engine tokens (310 commands, 144 aliases, 128 functions, 64 graph styles, 119 options, 5 sample datasets)",
         "408 published help sheets (386 merged in-app: 341 command/topic + 43 return codes + 2 guides)",
         "Native offline Kotlin engine (18 files, 73,068 lines, 6 Gradle dependencies, no ad/tracker SDKs)",
         "Native import: .dta, .xlsx, .xls, .ods, .csv, .tsv, .txt, .sav/.zsav, .json/.jsonl/.ndjson, .xml, .do, .zip, .rar, .7z, .tar, .gz, .bz2, .xz",
-        "Native save/export: .dta (118 & 114/saveold), .xlsx (export excel), .csv, .tsv, formatted esttab/outreg2 (.tex, .rtf/.doc, .html, .csv, .tsv, .txt), .png, .pdf, .gph, Results .txt, .log/.smcl & .do",
+        "Native save/export: .dta (118 & 114/saveold), .xlsx (export excel), .csv, .tsv, formatted esttab/outreg2 (.tex, .rtf/.doc, .html, .csv, .tsv, .txt), .png, .pdf, .gph, Word (.docx), Results .txt, .log/.smcl & .do",
         "Canvas-rendered Data Editor (starts 1,000x50 in Edit mode, auto-expands +500 rows / +25 cols) with no hard-coded small row cap",
         "Built-in community estimators run without ssc install (reghdfe, ivreghdfe, xtabond2, csdid, rdrobust, synth, esttab, outreg2, coefplot)",
-        "3-day free trial; enter TX ID / FT ref for fast auto-unlock (USDT TRC20/BEP20 on-chain & CBE FT) or attach a receipt screenshot for manual approval"
+        "3-day free trial; enter TX ID / FT ref for fast auto-unlock (USDT TRC20/BEP20 on-chain & CBE FT) or attach a receipt screenshot for manual approval",
+        "Editable Word (.docx) export: A4 default or US Letter, PC-default 1.0\" editable margins (Normal/Moderate/Narrow/Wide/Custom 0.25\"-2.50\"), 7 command colors, 4 boldness modes, Dashed/Solid vector table rules, long-command line-wrap, toggleable startup banner, up to 50 paired graphs, unlocked OOXML (styles.xml & settings.xml) with aspect-locked images"
       ],
       "offers": {
         "@type": "AggregateOffer",
@@ -161,12 +162,20 @@
             "@type": "Answer",
             "text": "Users can submit feature requests, new command or file-format suggestions, UI improvements, or bug reports directly through the feedback and support box at https://bahirabstats.software/#contact (no login required) or message @Bahirab19 on Telegram."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "What formatting options does Word (.docx) export support, and can it be edited on PC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Word (.docx) export produces unlocked OOXML files (word/styles.xml, word/settings.xml, no documentProtection, noChangeAspect=\"1\") compatible with Microsoft Word, WPS Office, LibreOffice, and Google Docs. Options include A4 (default, 210x297 mm) or US Letter; editable margins (Normal 1.0\" PC default, Moderate, Narrow 0.5\", Wide, or Custom 0.25\"-2.50\"); 7 command text colors (Dark Navy default, Black, Dark Blue, Dark Green, Dark Red, Purple, Dark Gray); 4 boldness modes (Extra Bold default, Bold, Bold Commands Only, Normal); Dashed or Solid vector table rules; toggleable navy/maroon startup banner; long-command line-wrap; up to 50 paired graphs; and editable Interpretation slots. If MS Word opens a Telegram-downloaded file in Protected View, tap Enable Editing at the top bar."
+          }
         }
       ]
     }
   ]
 }
-  </script>
+</script>
 
   <style>
     :root {
@@ -621,14 +630,14 @@ p, li, td, th, details, summary, blockquote, .hero p, .live-note, .pay-step p, .
   <meta property="og:site_name" content="Bahirab Stats">
   <meta property="og:url" content="https://bahirabstats.software/">
   <meta property="og:title" content="Bahirab Stats — Full Econometric & Statistical Lab on Android">
-  <meta property="og:description" content="Open .dta, Excel, CSV & SPSS files from Telegram, run 770 audited tokens (408 help sheets) offline, and export publication-ready esttab tables & graphs on your phone.">
+  <meta property="og:description" content="Open .dta, Excel, CSV & SPSS files from Telegram, run 770 audited tokens (408 help sheets) offline, and export editable Word (.docx) reports, esttab tables & graphs on Android.">
   <meta property="og:image" content="https://bahirabstats.software/screenshots/longley_landscape.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Bahirab Stats — Offline Econometrics Workstation for Android">
-  <meta name="twitter:description" content="Run 770 audited tokens (408 help sheets), panel/IV regressions & .do scripts offline on Android. Verified to 7 digits against Official Stata.">
+  <meta name="twitter:description" content="Run 770 audited tokens (408 help sheets), panel/IV regressions & .do scripts offline on Android, and export editable A4 Word (.docx) reports with up to 50 paired graphs.">
   <meta name="twitter:image" content="https://bahirabstats.software/screenshots/longley_landscape.jpg">
 <style id="heroFillV21">
 /* BAHIRAB_V21_HERO_FILL BAHIRAB_V23_HERO_BALANCED */

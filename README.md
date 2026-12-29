@@ -8,6 +8,8 @@
 - **Token Audit JSON (770 Tokens):** https://bahirabstats.software/commands_audit.json
 - **LLM Summary (`llms.txt`):** https://bahirabstats.software/llms.txt
 - **Latest APK Download:** https://github.com/abrhamamsalu248-cpu/bahirab-stats/releases/latest/download/Bahirab.Stats.apk
+- **Word (`.docx`) Export & Options:** https://bahirabstats.software/#docx-export
+- **Sample Word Showcase (`.docx`, 92 outputs / 22 graphs):** https://bahirabstats.software/samples/Bahirab_Stats_Sample_Econometric_Visual.docx
 
 ## Verified Build & Architecture (v1.0.0, updated 2026-12-29)
 
@@ -42,8 +44,21 @@ Output is documented as verified to 7 significant digits against the **NIST Long
 ## File Formats: Open vs. Save / Export
 
 - **Native Import / Open:** `.dta`, `.xlsx`, `.xls`, `.ods`, `.csv`, `.tsv`, `.txt`, `.sav`/`.zsav`, `.json`/`.jsonl`/`.ndjson`, `.xml`, `.do`, and archives `.zip`, `.rar`, `.7z`, `.tar`, `.gz`, `.bz2`, `.xz`.
-- **Native Save / Export:** `.dta` (118 & 114/`saveold`), `.xlsx` (`export excel`), `.csv`, `.tsv`, formatted `esttab`/`outreg2` tables (`.tex`, `.rtf`/`.doc`, `.html`, `.csv`, `.tsv`, `.txt`), `.png`, `.pdf`, `.gph`, Word (`.docx`, navy/maroon startup banner & up to 50 paired graphs), Results `.txt`, `.log`/`.smcl`, and `.do`.
+- **Native Save / Export:** `.dta` (118 & 114/`saveold`), `.xlsx` (`export excel`), `.csv`, `.tsv`, formatted `esttab`/`outreg2` tables (`.tex`, `.rtf`/`.doc`, `.html`, `.csv`, `.tsv`, `.txt`), `.png`, `.pdf`, `.gph`, editable Word (`.docx`, A4 default, 1.0" PC-default margins, 7 command colors, 4 boldness modes, Dashed/Solid rules, long-command wrap & up to 50 paired graphs), Results `.txt`, `.log`/`.smcl`, and `.do`.
 - **Not Yet Native:** `.sas7bdat`, `.xpt`, `.rds`, `.rdata`, `.por`, `.xlsm`, `.xlsb`, `.dat`, `.raw`, and `.ado` do not currently open natively; `putdocx`/`putpdf`/`putexcel` scripting and SPSS `.sav` export are planned.
+
+## Word (.docx) Export Options & Sample
+
+Pure-Kotlin OOXML export via *File → Export → Results document (.docx)...* producing unlocked `.docx` files (`word/styles.xml`, `word/settings.xml`, no `documentProtection`, aspect-locked `noChangeAspect="1"` images) compatible with Microsoft Word, WPS Office, LibreOffice, and Google Docs.
+
+- **Page Size:** `A4` 210 × 297 mm (`11906 × 16838` twips, **Default**) or `US Letter` 8.5" × 11" (`12240 × 15840` twips).
+- **Editable Margins (Edge Distance):** `Normal` 1.0" / 2.54 cm all sides (**PC Default**), `Moderate` 1.0" T/B & 0.75" L/R, `Narrow` 0.5" / 1.27 cm, `Wide` 1.0" T/B & 2.0" L/R, or `Custom` (`0.25"–2.50"` per side).
+- **Command Text Colors (7):** Dark Navy (`#0A2656`, **Default**), Black (`#000000`), Dark Blue (`#0046A0`), Dark Green (`#0F5F32`), Dark Red (`#871919`), Purple (`#581C87`), Dark Gray (`#414141`).
+- **Text Boldness (4):** Extra Bold (**Default**), Bold, Bold Commands Only, Normal (Regular).
+- **Table Horizontal Lines (2):** Dashed / Default (`----`) or Solid (exact width continuous vector rules & junctions).
+- **Layout & Pairing:** Optional header (Title, Name, ID, Course, Section), toggleable navy (`#1A476F`) & maroon (`#90353B`) startup banner, multi-line wrapping for long `. ` command lines (tables untouched), up to 50 paired graphs in chronological command order (skipping `nodraw`/`nograph`, pairing `graph combine`), and editable `Interpretation:` slots beneath every output and figure.
+- **Sample File:** `samples/Bahirab_Stats_Sample_Econometric_Visual.docx` (5,960,494 bytes; 92 outputs, 22 graphs; `A4`, `Narrow 0.5"`, `Dark Navy`, `Extra Bold`, `Dashed`, banner ON).
+- **PC Tip:** When MS Word opens a `.docx` downloaded from Telegram in Protected View, tap **Enable Editing** at the top bar to edit text, margins, or resize images.
 
 ## Privacy, Pricing & Support
 

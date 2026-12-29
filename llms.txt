@@ -4,6 +4,7 @@
 
 ## Verified Architecture & Privacy (v1.0.0, updated 2026-12-29)
 - **Package ID**: `com.bahirab.stats` | **Codebase**: 18 Kotlin source files (73,068 lines)
+- **APK SHA-256 (Published Release)**: `327aef8240d3bf08268b14266bbfba49a71e945cf9979b8946c43c5399e72ad4`
 - **Clean Dependencies**: Only 6 Gradle dependencies (AndroidX Core/AppCompat, Material, `junrar`, `xz`, `commons-compress`). No ad SDKs and no third-party analytics/tracker SDKs.
 - **Offline Execution**: Statistical computation, graphing, data editing, and `.do` scripts run locally on-device with no Python, R, or Termux required. Internet is used for license checks, live pricing sync, optional CBE FT / receipt verification, and support messages.
 - **First-Party Web Analytics Transparency**: The website logs minimal first-party visit metrics (`POST https://bahirab-license-server.abrhamamsalu248.workers.dev/api/web/visit`, crawlers excluded; stores only a truncated SHA-256 network hash, never raw IPs). Optional first-party browser linking via Access Code uses `POST .../api/web/link-code` and returns only an opaque token (no name/device ID exposed). Links opened from inside the app pass `?uid=` for aggregate app-to-web visit counts; the website stores it locally and immediately strips `?uid=` from the address bar via `history.replaceState`.
@@ -16,9 +17,20 @@
 - **Native Save / Export (Latest Build)**:
   - Datasets: Stata 18 `.dta` (format 118, `save`), Stata 11-13 `.dta` (format 114, `saveold`), native Excel `.xlsx` (`export excel`, pure-Kotlin OOXML writer), `.csv` (`export delimited` / `outsheet`), and `.tsv` (`export delimited, delimiter(tab)`).
   - Regression Tables (`esttab` / `outreg2`): auto-formatted by filename extension to LaTeX (`.tex`), Word RTF (`.rtf`/`.doc`), HTML (`.html`), CSV (`.csv`), TSV (`.tsv`), and plain text (`.txt`).
-  - Graphs, Results, Logs & Scripts: `.png` (Save As & Gallery), vector `.pdf`, `.gph` metadata, Word `.docx` session export (navy/maroon banner & up to 50 paired graphs), full Results `.txt` export, session logs (`log using`, `.log`/`.smcl`), and `.do` scripts.
+  - Graphs, Results, Logs & Scripts: `.png` (Save As & Gallery), vector `.pdf`, `.gph` metadata, editable Word `.docx` export (A4 default, 1.0" PC-default margins, 7 command colors, 4 boldness modes, Dashed/Solid rules, long-command wrap, navy/maroon banner & up to 50 paired graphs), full Results `.txt` export, session logs (`log using`, `.log`/`.smcl`), and `.do` scripts.
   - In-App Guides: `help save`, `help export`, `help open`, `help abraham` (`bahirab`).
 - **Planned / Not Yet Native**: `putdocx` / `putpdf` / `putexcel` scripting commands and SPSS `.sav` export (use the built-in Word `.docx` session export for reports, `.rtf` for Word tables, and `.xlsx`/`.csv`/`.dta` for datasets).
+
+## Word (.docx) Export Options & Sample
+- **Engine & Compatibility**: Pure-Kotlin OOXML export via *File → Export → Results document (.docx)...*. Includes `word/styles.xml`, `word/settings.xml`, no `documentProtection` (unlocked), and aspect-ratio-locked images (`noChangeAspect="1"`) for Microsoft Word, WPS Office, LibreOffice, and Google Docs.
+- **Page Size**: `A4` 210 × 297 mm (`11906 × 16838` twips, default) or `US Letter` 8.5" × 11" (`12240 × 15840` twips).
+- **Editable Margins**: `Normal` 1.0" / 2.54 cm all sides (PC default), `Moderate` 1.0" T/B & 0.75" L/R, `Narrow` 0.5" / 1.27 cm, `Wide` 1.0" T/B & 2.0" L/R, or `Custom` (`0.25"–2.50"` per side).
+- **Command Text Colors (7)**: Dark Navy (`#0A2656`, default), Black (`#000000`), Dark Blue (`#0046A0`), Dark Green (`#0F5F32`), Dark Red (`#871919`), Purple (`#581C87`), Dark Gray (`#414141`).
+- **Text Boldness (4)**: Extra Bold (default), Bold, Bold Commands Only, Normal (Regular).
+- **Table Horizontal Lines (2)**: Dashed / Default (`----`) or Solid (exact width continuous vector rules & junctions).
+- **Content & Wrapping**: Optional header (Title, Name, ID, Course, Section), toggleable navy (`#1A476F`) & maroon (`#90353B`) startup banner, multi-line wrapping for long `. ` command lines (tables untouched), up to 50 paired graphs in chronological command order (skips `nodraw`/`nograph`, pairs `graph combine`), and editable `Interpretation:` slots beneath every output and figure.
+- **Sample File**: `https://bahirabstats.software/samples/Bahirab_Stats_Sample_Econometric_Visual.docx` (5,960,494 bytes; 92 outputs, 22 graphs; `A4`, `Narrow 0.5"`, `Dark Navy`, `Extra Bold`, `Dashed`, banner ON).
+- **Protected View Note**: If MS Word opens a Telegram-downloaded `.docx` in Protected View, tap **Enable Editing** at the top bar to edit text, margins, or image sizes.
 
 ## Dataset Capacity (Observations & RAM)
 - No small hard-coded row/variable cap exists in `StataDataset.kt`, `StataFileIO.kt`, or `StataCommandProcessor.kt`. `android:largeHeap="true"` is enabled and file I/O uses chunked/streaming reads (256 KB tag scans; streaming `DataInputStream` for `.sav`/`.zsav`).
@@ -36,7 +48,7 @@
 - **Graph Colors, Line Patterns & Sizes**: 64
 - **Subcommands, Options & Keywords**: 119
 - **Built-in Sample Datasets**: 5 (`addis_retail, credit_default, eth_macro, eth_wages, firm_panel`)
-- **Total Unique Tokens**: 770 (plus 386 merged in-app help sheets / 408 published web sheets including combined aliases & search pages)
+- **Total Unique Tokens**: 770 (plus 386 merged in-app help sheets: 341 command/topic + 43 `r(...)` return codes + 2 guide pages; 408 published web sheets incl. combined aliases & search pages)
 
 ## Live Pricing, Local & International Payments
 - **3-Day Free Trial**: Evaluate estimators and formats on your own datasets prior to paying.
@@ -52,6 +64,8 @@
 - Help & Command Reference (408 Sheets): https://bahirabstats.software/commands.html
 - Structured Help JSON: https://bahirabstats.software/help_docs.json
 - Token Audit JSON: https://bahirabstats.software/commands_audit.json
+- Word (.docx) Export & Options: https://bahirabstats.software/#docx-export
+- Sample Word Showcase (.docx, 92 outputs / 22 graphs): https://bahirabstats.software/samples/Bahirab_Stats_Sample_Econometric_Visual.docx
 - Open vs. Save Matrix: https://bahirabstats.software/#formats
 - Capacity & Scope: https://bahirabstats.software/#specs
 - Privacy, Telemetry & Citation: https://bahirabstats.software/#privacy (transparent telemetry: https://bahirabstats.software/#transparency)
