@@ -15,7 +15,7 @@
 | --- | --- |
 | **Package ID** | `com.bahirab.stats` |
 | **Platform** | Android 5.0+ (`minSdk 21`, `targetSdk 34`) |
-| **Source Codebase** | 18 Kotlin files (72,224 lines) |
+| **Source Codebase** | 18 Kotlin files (73,068 lines) |
 | **Dependencies** | 6 Gradle dependencies (`AndroidX Core/AppCompat`, `Material`, `junrar`, `xz`, `commons-compress`) |
 | **Ads & Third-Party Trackers** | None (local-first computation; no Python, R, or Termux required) |
 | **APK SHA-256 (Published Release)** | `327aef8240d3bf08268b14266bbfba49a71e945cf9979b8946c43c5399e72ad4` |
