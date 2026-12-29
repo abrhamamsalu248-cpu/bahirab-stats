@@ -18,7 +18,7 @@
 | **Source Codebase** | 18 Kotlin files (72,224 lines) |
 | **Dependencies** | 6 Gradle dependencies (`AndroidX Core/AppCompat`, `Material`, `junrar`, `xz`, `commons-compress`) |
 | **Ads & Third-Party Trackers** | None (local-first computation; no Python, R, or Termux required) |
-| **APK SHA-256 (Published Release)** | `bdddcb220459d1375ffd1ab72a024fc895d1a5d1522556edb2c518364d730d2b` |
+| **APK SHA-256 (Published Release)** | `cd6d545da6d8d09ae6a9fcfa9de88ca7977138addea35fb8c461b97fc331e0c9` |
 | **Distribution Status** | Direct signed APK release on GitHub Releases (Google Play Store release coming soon) |
 
 ## 770-Token Engine Breakdown (2026-12-27 Audit Baseline)
